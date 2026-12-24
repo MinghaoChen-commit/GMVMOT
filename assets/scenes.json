@@ -1,0 +1,200 @@
+[
+  {
+    "tile": 1,
+    "name": "Snooker",
+    "title_zh": "斯诺克台球",
+    "category": "T002",
+    "sequence": "S0014",
+    "camera": "C01",
+    "frame_1based": 323,
+    "montage_time_sec": 12.88,
+    "filename": "01-t002-snooker.jpg"
+  },
+  {
+    "tile": 2,
+    "name": "Floating balls",
+    "title_zh": "浮球入水",
+    "category": "T053",
+    "sequence": "S0282",
+    "camera": "C06",
+    "frame_1based": 184,
+    "montage_time_sec": 6.72,
+    "filename": "02-t053-floating-balls.jpg"
+  },
+  {
+    "tile": 3,
+    "name": "Carousel",
+    "title_zh": "旋转木马",
+    "category": "T046",
+    "sequence": "S0258",
+    "camera": "C01",
+    "frame_1based": 46,
+    "montage_time_sec": 0.92,
+    "filename": "03-t046-carousel.jpg"
+  },
+  {
+    "tile": 4,
+    "name": "Surfing",
+    "title_zh": "海浪中的冲浪者",
+    "category": "T056",
+    "sequence": "S0300",
+    "camera": "C05",
+    "frame_1based": 30,
+    "montage_time_sec": 0.92,
+    "filename": "04-t056-surfing.jpg"
+  },
+  {
+    "tile": 5,
+    "name": "Basketball",
+    "title_zh": "篮球比赛",
+    "category": "T020",
+    "sequence": "S0154",
+    "camera": "C02",
+    "frame_1based": 217,
+    "montage_time_sec": 6.72,
+    "filename": "05-t020-basketball.jpg"
+  },
+  {
+    "tile": 6,
+    "name": "Tennis balls",
+    "title_zh": "网球散落",
+    "category": "T001",
+    "sequence": "S0002",
+    "camera": "C01",
+    "frame_1based": 127,
+    "montage_time_sec": 3.04,
+    "filename": "06-t001-tennis-balls.jpg"
+  },
+  {
+    "tile": 7,
+    "name": "Penguins",
+    "title_zh": "企鹅群上岸",
+    "category": "T047",
+    "sequence": "S0261",
+    "camera": "C04",
+    "frame_1based": 346,
+    "montage_time_sec": 8.52,
+    "filename": "07-t047-penguins.jpg"
+  },
+  {
+    "tile": 8,
+    "name": "Hot air balloons",
+    "title_zh": "山谷热气球",
+    "category": "T050",
+    "sequence": "S0270",
+    "camera": "C06",
+    "frame_1based": 479,
+    "montage_time_sec": 12.88,
+    "filename": "08-t050-hot-air-balloons.jpg"
+  },
+  {
+    "tile": 9,
+    "name": "Jellyfish",
+    "title_zh": "水母群",
+    "category": "T015",
+    "sequence": "S0119",
+    "camera": "C05",
+    "frame_1based": 97,
+    "montage_time_sec": 3.04,
+    "filename": "09-t015-jellyfish.jpg"
+  },
+  {
+    "tile": 10,
+    "name": "Baggage claim",
+    "title_zh": "机场行李转盘",
+    "category": "T006",
+    "sequence": "S0042",
+    "camera": "C02",
+    "frame_1based": 47,
+    "montage_time_sec": 0.92,
+    "filename": "10-t006-baggage-claim.jpg"
+  },
+  {
+    "tile": 11,
+    "name": "Street dance",
+    "title_zh": "镜面街舞",
+    "category": "T035",
+    "sequence": "S0224",
+    "camera": "C05",
+    "frame_1based": 191,
+    "montage_time_sec": 6.72,
+    "filename": "11-t035-street-dance.jpg"
+  },
+  {
+    "tile": 12,
+    "name": "Koi pond",
+    "title_zh": "莲池锦鲤",
+    "category": "T037",
+    "sequence": "S0232",
+    "camera": "C02",
+    "frame_1based": 141,
+    "montage_time_sec": 8.52,
+    "filename": "12-t037-koi-pond.jpg"
+  },
+  {
+    "tile": 13,
+    "name": "School of fish",
+    "title_zh": "水下鱼群换深",
+    "category": "T010",
+    "sequence": "S0084",
+    "camera": "C05",
+    "frame_1based": 123,
+    "montage_time_sec": 4.88,
+    "filename": "13-t010-school-of-fish.jpg"
+  },
+  {
+    "tile": 14,
+    "name": "Synchronized skating",
+    "title_zh": "同步花滑",
+    "category": "T030",
+    "sequence": "S0210",
+    "camera": "C04",
+    "frame_1based": 286,
+    "montage_time_sec": 12.88,
+    "filename": "14-t030-synchronized-skating.jpg"
+  },
+  {
+    "tile": 15,
+    "name": "Warehouse robots",
+    "title_zh": "货架搬运机器人",
+    "category": "T008",
+    "sequence": "S0060",
+    "camera": "C01",
+    "frame_1based": 55,
+    "montage_time_sec": 0.92,
+    "filename": "15-t008-warehouse-robots.jpg"
+  },
+  {
+    "tile": 16,
+    "name": "Aerobatics",
+    "title_zh": "特技飞行编队",
+    "category": "T066",
+    "sequence": "S0372",
+    "camera": "C02",
+    "frame_1based": 172,
+    "montage_time_sec": 12.88,
+    "filename": "16-t066-aerobatics.jpg"
+  },
+  {
+    "tile": 17,
+    "name": "Highway interchange",
+    "title_zh": "立交桥上下层车流",
+    "category": "T007",
+    "sequence": "S0055",
+    "camera": "C05",
+    "frame_1based": 217,
+    "montage_time_sec": 6.72,
+    "filename": "17-t007-highway-interchange.jpg"
+  },
+  {
+    "tile": 18,
+    "name": "Balloon release",
+    "title_zh": "中庭气球释放",
+    "category": "T003",
+    "sequence": "S0019",
+    "camera": "C01",
+    "frame_1based": 57,
+    "montage_time_sec": 0.92,
+    "filename": "18-t003-balloon-release.jpg"
+  }
+]

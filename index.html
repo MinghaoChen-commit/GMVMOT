@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="GMVMOT is a synthetic benchmark for general multi-view multi-object tracking. Paired camera layouts capture the same 3D motion with synchronized views and shared object identities.">
+  <title>GMVMOT · General Multi-View Multi-Object Tracking</title>
+  <link rel="icon" href="assets/brand/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.8q0-1.2 1.3-.5l13 7.8q1.2.9 0 1.8l-13 7.8q-1.3.7-1.3-.5Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5"/></symbol>
+  <symbol id="document" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8m-8 4h6"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/><path d="M3.5 5.5v13a8.5 3.5 0 0 0 17 0v-13M3.5 12a8.5 3.5 0 0 0 17 0"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+  <symbol id="exit-full" viewBox="0 0 24 24"><path d="M3 9h5V4m8 0v5h5M3 15h5v5m8 0v-5h5"/></symbol>
+  <symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="drag" viewBox="0 0 24 24"><path d="M12 3v18M2 12h7m6 0h7M6 8l-4 4 4 4M18 8l4 4-4 4"/></symbol>
+  <symbol id="grip" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5m6-10 5 5-5 5" stroke-width="2.5"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4.4 10a8 8 0 1 1 1.8 7"/></symbol>
+  <symbol id="house" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 9v11"/></symbol>
+</svg>
+<div class="page-tabs" role="tablist" aria-label="GMVMOT" hidden>
+  <button type="button" role="tab" id="home-tab" aria-controls="home" aria-selected="true">
+    <svg aria-hidden="true"><use href="#house"/></svg>Home
+  </button>
+  <button type="button" role="tab" id="experiments-tab" aria-controls="experiments" aria-selected="false" tabindex="-1">
+    <svg aria-hidden="true"><use href="#grid"/></svg>Experimental Details
+  </button>
+</div>
+<main>
+<div id="home" role="tabpanel" aria-labelledby="home-tab">
+<header class="masthead wrap">
+  <!-- Provisional title and placeholder byline. Replace together with the page title above. -->
+  <h1>
+    <span class="project"><img src="assets/brand/gmvmot-jellyfish.png" width="74" height="74" alt="">GMVMOT</span>
+    <span class="title-line">General <span>Multi-View</span> <span>Multi-Object</span> Tracking</span>
+  </h1>
+  <p class="authors"><span>First Author<sup>1</sup></span> <span>Second Author<sup>2</sup></span> <span>Third Author<sup>1,2</sup></span></p>
+  <p class="institutions"><span><sup>1</sup>First Institution</span> <span><sup>2</sup>Second Institution</span></p>
+  <!-- Replace each pending resource with an ordinary link once its URL is confirmed. -->
+  <nav class="resources" aria-label="Project resources">
+    <details name="resource">
+      <summary><svg aria-hidden="true"><use href="#document"/></svg>Paper</summary>
+      <div class="availability">The full paper is not yet available. <a href="#citation">View draft BibTeX</a></div>
+    </details>
+    <details name="resource">
+      <summary><svg aria-hidden="true"><use href="#code"/></svg>Code</summary>
+      <div class="availability">The GitHub repository is pending. <a href="#stars">View star history</a></div>
+    </details>
+    <details name="resource">
+      <summary><svg aria-hidden="true"><use href="#database"/></svg>Dataset</summary>
+      <div class="availability">The full dataset is not yet available. <a download="GMVMOT-scenes.json" href="assets/scenes.json">Sample metadata (JSON)</a></div>
+    </details>
+  </nav>
+</header>
+  <figure class="teaser wrap" id="overview" aria-label="Tracking overview">
+    <div class="player" id="player">
+      <video id="wall" controls autoplay muted playsinline loop preload="auto" width="1920" height="540" poster="assets/posters/scenes-id.jpg" src="assets/video/scenes-id.mp4" aria-label="Eighteen scenes with alternating camera views"></video>
+      <div class="controls" hidden>
+        <button type="button" id="playback" aria-label="Play"><svg aria-hidden="true"><use href="#play"/></svg></button>
+        <span class="clock"><span id="time">0:00</span> <span class="slash">/</span> <span id="duration">0:20</span></span>
+        <input type="range" id="seek" aria-label="Seek in scene montage" min="0" value="0" step="0.04" max="20">
+        <div class="toggle" role="group" aria-label="Annotation layer">
+          <button type="button" data-layer="rgb" aria-pressed="false">RGB</button>
+          <button type="button" data-layer="id" aria-pressed="true"><svg aria-hidden="true"><use href="#box"/></svg>Track IDs</button>
+        </div>
+        <button type="button" id="fullscreen" aria-label="Full screen"><svg aria-hidden="true"><use href="#full"/></svg></button>
+      </div>
+    </div>
+    <p id="problem" role="status"></p>
+    <noscript><a href="assets/video/scenes-rgb.mp4">Watch the RGB montage</a></noscript>
+  </figure>
+
+  <section id="demos" class="wrap" aria-labelledby="demos-h">
+    <h2 id="demos-h">Annotation Videos</h2>
+    <div class="films">
+      <video class="film featured" id="jellyfish" controls autoplay muted playsinline loop preload="auto" width="1920" height="1080" poster="assets/posters/jellyfish.jpg" src="assets/video/jellyfish.mp4" aria-label="Jellyfish in RGB, bounding boxes, instance masks, semantic masks and depth"></video>
+      <video class="film" id="racing" controls autoplay muted playsinline loop preload="auto" width="1280" height="720" poster="assets/posters/racing.jpg" src="assets/video/racing.mp4" aria-label="One Object, Six Views. Follow car 17 through a hairpin turn."></video>
+      <video class="film" id="metro" controls autoplay muted playsinline loop preload="auto" width="1600" height="900" poster="assets/posters/metro.jpg" src="assets/video/metro.mp4" aria-label="From 2D to 3D. Six platform views and the 3D paths of 36 passengers."></video>
+    </div>
+    <p id="film-problem" role="status"></p>
+  </section>
+
+  <section class="wrap" id="comparison" aria-labelledby="compare-h">
+    <h2 id="compare-h">Interactive Comparison</h2>
+    <figure id="comparison-view">
+      <div class="comparison-frame" id="comparison-frame" role="group" aria-label="Five aligned views of the same jellyfish frame" style="--a:27.5%; --b:42%; --c:57%; --d:72.5%">
+        <div class="modality" style="--from:0%; --to:var(--a)">
+          <img src="assets/comparison/rgb.png" width="1920" height="1080" draggable="false" alt="Jellyfish in the RGB image">
+          <span class="band-label" aria-hidden="true"><span data-short="RGB">RGB</span></span>
+        </div>
+        <div class="modality" style="--from:var(--a); --to:var(--b)">
+          <img src="assets/comparison/detection.png" width="1920" height="1080" draggable="false" alt="Bounding boxes with object IDs">
+          <span class="band-label" aria-hidden="true"><span data-short="Boxes">Boxes + IDs</span></span>
+        </div>
+        <div class="modality" style="--from:var(--b); --to:var(--c)">
+          <img src="assets/comparison/instance.png" width="1920" height="1080" draggable="false" alt="Individual jellyfish masks">
+          <span class="band-label" aria-hidden="true"><span data-short="Instance">Instance Masks</span></span>
+        </div>
+        <div class="modality" style="--from:var(--c); --to:var(--d)">
+          <img src="assets/comparison/semantic.png" width="1920" height="1080" draggable="false" alt="Jellyfish class mask">
+          <span class="band-label" aria-hidden="true"><span data-short="Class">Semantic Masks</span></span>
+        </div>
+        <div class="modality" style="--from:var(--d); --to:100%">
+          <img src="assets/comparison/depth.png" width="1920" height="1080" draggable="false" alt="Depth from 3D geometry">
+          <span class="band-label" aria-hidden="true"><span data-short="Depth">Depth</span></span>
+        </div>
+        <div class="divider" role="slider" tabindex="0" data-cut="a" style="left:var(--a)" aria-label="RGB and Boxes + IDs divider" aria-describedby="drag-hint" aria-valuemin="0" aria-valuemax="100" aria-valuenow="27.5">
+          <span><svg aria-hidden="true"><use href="#grip"/></svg></span>
+        </div>
+        <div class="divider" role="slider" tabindex="0" data-cut="b" style="left:var(--b)" aria-label="Boxes + IDs and Instance Masks divider" aria-describedby="drag-hint" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42">
+          <span><svg aria-hidden="true"><use href="#grip"/></svg></span>
+        </div>
+        <div class="divider" role="slider" tabindex="0" data-cut="c" style="left:var(--c)" aria-label="Instance Masks and Semantic Masks divider" aria-describedby="drag-hint" aria-valuemin="0" aria-valuemax="100" aria-valuenow="57">
+          <span><svg aria-hidden="true"><use href="#grip"/></svg></span>
+        </div>
+        <div class="divider" role="slider" tabindex="0" data-cut="d" style="left:var(--d)" aria-label="Semantic Masks and Depth divider" aria-describedby="drag-hint" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72.5">
+          <span><svg aria-hidden="true"><use href="#grip"/></svg></span>
+        </div>
+      </div>
+      <figcaption class="comparison-caption">
+        <span class="sample-id">Jellyfish · C06 · Frame 29</span>
+        <span id="drag-hint"><svg aria-hidden="true"><use href="#drag"/></svg>Drag the dividers to compare</span>
+        <span class="comparison-tools">
+          <button type="button" id="reset-cuts" aria-label="Reset dividers"><svg aria-hidden="true"><use href="#reset"/></svg>Reset</button>
+          <button type="button" id="compare-full" aria-label="Full screen" hidden><svg aria-hidden="true"><use href="#full"/></svg></button>
+        </span>
+      </figcaption>
+    </figure>
+    <p id="compare-problem" role="status"></p>
+  </section>
+
+  <div class="wrap paper-info">
+    <section id="citation" aria-labelledby="cite-h">
+      <h2 id="cite-h">BibTeX</h2>
+      <div class="reference">
+        <div class="reference-top">
+          <span>Draft citation · Placeholder authors</span>
+          <button id="copy" type="button" hidden><svg aria-hidden="true"><use href="#duplicate"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+        </div>
+        <pre><code id="bibtex">@misc{gmvmot,
+  title  = {{GMVMOT}: General Multi-View Multi-Object Tracking},
+  author = {First Author and Second Author and Third Author},
+  note   = {Manuscript in preparation}
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- Set data-repository to owner/repo when GitHub is available. -->
+    <section id="stars" data-repository="" aria-labelledby="stars-h">
+      <h2 id="stars-h">GitHub Stars</h2>
+      <figure id="sample">
+        <figcaption>Illustrative curve only · GitHub repository pending</figcaption>
+        <svg viewBox="0 0 720 252" role="img" aria-label="Example of a star history chart with no real repository data">
+          <defs>
+            <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#2274cb" stop-opacity=".15"/>
+              <stop offset="1" stop-color="#2274cb" stop-opacity=".015"/>
+            </linearGradient>
+          </defs>
+          <g transform="scale(1 1.35)">
+            <path d="M44 32H700M44 72H700M44 112H700M44 152H700" stroke="#e0e6ed" stroke-width="1"/>
+            <path d="M44 152V16M44 152H700" stroke="#c5cfda" stroke-width="1.2"/>
+            <path d="M44 152L88 149L120 146L153 136L186 129L219 126L252 126L286 120L318 102L351 95L384 92L417 90L450 83L483 80L516 69L549 52L582 49L615 49L648 40L696 21V152Z" fill="url(#shade)" stroke="none"/>
+            <path d="M44 152L88 149L120 146L153 136L186 129L219 126L252 126L286 120L318 102L351 95L384 92L417 90L450 83L483 80L516 69L549 52L582 49L615 49L648 40L696 21" stroke="#3978bb" stroke-width="2.6" stroke-dasharray="6 6"/>
+          </g>
+          <circle cx="696" cy="28.35" r="4.5" fill="#3978bb" stroke="none"/>
+          <g stroke="none" fill="currentColor" text-anchor="middle" font-size="22">
+            <text x="17" y="113" transform="rotate(-90 17 113)">Stars</text>
+            <text x="372" y="240">Time</text>
+          </g>
+        </svg>
+      </figure>
+      <figure id="history" hidden>
+        <a id="chart-link"><img id="chart" loading="lazy" alt="GitHub star history"></a>
+        <figcaption><a id="repo-link"></a> · <a id="history-link">View on Star History</a></figcaption>
+      </figure>
+    </section>
+  </div>
+</div>
+
+<div id="experiments" class="wrap" role="tabpanel" aria-labelledby="experiments-tab" tabindex="0" hidden>
+  <table aria-label="Table 1">
+    <thead>
+      <tr><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr>
+    </thead>
+    <tbody>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <table aria-label="Table 2">
+    <thead>
+      <tr><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr>
+    </thead>
+    <tbody>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <table aria-label="Table 3">
+    <thead>
+      <tr><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr>
+    </thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <table aria-label="Table 4">
+    <thead>
+      <tr><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr>
+    </thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <table aria-label="Table 5">
+    <thead>
+      <tr><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr>
+    </thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <table aria-label="Table 6">
+    <colgroup span="1"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup span="1"></colgroup>
+    <thead>
+      <tr><th scope="col" rowspan="2"></th><th scope="colgroup" colspan="2"></th><th scope="colgroup" colspan="2"></th><th scope="col" rowspan="2"></th></tr>
+      <tr><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr>
+    </thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <table aria-label="Table 7">
+    <thead>
+      <tr><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr>
+    </thead>
+    <tbody>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <table aria-label="Appendix A">
+    <thead>
+      <tr><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr>
+    </thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+</main>
+</body>
+</html>
