@@ -16,21 +16,100 @@
   const halfPi = Math.PI / 2;
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
   let scene, tracks, bounds, frame, selected, yaw, pitch, width, height;
-  let targets = [], drag = null, running = false, raf, epoch;
+  let targets = [], drag = null, running = false, video, pending, stop, inRange = false;
   const color = id => tracks.get(id).color;
   const visible = id => !selected || selected === id;
+  // ZeF's positive z axis points down from the water surface. Keep native values on the ticks.
+  const up = () => scene.sequence==='08' ? -1 : 1;
+  const floorZ = () => bounds[2][up()<0?1:0];
+  const speed = $('track-speed');
+  const cameras = createCameraPanel(choose);
+  $('show-labels').onchange = draw;
 
+  // Each MP4 contains all views. Its presentation timestamp drives the 3D scene.
+  // Cache one small clip per sequence, including on hosts without byte ranges.
+  const sources = new Map();
+  function clipURL(file) {
+    if (location.protocol === 'file:') return Promise.resolve(file);
+    if (!sources.has(file)) {
+      sources.set(file, fetch(file).then(response => {
+        if (!response.ok) throw Error('Failed to fetch camera views');
+        return response.blob();
+      }).then(blob => URL.createObjectURL(blob)).catch(error => {
+        sources.delete(file);
+        throw error;
+      }));
+    }
+    return sources.get(file);
+  }
+  function attachVideo() {
+    if (video || !inRange) return;
+    const clip = video = document.createElement('video');
+    $('view-source').textContent = scene.sequence === '08' ?
+      '3D-ZeF uses recorded footage.' : 'SynFish uses rendered images.';
+    clip.muted = true;
+    clip.playsInline = true;
+    clip.loop = true;
+    clip.preload = 'auto';
+    clip.onloadedmetadata = () => {
+      if (clip !== video) return;
+      clip.currentTime = (frame + .25) / scene.fps;
+      clip.playbackRate = Number(speed.value);
+    };
+    clip.onseeked = clip.onloadeddata = () => {
+      if (clip !== video || clip.seeking || clip.readyState < 2) return;
+      frame = clamp(Math.floor(clip.currentTime * scene.fps), 0, stop-1);
+      draw();
+    };
+    clip.onerror = () => {
+      if (clip !== video) return;
+      playback(false);
+      $('view-source').textContent = 'Camera video unavailable. Try the MP4 links below.';
+      draw();
+    };
+    const file = 'assets/method/' + (scene.sequence === '08' ? 'zef-08' : 'synfish-test4') + '-views.mp4';
+    clipURL(file).then(url => {
+      if (video !== clip) return;
+      clip.src = url;
+      if (running) startClip(clip);
+    }).catch(() => {
+      if (video !== clip) return;
+      clip.dataset.failed = 'true';
+      clip.onerror();
+    });
+  }
+  function seekFrame(t) {
+    playback(false);
+    frame = clamp(t, 0, stop-1);
+    if (video && video.readyState >= 1) video.currentTime = (frame + .25) / scene.fps;
+    draw();
+  }
+  function choose(id) {
+    selected=selected===id?0:id;
+    picker.value=String(selected);
+    draw();
+  }
   function setScene(index) {
+    const resume = running;
+    playback(false);
+    if (video) {
+      const old = video;
+      video = null;
+      old.removeAttribute('src');
+      old.load();
+    }
     scene = gmvmotPositions[index];
+    cameras.reset(index);
     scenes.forEach((btn,i) => btn.setAttribute('aria-pressed', String(i === index)));
-    $('scene-info').textContent = 'Sequence ' + scene.sequence + ' · ' + scene.cameras + ' cameras · ' + scene.fps + ' Hz';
+    $('scene-info').textContent = 'Sequence ' + scene.sequence + ' · ' + scene.cameras + ' cameras · ' +
+      scene.fps + ' fps';
     tracks = new Map();
     bounds = Array.from({length: 3}, () => [Infinity, -Infinity]);
     // Sparse arrays preserve dropped predictions. Never interpolate a missing frame.
     scene.frames.forEach((row, t) => {
       for (let i = 0; i < row.length; i += 4) {
         const id = row[i], point = row.slice(i+1, i+4);
-        if (!tracks.has(id)) tracks.set(id, {color: colors[tracks.size % colors.length], points: []});
+        if (!tracks.has(id)) tracks.set(id, {color: colors[tracks.size % colors.length], palette: tracks.size % colors.length, points: []});
         tracks.get(id).points[t] = point;
         point.forEach((v,j) => {
           bounds[j][0] = Math.min(bounds[j][0], v);
@@ -43,9 +122,12 @@
     for (const id of [...tracks.keys()].sort((a,b) => a-b)) picker.add(new Option('ID ' + id, id));
     selected = 0;
     frame = scene.initial;
-    seek.max = scene.frames.length - 1;
-    epoch = performance.now() - frame * 1000 / scene.fps;
+    stop = scene.frames.length;
+    seek.max = stop-1;
+    attachVideo();
     orient('3d');
+    resize();
+    if (resume) playback(true);
   }
 
   function orient(preset) {
@@ -76,7 +158,7 @@
     const pad = width < 530 || height < 300 ? 28 : 43;
     const scale = Math.max(.1, Math.min((width-2*pad)/sx, (height-top-pad-12)/sy));
     return ([x,y,z]) => {
-      const a = x-cx, b = y-cy, h = z-cz, d = b*c - a*s;
+      const a = x-cx, b = y-cy, h = (z-cz)*up(), d = (b*c - a*s)*up();
       return [width/2 + scale*(a*c+b*s), (height+top-pad+12)/2 - scale*(d*v+h*u), h*v-d*u];
     };
   }
@@ -95,8 +177,8 @@
   }
   function grid(project) {
     const [[x0,x1],[y0,y1],[z0,z1]] = bounds;
-    const xf = Math.sin(yaw) >= 0 ? x1 : x0, xb = xf===x1 ? x0 : x1;
-    const yf = Math.cos(yaw) >= 0 ? y0 : y1, yb = yf===y0 ? y1 : y0;
+    const xf = Math.sin(yaw)*up() >= 0 ? x1 : x0, xb = xf===x1 ? x0 : x1;
+    const yf = Math.cos(yaw)*up() >= 0 ? y0 : y1, yb = yf===y0 ? y1 : y0;
     const step = width < 560 ? 10 : 5;
     function plane(i,j,k,fixed,fill) {
       const a = bounds[i], b = bounds[j];
@@ -113,7 +195,7 @@
     }
     if (Math.abs(Math.sin(yaw)*Math.cos(pitch))>.006) plane(1,2,0,xb,'#f1f6fb');
     if (Math.abs(Math.cos(yaw)*Math.cos(pitch))>.006) plane(0,2,1,yb,'#f7fafd');
-    if (pitch>.006) plane(0,1,2,z0,'#e9f2fb');
+    if (pitch>.006) plane(0,1,2,floorZ(),'#e9f2fb');
     const small = width<560 || height<300;
     function axis(i,base,label) {
       const xy = v => { const p = base.slice(); p[i]=v; return project(p); };
@@ -137,13 +219,15 @@
       ctx.fillStyle='#385776';
       ctx.fillText(label,x+nx*(small?14:32),y+ny*(small?14:32));
     }
-    if (pitch>.065 || Math.abs(Math.cos(yaw))>=.7) axis(0,[0,yf,z0],'X');
-    if (pitch>.065 || Math.abs(Math.cos(yaw))<.7) axis(1,[xf,0,z0],'Y');
+    if (pitch>.065 || Math.abs(Math.cos(yaw))>=.7) axis(0,[0,yf,floorZ()],'X');
+    if (pitch>.065 || Math.abs(Math.cos(yaw))<.7) axis(1,[xf,0,floorZ()],'Y');
     if (Math.cos(pitch)>.1) axis(2,[Math.cos(yaw)>=0?x0:x1,Math.sin(yaw)>=0?y0:y1,0],'Z');
   }
 
   function draw() {
     if (!width || !height || !scene) return;
+    cameras.paint(video,frame,selected,id=>tracks.get(id).palette);
+    canvas.dataset.frame=String(frame);
     ctx.clearRect(0,0,width,height);
     ctx.lineJoin=ctx.lineCap='round';
     ctx.textAlign='center'; ctx.textBaseline='middle';
@@ -154,7 +238,7 @@
     const heads=[];
     for (const [id,track] of tracks) {
       const p=track.points[frame];
-      if (p) heads.push({id, point:project(p), foot:project([p[0],p[1],bounds[2][0]])});
+      if (p) heads.push({id, point:project(p), foot:project([p[0],p[1],floorZ()])});
     }
     heads.sort((a,b) => Number(a.id===selected)-Number(b.id===selected) || a.point[2]-b.point[2]);
     if (pitch>.04 && pitch<halfPi-.04) {
@@ -219,29 +303,60 @@
     $('track-position').textContent=!selected ? heads.length+' active tracks' :
       xyz ? xyz.map((v,i) => 'XYZ'[i]+' '+v.toFixed(2)).join('  ·  ') : 'No prediction in this frame';
     $('track-frame').textContent='Frame '+frame;
-    $('track-time').textContent=(frame/scene.fps).toFixed(1)+' / '+(scene.frames.length/scene.fps).toFixed(1)+' s';
+    $('track-time').textContent=(frame/scene.fps).toFixed(1)+' / '+(stop/scene.fps).toFixed(1)+' s';
     seek.value=frame;
     seek.setAttribute('aria-valuetext','Frame '+frame+' of '+seek.max);
   }
 
-  function tick(now) {
-    const next=Math.max(0,Math.floor((now-epoch)*scene.fps/1000))%scene.frames.length;
-    if (next!==frame) { frame=next; draw(); }
-    raf=requestAnimationFrame(tick);
+  function schedule(clip) {
+    function present(seconds) {
+      if (clip !== video || !running) return;
+      if (clip.readyState >= 2 && !clip.seeking) {
+        const t = clamp(Math.floor(seconds * scene.fps + 0.0001), 0, stop-1);
+        if (t !== frame) {
+          frame = t;
+          draw();
+        }
+      }
+      schedule(clip);
+    }
+    pending = clip.requestVideoFrameCallback ?
+      clip.requestVideoFrameCallback((_, meta) => present(meta.mediaTime)) :
+      requestAnimationFrame(() => present(clip.currentTime));
+  }
+  function startClip(clip) {
+    clip.playbackRate = Number(speed.value);
+    clip.play().catch(() => {
+      if (clip === video && clip.paused) playback(false);
+    });
+    schedule(clip);
   }
   function playback(on) {
-    if (on===running) return;
-    running=on;
+    if (on === running) return;
     if (on) {
-      videos.forEach(video => video.pause());
-      epoch=performance.now()-frame*1000/scene.fps;
-      raf=requestAnimationFrame(tick);
-    } else cancelAnimationFrame(raf);
+      inRange = true;
+      attachVideo();
+      videos.forEach(other => other.pause());
+      if (video.dataset.failed || video.error) {
+        video = null;
+        attachVideo();
+      }
+      running = true;
+      if (video.src) startClip(video);
+    } else {
+      running = false;
+      video.pause();
+      if (video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(pending);
+      else cancelAnimationFrame(pending);
+    }
     play.setAttribute('aria-label',(on?'Pause':'Play')+' trajectories');
     play.querySelector('use').setAttribute('href',on?'#pause':'#play');
   }
-  play.onclick=()=>playback(!running);
-  seek.oninput=()=>{playback(false);frame=Number(seek.value);draw();};
+  play.onclick = () => playback(!running);
+  speed.onchange = () => { if (video) video.playbackRate = Number(speed.value); };
+  $('track-prev').onclick = () => seekFrame(frame-1);
+  $('track-next').onclick = () => seekFrame(frame+1);
+  seek.oninput = () => seekFrame(Number(seek.value));
   scenes.forEach((btn,i)=>btn.onclick=()=>{if (scene!==gmvmotPositions[i]) setScene(i);});
   views.forEach(btn=>btn.onclick=()=>orient(btn.dataset.view));
   videos.forEach(video=>video.addEventListener('play',()=>playback(false)));
@@ -255,6 +370,7 @@
       tracks.get(selected).points.forEach((point,t)=>{
         if (Math.abs(t-here)<distance) { frame=t; distance=Math.abs(t-here); }
       });
+      return seekFrame(frame);
     }
     draw();
   };
@@ -284,8 +400,7 @@
         const dist=Math.min(Math.hypot(x-p.x,y-p.y),p.label?Math.hypot(x-p.label[0],y-p.label[1]):Infinity);
         if(dist<nearest) { nearest=dist; found=p.id; }
       }
-      selected=selected===found?0:found;
-      picker.value=String(selected); draw();
+      choose(found);
     }
     drag=null;
   };
@@ -313,7 +428,12 @@
       full.querySelector('use').setAttribute('href',expanded?'#exit-full':'#full');
     });
   }
-  setScene(0);
+  const requested = new URLSearchParams(location.search).get('seq');
+  setScene(requested === 'test4' ? 1 : 0);
+  new IntersectionObserver(([entry]) => {
+    inRange = entry.isIntersecting;
+    if (inRange) attachVideo();
+  }, {rootMargin:'240px 0px'}).observe(viewer);
   resize();
   new ResizeObserver(resize).observe(canvas);
   document.addEventListener('visibilitychange',()=>{if(document.hidden) playback(false);});
