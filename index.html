@@ -175,9 +175,23 @@
 </div>
 
 <div id="method" class="wrap" role="tabpanel" aria-labelledby="method-tab" tabindex="0" hidden>
-  <p class="method-intro">A single model tracks objects across cameras and over time. It uses 3D geometry to match observations, and its mistakes guide the generation of new training examples.</p>
+  <section class="method-abstract" aria-labelledby="abstract-h">
+    <h2 id="abstract-h">Abstract</h2>
+    <p>
+      <strong>General multi-view multi-object tracking (MVMOT)</strong> requires a single model to maintain object identities across diverse object categories, motion patterns, and viewing conditions.
+      Even diverse training sets can underrepresent ambiguous matches.
+      A fixed training distribution cannot adapt as the types of identity errors change during training.
+      <strong>Model–Data Co-Evolution</strong> uses the tracker’s association errors to guide the generation of new training examples.
+      It measures how model updates affect identity consistency on other training clips and uses these gains and losses to adjust the distribution of subsequent examples.
+      The <strong>General Association Model</strong> retains geometrically plausible cross-view matches as <strong>competing 3D hypotheses</strong>.
+      It uses motion history to jointly determine which observations correspond across views and which tracks they extend.
+      GMVMOT comprises <strong>448 synchronized six-view sequences across 67 virtual scene categories</strong>, with 64.55 million 2D bounding box annotations.
+      It supports training and systematic evaluation of a single model across diverse scenes.
+      The full model achieves competitive performance on public benchmarks.
+    </p>
+  </section>
 
-  <section aria-labelledby="association-h">
+  <section class="method-detail" aria-labelledby="association-h">
     <div>
       <h2 id="association-h">Association in 3D</h2>
       <p>Two jellyfish can pass at different heights yet appear to meet when viewed from above. A side view reveals the gap between them.</p>
@@ -210,7 +224,7 @@
     </figure>
   </section>
 
-  <section aria-labelledby="feedback-h">
+  <section class="method-detail" aria-labelledby="feedback-h">
     <div>
       <h2 id="feedback-h">Learning from Association Errors</h2>
       <p>As the tracker learns, the situations in which it confuses identities change. A fixed training set may contain too few examples of the cases the tracker still finds difficult.</p>

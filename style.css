@@ -86,16 +86,15 @@ sup { font-size: .65em; line-height: 0; vertical-align: super }
 #home, #method { scroll-margin-top: 100vh }
 
 /* Method */
-.method-intro {
+.method-abstract {
   margin-inline: auto;
-  max-width: 48rem;
-  padding-bottom: clamp(1.6rem, 3vw, 2.25rem);
-  font-size: clamp(1rem, 1.6vw, 1.14rem);
-  text-align: center;
-  text-wrap: balance;
+  max-width: 54rem;
+  padding-block: .5rem clamp(2rem, 3.6vw, 3rem);
 }
+.method-abstract h2 { margin-bottom: 1rem }
+.method-abstract p { font-size: clamp(1rem, 1.5vw, 1.1rem) }
 #method p { color: var(--body); line-height: 1.7 }
-#method section {
+.method-detail {
   display: grid;
   grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
   align-items: center;
@@ -103,7 +102,7 @@ sup { font-size: .65em; line-height: 0; vertical-align: super }
   padding-block: clamp(2rem, 3.6vw, 3rem);
   border-top: 1px solid var(--rule);
 }
-#method h2 {
+.method-detail h2 {
   font-size: clamp(1.55rem, 2.45vw, 2rem);
   text-align: left;
   margin-bottom: .9rem;
@@ -139,7 +138,7 @@ sup { font-size: .65em; line-height: 0; vertical-align: super }
 #method figcaption { font-size: .91rem; line-height: 1.5; color: var(--muted); margin-top: .62rem }
 @media (max-width: 50rem) {
   #method { max-width: 36rem }
-  #method section { grid-template-columns: minmax(0, 1fr); gap: 1.3rem }
+  .method-detail { grid-template-columns: minmax(0, 1fr); gap: 1.3rem }
 }
 
 /* Experimental Details */
