@@ -97,32 +97,34 @@ sup { font-size: .65em; line-height: 0; vertical-align: super }
 #experiments th { background: #f1f5fa }
 
 /* Identity, byline and project resources */
-.masthead { text-align: center; padding: clamp(2rem, 3.5vw, 3.5rem) 0 clamp(1.75rem, 2.7vw, 2.7rem) }
+.masthead { text-align: center; padding: clamp(1.7rem, 2.6vw, 2.6rem) 0 clamp(1.6rem, 2.25vw, 2.25rem) }
 .project {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .14em;
+  gap: .17em;
   color: #134c8b;
   font-size: clamp(2.85rem, 4.2vw, 3.75rem);
   line-height: 1;
   letter-spacing: -.045em;
   font-weight: 750;
 }
-.project img { width: 1.15em; height: 1.15em; object-fit: cover; object-position: left }
+.project img { width: 1.12em; height: 1.12em; object-fit: contain }
 .title-line {
-  display: block;
-  font-size: clamp(1.85rem, 3.3vw, 2.75rem);
-  margin: .23em auto 0;
+  font-size: clamp(1.55rem, 3.75vw, 2.625rem);
+  margin: .32em auto 0;
   text-wrap: balance;
 }
-.title-line span, .authors span, .institutions span { white-space: nowrap }
+.title-line > span { display: block }
+.title-line span span, .authors span { white-space: nowrap }
 .authors, .institutions, .resources { display: flex; flex-wrap: wrap; justify-content: center; align-items: center }
-.authors { color: var(--link); margin-top: 1rem; font-size: 1.2rem; gap: .15rem 1.65rem; line-height: 1.5 }
-.authors sup { margin-left: .1em }
-.institutions { gap: .2rem 1.35rem; color: var(--body); margin-top: .18rem; font-size: 1.05rem }
-.institutions sup { margin-right: .12em }
-.resources { position: relative; gap: .55rem; margin: 1.35rem auto 0 }
+.authors { color: var(--link); margin-top: 1rem; font-size: 1.2rem; gap: .15rem 1.35rem; line-height: 1.5 }
+.authors sup { margin-left: .12em }
+.institutions { gap: .12rem 1.25rem; color: var(--body); margin-top: .35rem; font-size: 1rem; line-height: 1.5 }
+.institutions span { text-wrap: balance }
+.institutions sup { margin-right: .18em; color: var(--link) }
+.correspondence { margin-top: .28rem; font-size: .875rem; color: var(--muted) }
+.resources { position: relative; gap: .55rem; margin: 1.1rem auto 0 }
 .resources details { position: relative }
 .resources summary, .resources > a {
   display: flex;
@@ -358,14 +360,21 @@ code { font: .90rem/1.7 var(--mono); color: #1a385c; user-select: all }
 #history { justify-content: center; padding: .75rem }
 #history img { width: 100% }
 
+@media (max-width: 65rem) {
+  .institutions { max-width: 42rem; margin-inline: auto }
+}
+@media (max-width: 50rem) {
+  .authors { display: grid; grid-template-columns: repeat(3, max-content) }
+}
 @media (min-width: 46.01rem) and (max-width: 60rem) {
   .reference-top { min-height: 4.1rem; padding: .55rem .8rem; font-size: .85rem }
 }
 @media (max-width: 46rem) {
   .masthead { padding: 1.8rem 0 1.55rem }
-  .title-line { font-size: clamp(1.55rem, 5.6vw, 2rem); max-width: 19ch; margin-top: .35em }
+  .title-line { font-size: clamp(1.35rem, 5.7vw, 1.65rem); margin-top: .45em }
+  .title-line > span { display: inline }
   .authors { font-size: 1rem; gap: .18rem .9rem }
-  .institutions { font-size: .96rem; gap: .18rem .95rem }
+  .institutions { font-size: .92rem; gap: .15rem .95rem }
   .resources { margin-top: 1.05rem; gap: .48rem }
   .resources details { position: static }
   .resources > a, .resources summary { font-size: .92rem; padding-inline: .9rem; min-height: 2.45rem }
@@ -389,9 +398,13 @@ code { font: .90rem/1.7 var(--mono); color: #1a385c; user-select: all }
   code { font-size: .86rem }
 }
 @media (max-width: 36rem) {
+  .institutions { flex-direction: column }
   .resources { max-width: 22rem }
   .resources > a, .resources summary { padding-inline: .82rem; gap: .36rem }
   .clock .slash, #duration { display: none }
+}
+@media (max-width: 26rem) {
+  .authors { grid-template-columns: repeat(2, max-content); column-gap: 1.2rem }
 }
 @media (max-width: 23rem) {
   .authors { font-size: .92rem; column-gap: .56rem }
