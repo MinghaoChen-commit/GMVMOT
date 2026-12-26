@@ -106,23 +106,11 @@ sup { font-size: .65em; line-height: 0; vertical-align: super }
   border: 1px solid #c8c8c8;
   border-radius: .45rem;
 }
-/* Indicate keyboard focus on the label without framing the diagram or page. */
-#method:focus-visible, #framework-open:focus-visible { outline: none }
-#method:focus-visible .method-abstract h2, #framework-open:focus-visible span {
+#method:focus-visible { outline: none }
+#method:focus-visible .method-abstract h2 {
   text-decoration: underline 2px;
   text-underline-offset: .2em;
 }
-#framework-open span {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  padding-top: .65rem;
-  font-size: .93rem;
-  font-weight: 600;
-  color: var(--link);
-}
-#framework-open svg { width: 1em; height: 1em }
-#framework-open:hover span { text-decoration: underline }
 #framework-viewer {
   width: 96vw;
   max-width: none;
