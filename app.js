@@ -3,7 +3,8 @@
   const $ = id => document.getElementById(id);
   const wall = $('wall'), seek = $('seek'), playback = $('playback');
   const layers = Array.from(document.querySelectorAll('[data-layer]'));
-  const videos = Array.from(document.querySelectorAll('video'));
+  const homeVideos = Array.from(document.querySelectorAll('#home video'));
+  const trackingVideos = Array.from(document.querySelectorAll('.tracking-result video'));
   // A local build embeds the same media in script blocks instead of loading files.
   const movies = new Map();
   function videoURL(key) {
@@ -278,11 +279,20 @@
     if (event.target === viewer) viewer.close();
   };
 
-  videos.forEach(video => {
+  homeVideos.forEach(video => {
     video.muted = true;
     video.autoplay = false;
     if (video !== wall) video.addEventListener('error', () => {
       $('film-problem').textContent = 'A video could not be played. Check the H.264 support in this browser.';
+    });
+  });
+
+  trackingVideos.forEach(video => {
+    video.addEventListener('play', () => {
+      for (const other of trackingVideos) if (other !== video) other.pause();
+    });
+    video.addEventListener('error', () => {
+      $('tracking-problem').textContent = 'Unable to play this tracking video. Check the connection and H.264 support.';
     });
   });
 
@@ -292,10 +302,14 @@
   const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
   const pageIds = new Set(tabs.map(tab => tab.getAttribute('aria-controls')));
   let activePage;
-  let resumeVideos = videos;
+  let resumeVideos = homeVideos;
+  function loadEmbeddedVideo(video) {
+    if (video.dataset.clip && !video.hasAttribute('src')) video.src = videoURL(video.dataset.clip);
+  }
   function showPage() {
     const fragment = location.hash.slice(1);
-    const page = pageIds.has(fragment) ? fragment : 'home';
+    const results = fragment === 'qualitative-results';
+    const page = results ? 'method' : pageIds.has(fragment) ? fragment : 'home';
     if (page === activePage) return;
     if (viewer.open) viewer.close();
     masthead.hidden = page === 'experiments';
@@ -306,21 +320,23 @@
       tab.tabIndex = selected ? 0 : -1;
       $(id).hidden = !selected;
     }
+    if (page === 'method') trackingVideos.forEach(loadEmbeddedVideo);
+    else trackingVideos.forEach(video => video.pause());
     if (page !== 'home') {
-      if (activePage === 'home') resumeVideos = videos.filter(video => !video.paused);
-      videos.forEach(video => {
+      if (activePage === 'home') resumeVideos = homeVideos.filter(video => !video.paused);
+      homeVideos.forEach(video => {
         video.autoplay = false;
         video.pause();
       });
     } else {
       resumeVideos.forEach(video => {
-        if (video.dataset.clip && !video.hasAttribute('src')) video.src = videoURL(video.dataset.clip);
+        loadEmbeddedVideo(video);
         play(video);
       });
     }
-    if (activePage) {
+    if (activePage || results) {
       const target = $(fragment);
-      if (target && $('home').contains(target) && target !== $('home')) {
+      if (results || (target && $('home').contains(target) && target !== $('home'))) {
         target.scrollIntoView({ behavior: 'instant' });
       } else {
         window.scrollTo({ top: 0, behavior: 'instant' });
