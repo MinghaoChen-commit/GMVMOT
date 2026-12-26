@@ -9,6 +9,8 @@
   <link rel="icon" href="assets/brand/gmvmot-mark.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
+  <script src="assets/method/positions.js" defer></script>
+  <script src="assets/method/tracking.js" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -229,64 +231,38 @@
     <p id="tracking-problem" role="status"></p>
   </section>
 
-  <section class="method-detail" aria-labelledby="association-h">
-    <div>
-      <h2 id="association-h">Association in 3D</h2>
-      <p>Two jellyfish can pass at different heights yet appear to meet when viewed from above. A side view reveals the gap between them.</p>
-      <p>The model reasons in 3D to answer two questions together. Which observations from different cameras show the same object? Which track does that object belong to?</p>
-    </div>
-    <figure>
-      <div class="method-figure">
-        <svg id="projection" viewBox="0 0 480 224" role="img" aria-label="Two illustrative trajectories nearly coincide from above but remain separated in height.">
-          <path id="floor-grid" stroke="#d2dfec" stroke-width="1.2" d="M30 -80H450V80H30ZM30 -40H450M30 0H450M30 40H450M90 -80V80M150 -80V80M210 -80V80M270 -80V80M330 -80V80M390 -80V80"/>
-          <g id="track-a" color="#135eae">
-            <path stroke-dasharray="4 5" opacity=".55"/>
-            <path stroke-width="4"/>
-            <circle r="8" fill="currentColor" stroke="white" stroke-width="2.5"/>
-            <text x="20">A</text>
-          </g>
-          <g id="track-b" color="#008177">
-            <path stroke-dasharray="4 5" opacity=".55"/>
-            <path stroke-width="4"/>
-            <circle r="8" fill="currentColor" stroke="white" stroke-width="2.5"/>
-            <text x="20">B</text>
-          </g>
-        </svg>
-        <div class="view-angle">
-          <button type="button" data-angle="0">Top view</button>
-          <input id="angle" type="range" min="0" max="90" value="40" aria-label="Viewing angle from above" aria-describedby="projection-caption">
-          <button type="button" data-angle="90">Side view</button>
+  <section id="tracking-3d" aria-labelledby="tracking-3d-title">
+    <h2 id="tracking-3d-title">3D Tracking</h2>
+    <p>Drag to rotate the scene. Select an ID to follow its predicted trajectory.</p>
+    <figure id="trajectory-view">
+      <div class="trajectory-header">
+        <div class="toggle" role="group" aria-label="Tracking dataset">
+          <button type="button" aria-pressed="true" data-scene="0">3D-ZeF</button>
+          <button type="button" aria-pressed="false" data-scene="1">SynFish</button>
+        </div>
+        <span id="scene-info"></span>
+        <div class="toggle" role="group" aria-label="Camera view">
+          <button type="button" aria-pressed="true" data-view="3d" title="Reset 3D view">3D</button>
+          <button type="button" aria-pressed="false" data-view="top">Top</button>
+          <button type="button" aria-pressed="false" data-view="side">Side</button>
         </div>
       </div>
-      <figcaption id="projection-caption">Drag the slider to rotate the view. The dots mark the two objects at the same instant along schematic paths.</figcaption>
-    </figure>
-  </section>
-
-  <section class="method-detail" aria-labelledby="feedback-h">
-    <div>
-      <h2 id="feedback-h">Learning from Association Errors</h2>
-      <p>As the tracker learns, the situations in which it confuses identities change. A fixed training set may contain too few examples of the cases the tracker still finds difficult.</p>
-      <p>The tracker’s current errors guide the generation of new examples. These join the existing examples in subsequent training, so the training distribution evolves with the model.</p>
-    </div>
-    <figure>
-      <div class="method-figure">
-        <svg class="feedback-loop" viewBox="0 0 480 230" role="img" aria-label="Training examples feed the tracker. Its association errors guide the generation of new examples for further training.">
-          <g color="#135eae">
-            <path d="M80 76V60Q80 49 91 49H389Q400 49 400 60V76m-7 -8 7 8 7 -8" stroke-width="2.5"/>
-            <text x="240" y="28">Train on existing and new examples</text>
-            <use href="#database" x="60" y="86" width="40" height="40"/>
-            <text x="80" y="146">Training data</text>
-          </g>
-          <g color="#00796f">
-            <use href="#network" x="380" y="86" width="40" height="40"/>
-            <text x="400" y="146">Tracker</text>
-            <path d="M400 164V172Q400 183 389 183H91Q80 183 80 172V164m-7 8 7 -8 7 8" stroke-width="2.5"/>
-            <text x="240" y="205">Generate examples from association errors</text>
-          </g>
-        </svg>
+      <div class="trajectory-stage">
+        <div class="trajectory-inspector">
+          <select id="track-id" aria-label="Highlight a predicted track"></select>
+          <span id="track-position"></span>
+        </div>
+        <canvas id="track-space" tabindex="0" role="img" aria-describedby="track-help" aria-label="Three-dimensional predicted tracks. Use the arrow keys to rotate, Home to reset."></canvas>
       </div>
-      <figcaption>Training loop schematic. Feedback from the tracker guides which examples to generate next.</figcaption>
+      <div class="trajectory-controls">
+        <button id="track-play" type="button" aria-label="Play trajectories"><svg aria-hidden="true"><use href="#play"/></svg></button>
+        <span id="track-frame"></span>
+        <input id="track-seek" type="range" min="0" step="1" aria-label="Tracking frame">
+        <span id="track-time"></span>
+        <button id="track-full" type="button" aria-label="Full screen" hidden><svg aria-hidden="true"><use href="#full"/></svg></button>
+      </div>
     </figure>
+    <p id="track-help">Dots mark 3D positions predicted by R17. Trails show up to three seconds of motion and break at missing frames.</p>
   </section>
 </div>
 

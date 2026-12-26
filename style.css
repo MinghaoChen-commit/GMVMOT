@@ -181,45 +181,85 @@ body:has(#framework-viewer[open]) { overflow: hidden }
   background: #eef2f7;
 }
 .tracking-result video:fullscreen { border: none; border-radius: 0; background: #000 }
-.method-detail {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(1.8rem, 5vw, 4rem);
-  padding-block: clamp(2rem, 3.6vw, 3rem);
-  border-top: 1px solid var(--rule);
+/* 3D tracking */
+#tracking-3d { padding-block: clamp(2rem, 3.6vw, 3rem) 1rem; border-top: 1px solid var(--rule) }
+#tracking-3d h2 { margin-bottom: .75rem }
+#tracking-3d > p { text-align: center; text-wrap: balance }
+#trajectory-view {
+  margin-top: 1.35rem;
+  border: 1px solid #cdd8e4;
+  border-radius: .6rem;
+  background: white;
+  overflow: hidden;
+  font-size: .92rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
-.method-detail h2 {
-  font-size: clamp(1.55rem, 2.45vw, 2rem);
-  text-align: left;
-  margin-bottom: .9rem;
-  text-wrap: balance;
+.trajectory-header, .trajectory-controls, .trajectory-inspector {
+  display: flex;
+  gap: .9rem;
+  align-items: center;
+  padding: .7rem 1rem;
+}
+.trajectory-header { border-bottom: 1px solid var(--rule) }
+#scene-info { margin-right: auto }
+.trajectory-stage {
+  position: relative;
+  height: clamp(24rem, 50vw, 34rem);
+  background: linear-gradient(#fff 0%, #f5f9fd 100%);
+}
+.trajectory-inspector { position: absolute; z-index: 1; left: 0; top: 0; pointer-events: none }
+#track-id {
+  pointer-events: auto;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  background: white;
+  border: 1px solid #cdd8e4;
+  border-radius: .4rem;
+  padding: .35rem .5rem;
+  cursor: pointer;
+}
+#track-position { font-size: .86rem; line-height: 1.4 }
+#track-space {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -3px;
+}
+#track-space:active { cursor: grabbing }
+.trajectory-controls { border-top: 1px solid var(--rule); padding-block: .55rem; gap: .72rem }
+#track-play { color: white; background: var(--blue); border-radius: 50% }
+#track-play:hover { background: var(--link) }
+#track-seek { flex: 1; min-width: 0; margin: 0; height: 2.4rem; accent-color: var(--blue) }
+#track-frame { min-width: 5.4rem; color: var(--ink); font-weight: 600 }
+#track-time { min-width: 7.1rem; text-align: right }
+#tracking-3d #track-help { margin-top: .72rem; color: var(--muted); font-size: .91rem }
+#trajectory-view:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; margin: 0 }
+#trajectory-view:fullscreen .trajectory-stage { flex: 1; min-height: 0 }
+@media (max-width: 46rem) {
+  .trajectory-header { flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .62rem }
+  #trajectory-view .toggle button { padding-inline: .56rem; min-width: 2rem; min-height: 2.1rem }
+  #scene-info { order: 1; width: 100%; font-size: .86rem; text-align: center }
+  .trajectory-controls, .trajectory-inspector { padding: .55rem .65rem; gap: .55rem }
+  .trajectory-stage { height: clamp(18rem, 88vw, 26rem) }
+  #track-position { font-size: .77rem }
+  #track-frame { min-width: 4.7rem; font-size: .85rem }
+}
+@media (max-width: 35rem) {
+  #track-time { display: none }
+}
+@media (max-width: 23rem) {
+  #trajectory-view .toggle button { font-size: .81rem; padding-inline: .32rem }
+}
+@media (max-height: 28rem) {
+  #trajectory-view:fullscreen #scene-info { display: none }
+  #trajectory-view:fullscreen .trajectory-header, #trajectory-view:fullscreen .trajectory-controls { padding-block: .17rem }
 }
 #method p + p { margin-top: .8rem }
-.method-figure svg { width: 100%; height: auto }
-.method-figure text {
-  fill: currentColor;
-  stroke: none;
-  text-anchor: middle;
-  dominant-baseline: central;
-  font-size: 19px;
-  font-weight: 600;
-}
-.view-angle {
-  display: flex;
-  align-items: center;
-  padding: .15rem .8rem;
-  gap: .8rem;
-  background: white;
-  border-top: 1px solid var(--rule);
-}
-.view-angle button { color: var(--link); font-weight: 600; font-size: .9rem }
-.view-angle button:hover { text-decoration: underline }
-#angle { flex: 1; min-width: 0; margin: 0; height: 2rem; accent-color: var(--blue) }
 #method figcaption { font-size: .91rem; line-height: 1.5; color: var(--muted); margin-top: .62rem }
-@media (max-width: 50rem) {
-  .method-detail { grid-template-columns: minmax(0, 1fr); gap: 1.3rem }
-}
 
 /* Experimental Details */
 #experiments {

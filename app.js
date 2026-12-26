@@ -220,40 +220,6 @@
   }
   installComparison();
 
-  // An orthographic view of two illustrative 3D paths. Only the camera rotates.
-  const angle = $('angle');
-  function projectTracks() {
-    const radians = Number(angle.value) * Math.PI / 180;
-    const depth = Math.cos(radians), height = Math.sin(radians);
-    const y = (d, z) => 112 + depth * d - height * z;
-    $('floor-grid').setAttribute('transform', `translate(0 ${y(0, -65)}) scale(1 ${depth})`);
-    function drawTrack(group, points) {
-      const [guide, path] = group.querySelectorAll('path');
-      const positions = points.map(([x, d, z]) => [x, y(d, z)]);
-      const [start, c1, c2, current, c3, c4, end] = positions;
-      path.setAttribute('d', `M${start} C${c1} ${c2} ${current} C${c3} ${c4} ${end}`);
-      guide.setAttribute('d', `M${current} V${y(points[3][1], -65)}`);
-      group.querySelector('circle').setAttribute('transform', `translate(${current})`);
-      group.querySelector('text').setAttribute('y', start[1]);
-    }
-    drawTrack($('track-a'), [
-      [38, -58, 34], [120, -78, 25], [175, -24, 54], [237, -2, 52],
-      [299, 20, 50], [352, 66, 20], [445, 56, 33]
-    ]);
-    drawTrack($('track-b'), [
-      [38, 64, -26], [110, 75, -52], [177, 27, -32], [243, 2, -36],
-      [309, -23, -40], [380, -73, -21], [445, -63, -25]
-    ]);
-    angle.setAttribute('aria-valuetext', angle.value + ' degrees from the top view');
-  }
-  angle.oninput = projectTracks;
-  document.querySelectorAll('[data-angle]').forEach(button => {
-    button.onclick = () => {
-      angle.value = button.dataset.angle;
-      projectTracks();
-    };
-  });
-  projectTracks();
 
   // Reuse the same image in the dialog, including in the single-file offline build.
   const viewer = $('framework-viewer');
@@ -308,7 +274,7 @@
   }
   function showPage() {
     const fragment = location.hash.slice(1);
-    const results = fragment === 'qualitative-results';
+    const results = fragment === 'qualitative-results' || fragment === 'tracking-3d';
     const page = results ? 'method' : pageIds.has(fragment) ? fragment : 'home';
     if (page === activePage) return;
     if (viewer.open) viewer.close();

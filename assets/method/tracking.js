@@ -1,0 +1,329 @@
+// Orthographic projection of R17 predictions in dataset coordinates.
+(() => {
+  const $ = id => document.getElementById(id);
+  const viewer = $('trajectory-view');
+  const canvas = $('track-space');
+  const ctx = canvas.getContext('2d');
+  const seek = $('track-seek'), picker = $('track-id'), play = $('track-play');
+  const scenes = [...viewer.querySelectorAll('[data-scene]')];
+  const views = [...viewer.querySelectorAll('[data-view]')];
+  const videos = [...document.querySelectorAll('.tracking-result video')];
+  const colors = [
+    '#1474cc', '#df6022', '#009784', '#9c4ac7', '#cc366b', '#228930', '#c28b09', '#4453c5',
+    '#069dc3', '#d94339', '#6e8c19', '#7955dc', '#ae550e', '#038fba', '#3443a2', '#b34c90',
+    '#c27522', '#0d8372', '#6f65b9', '#277eae', '#a9573d', '#657820'
+  ];
+  const halfPi = Math.PI / 2;
+  const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+  let scene, tracks, bounds, frame, selected, yaw, pitch, width, height;
+  let targets = [], drag = null, running = false, raf, epoch;
+  const color = id => tracks.get(id).color;
+  const visible = id => !selected || selected === id;
+
+  function setScene(index) {
+    scene = gmvmotPositions[index];
+    scenes.forEach((btn,i) => btn.setAttribute('aria-pressed', String(i === index)));
+    $('scene-info').textContent = 'Sequence ' + scene.sequence + ' · ' + scene.cameras + ' cameras · ' + scene.fps + ' Hz';
+    tracks = new Map();
+    bounds = Array.from({length: 3}, () => [Infinity, -Infinity]);
+    // Sparse arrays preserve dropped predictions. Never interpolate a missing frame.
+    scene.frames.forEach((row, t) => {
+      for (let i = 0; i < row.length; i += 4) {
+        const id = row[i], point = row.slice(i+1, i+4);
+        if (!tracks.has(id)) tracks.set(id, {color: colors[tracks.size % colors.length], points: []});
+        tracks.get(id).points[t] = point;
+        point.forEach((v,j) => {
+          bounds[j][0] = Math.min(bounds[j][0], v);
+          bounds[j][1] = Math.max(bounds[j][1], v);
+        });
+      }
+    });
+    bounds = bounds.map(([lo, hi]) => [Math.floor(lo), Math.ceil(hi)]);
+    picker.replaceChildren(new Option('All IDs', '0'));
+    for (const id of [...tracks.keys()].sort((a,b) => a-b)) picker.add(new Option('ID ' + id, id));
+    selected = 0;
+    frame = scene.initial;
+    seek.max = scene.frames.length - 1;
+    epoch = performance.now() - frame * 1000 / scene.fps;
+    orient('3d');
+  }
+
+  function orient(preset) {
+    yaw = preset === '3d' ? (scene === gmvmotPositions[0] ? .62 : .93) : 0;
+    pitch = preset === 'top' ? halfPi : preset === 'side' ? 0 : .41;
+    for (const btn of views) btn.setAttribute('aria-pressed', String(btn.dataset.view === preset));
+    draw();
+  }
+
+  function resize() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    if (!width || !height) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2.5);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    draw();
+  }
+
+  function camera() {
+    const [dx,dy,dz] = bounds.map(([a,b]) => b-a);
+    const [cx,cy,cz] = bounds.map(([a,b]) => (a+b)/2);
+    const c = Math.cos(yaw), s = Math.sin(yaw), u = Math.cos(pitch), v = Math.sin(pitch);
+    const sx = dx*Math.abs(c) + dy*Math.abs(s);
+    const sy = (dx*Math.abs(s) + dy*Math.abs(c))*v + dz*u;
+    const top = Math.min(62, $('track-id').offsetHeight + 19);
+    const pad = width < 530 || height < 300 ? 28 : 43;
+    const scale = Math.max(.1, Math.min((width-2*pad)/sx, (height-top-pad-12)/sy));
+    return ([x,y,z]) => {
+      const a = x-cx, b = y-cy, h = z-cz, d = b*c - a*s;
+      return [width/2 + scale*(a*c+b*s), (height+top-pad+12)/2 - scale*(d*v+h*u), h*v-d*u];
+    };
+  }
+  function path(points, stroke, lineWidth, fill) {
+    ctx.beginPath();
+    ctx.moveTo(points[0][0], points[0][1]);
+    for (let i=1; i<points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+    if (fill) { ctx.closePath(); ctx.fillStyle=fill; ctx.fill(); }
+    ctx.lineWidth=lineWidth;
+    ctx.strokeStyle=stroke;
+    ctx.stroke();
+  }
+  function dot(x,y,r,fill) {
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=fill; ctx.fill();
+  }
+  function grid(project) {
+    const [[x0,x1],[y0,y1],[z0,z1]] = bounds;
+    const xf = Math.sin(yaw) >= 0 ? x1 : x0, xb = xf===x1 ? x0 : x1;
+    const yf = Math.cos(yaw) >= 0 ? y0 : y1, yb = yf===y0 ? y1 : y0;
+    const step = width < 560 ? 10 : 5;
+    function plane(i,j,k,fixed,fill) {
+      const a = bounds[i], b = bounds[j];
+      function position(x,y) {
+        const p = [];
+        p[i]=x; p[j]=y; p[k]=fixed;
+        return project(p);
+      }
+      path([position(a[0],b[0]),position(a[1],b[0]),position(a[1],b[1]),position(a[0],b[1])], '#c3d4e3', 1.15, fill);
+      for (let x = Math.floor(a[0]/step+1)*step; x<a[1]; x+=step)
+        path([position(x,b[0]),position(x,b[1])], '#d6e2ec', .95);
+      for (let y = Math.floor(b[0]/step+1)*step; y<b[1]; y+=step)
+        path([position(a[0],y),position(a[1],y)], '#d6e2ec', .95);
+    }
+    if (Math.abs(Math.sin(yaw)*Math.cos(pitch))>.006) plane(1,2,0,xb,'#f1f6fb');
+    if (Math.abs(Math.cos(yaw)*Math.cos(pitch))>.006) plane(0,2,1,yb,'#f7fafd');
+    if (pitch>.006) plane(0,1,2,z0,'#e9f2fb');
+    const small = width<560 || height<300;
+    function axis(i,base,label) {
+      const xy = v => { const p = base.slice(); p[i]=v; return project(p); };
+      const [lo,hi]=bounds[i], a=xy(lo), b=xy(hi);
+      const dx=b[0]-a[0], dy=b[1]-a[1], len=Math.hypot(dx,dy);
+      if (len<36) return;
+      let nx=-dy/len, ny=dx/len;
+      const centre=project(bounds.map(([l,h])=>(l+h)/2));
+      if (nx*(a[0]-centre[0])+ny*(a[1]-centre[1])<0) { nx=-nx; ny=-ny; }
+      path([a,b], '#94acc1', 1.3);
+      if (!small && len>115) {
+        ctx.font='12px Segoe UI, Arial, sans-serif'; ctx.fillStyle='#5d738b';
+        for (let v=Math.ceil(lo/step)*step; v<hi; v+=step) {
+          if (Math.min(v-lo,hi-v)*len/(hi-lo)<18) continue;
+          const [x,y]=xy(v);
+          ctx.fillText(v,x+nx*15,y+ny*15);
+        }
+      }
+      const [x,y]=xy((lo+hi)/2);
+      ctx.font='bold '+(small?12:15)+'px Segoe UI, Arial, sans-serif';
+      ctx.fillStyle='#385776';
+      ctx.fillText(label,x+nx*(small?14:32),y+ny*(small?14:32));
+    }
+    if (pitch>.065 || Math.abs(Math.cos(yaw))>=.7) axis(0,[0,yf,z0],'X');
+    if (pitch>.065 || Math.abs(Math.cos(yaw))<.7) axis(1,[xf,0,z0],'Y');
+    if (Math.cos(pitch)>.1) axis(2,[Math.cos(yaw)>=0?x0:x1,Math.sin(yaw)>=0?y0:y1,0],'Z');
+  }
+
+  function draw() {
+    if (!width || !height || !scene) return;
+    ctx.clearRect(0,0,width,height);
+    ctx.lineJoin=ctx.lineCap='round';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    const project=camera();
+    grid(project);
+    const radius=clamp(Math.min(width/104,height/58),5,9);
+    const period=3*scene.fps;
+    const heads=[];
+    for (const [id,track] of tracks) {
+      const p=track.points[frame];
+      if (p) heads.push({id, point:project(p), foot:project([p[0],p[1],bounds[2][0]])});
+    }
+    heads.sort((a,b) => Number(a.id===selected)-Number(b.id===selected) || a.point[2]-b.point[2]);
+    if (pitch>.04 && pitch<halfPi-.04) {
+      ctx.setLineDash([3,4]);
+      for (const {id,point,foot} of heads) {
+        if (!visible(id)) continue;
+        ctx.globalAlpha=.42;
+        path([point,foot],color(id),1.15);
+        dot(foot[0],foot[1],radius*.46,color(id));
+      }
+      ctx.setLineDash([]);
+    }
+    // Fade older segments without changing their coordinates or joining gaps.
+    for (const [id,track] of tracks) {
+      if (!visible(id)) continue;
+      let points=[];
+      const band=Math.ceil(period/18);
+      for (let t=Math.max(0,frame-period);t<=frame;t++) {
+        const p=track.points[t];
+        if (p) points.push(project(p));
+        if (t===frame || (frame-t)%band===0 || !p) {
+          if (points.length>1) {
+            const f=1-(frame-t)/period;
+            ctx.globalAlpha=.08+.9*f;
+            path(points,track.color,(selected?1.4:1)*(.9+radius*.32*f));
+          }
+          points=p?[points[points.length-1]]:[];
+        }
+      }
+    }
+    targets=[];
+    for (const {id,point:[x,y]} of heads) {
+      const focus=visible(id);
+      const r=focus?radius*(selected?1.22:1):radius*.75;
+      ctx.globalAlpha=focus?1:.19;
+      const fill=ctx.createRadialGradient(x-r*.31,y-r*.4,0,x,y,r);
+      fill.addColorStop(0,'#ffffff'); fill.addColorStop(.4,color(id)); fill.addColorStop(1,color(id));
+      dot(x,y,r+1.8,'white');
+      dot(x,y,r,fill);
+      targets.push({id,x,y});
+    }
+    ctx.globalAlpha=1;
+    const labelSize=width<560?11:14;
+    const placed=[];
+    ctx.font='bold '+labelSize+'px Segoe UI, Arial, sans-serif';
+    for (const target of targets) {
+      const {id,x,y}=target;
+      if (!visible(id)) continue;
+      const offset=radius+labelSize*.85+(selected?3:0);
+      const possible=[[1,-.55],[-1,-.55],[1,.65],[-1,.65],[0,-1],[0,1]];
+      for (const [dx,dy] of possible) {
+        const a=x+offset*dx,b=y+offset*dy;
+        if (a<10 || a>width-10 || b<12 || b>height-12) continue;
+        if (!selected && targets.some(q=>q!==target && Math.hypot(a-q.x,b-q.y)<radius+10)) continue;
+        if (placed.some(q=>Math.abs(a-q[0])<labelSize*1.6 && Math.abs(b-q[1])<labelSize+2)) continue;
+        ctx.strokeStyle='white'; ctx.lineWidth=3.8;
+        ctx.strokeText(id,a,b); ctx.fillStyle=color(id); ctx.fillText(id,a,b);
+        placed.push([a,b]); target.label=[a,b]; break;
+      }
+    }
+    const xyz=selected && tracks.get(selected).points[frame];
+    $('track-position').textContent=!selected ? heads.length+' active tracks' :
+      xyz ? xyz.map((v,i) => 'XYZ'[i]+' '+v.toFixed(2)).join('  ·  ') : 'No prediction in this frame';
+    $('track-frame').textContent='Frame '+frame;
+    $('track-time').textContent=(frame/scene.fps).toFixed(1)+' / '+(scene.frames.length/scene.fps).toFixed(1)+' s';
+    seek.value=frame;
+    seek.setAttribute('aria-valuetext','Frame '+frame+' of '+seek.max);
+  }
+
+  function tick(now) {
+    const next=Math.max(0,Math.floor((now-epoch)*scene.fps/1000))%scene.frames.length;
+    if (next!==frame) { frame=next; draw(); }
+    raf=requestAnimationFrame(tick);
+  }
+  function playback(on) {
+    if (on===running) return;
+    running=on;
+    if (on) {
+      videos.forEach(video => video.pause());
+      epoch=performance.now()-frame*1000/scene.fps;
+      raf=requestAnimationFrame(tick);
+    } else cancelAnimationFrame(raf);
+    play.setAttribute('aria-label',(on?'Pause':'Play')+' trajectories');
+    play.querySelector('use').setAttribute('href',on?'#pause':'#play');
+  }
+  play.onclick=()=>playback(!running);
+  seek.oninput=()=>{playback(false);frame=Number(seek.value);draw();};
+  scenes.forEach((btn,i)=>btn.onclick=()=>{if (scene!==gmvmotPositions[i]) setScene(i);});
+  views.forEach(btn=>btn.onclick=()=>orient(btn.dataset.view));
+  videos.forEach(video=>video.addEventListener('play',()=>playback(false)));
+  picker.onchange=()=>{
+    selected=Number(picker.value);
+    // Jump to the nearest observation if this ID is absent at the cursor.
+    if (selected && !tracks.get(selected).points[frame]) {
+      playback(false);
+      const here=frame;
+      let distance=Infinity;
+      tracks.get(selected).points.forEach((point,t)=>{
+        if (Math.abs(t-here)<distance) { frame=t; distance=Math.abs(t-here); }
+      });
+    }
+    draw();
+  };
+  function rotate(a,b) {
+    yaw=a; pitch=clamp(b,0,halfPi);
+    for(const btn of views) btn.setAttribute('aria-pressed',String(btn.dataset.view==='3d'));
+    draw();
+  }
+  canvas.onpointerdown=e=>{
+    if (!e.isPrimary || e.button!==0) return;
+    canvas.setPointerCapture(e.pointerId);
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,moved:false};
+  };
+  canvas.onpointermove=e=>{
+    if(!drag || drag.id!==e.pointerId) return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if (Math.hypot(dx,dy)>4) drag.moved=true;
+    if (drag.moved) rotate(drag.yaw+dx*4/width,drag.pitch+dy*2.4/height);
+  };
+  canvas.onpointerup=e=>{
+    if (!drag || drag.id!==e.pointerId) return;
+    if (!drag.moved) {
+      const rect=canvas.getBoundingClientRect();
+      const x=e.clientX-rect.left,y=e.clientY-rect.top;
+      let nearest=19, found=0;
+      for(const p of targets) {
+        const dist=Math.min(Math.hypot(x-p.x,y-p.y),p.label?Math.hypot(x-p.label[0],y-p.label[1]):Infinity);
+        if(dist<nearest) { nearest=dist; found=p.id; }
+      }
+      selected=selected===found?0:found;
+      picker.value=String(selected); draw();
+    }
+    drag=null;
+  };
+  canvas.onlostpointercapture=()=>{drag=null;};
+  canvas.onkeydown=e=>{
+    const delta={ArrowLeft:[-.12,0], ArrowRight:[.12,0], ArrowUp:[0,.1], ArrowDown:[0,-.1]}[e.key];
+    if (delta) rotate(yaw+delta[0],pitch+delta[1]);
+    else if (e.key==='Home') orient('3d');
+    else if (e.key===' ') playback(!running);
+    else return;
+    e.preventDefault();
+  };
+  const full=$('track-full');
+  if (document.fullscreenEnabled && viewer.requestFullscreen) {
+    full.hidden=false;
+    full.onclick=async()=>{
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await viewer.requestFullscreen();
+      } catch { full.hidden=true; }
+    };
+    document.addEventListener('fullscreenchange',()=>{
+      const expanded=document.fullscreenElement===viewer;
+      full.setAttribute('aria-label',expanded?'Exit full screen':'Full screen');
+      full.querySelector('use').setAttribute('href',expanded?'#exit-full':'#full');
+    });
+  }
+  setScene(0);
+  resize();
+  new ResizeObserver(resize).observe(canvas);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) playback(false);});
+  let firstView=true;
+  new IntersectionObserver(([entry])=>{
+    if (!entry.isIntersecting) playback(false);
+    else if (firstView && entry.intersectionRatio>=.4) {
+      firstView=false;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && videos.every(v=>v.paused) && !document.hidden)
+        playback(true);
+    }
+  },{threshold:[0,.4]}).observe(viewer);
+})();
