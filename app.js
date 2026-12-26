@@ -254,6 +254,30 @@
   });
   projectTracks();
 
+  // Reuse the same image in the dialog, including in the single-file offline build.
+  const viewer = $('framework-viewer');
+  const viewport = viewer.querySelector('.framework-scroll');
+  const zoom = $('framework-zoom');
+  function setActualSize(enabled) {
+    viewport.classList.toggle('actual-size', enabled);
+    zoom.setAttribute('aria-pressed', String(enabled));
+    viewport.scrollTop = viewport.scrollLeft = 0;
+  }
+  $('framework-open').onclick = () => {
+    if (!viewport.firstElementChild) {
+      const image = $('framework-image').cloneNode();
+      image.removeAttribute('id');
+      image.loading = 'eager';
+      viewport.append(image);
+    }
+    viewer.showModal();
+    setActualSize(false);
+  };
+  zoom.onclick = () => setActualSize(zoom.getAttribute('aria-pressed') !== 'true');
+  viewer.onclick = event => {
+    if (event.target === viewer) viewer.close();
+  };
+
   videos.forEach(video => {
     video.muted = true;
     video.autoplay = false;
@@ -273,6 +297,7 @@
     const fragment = location.hash.slice(1);
     const page = pageIds.has(fragment) ? fragment : 'home';
     if (page === activePage) return;
+    if (viewer.open) viewer.close();
     masthead.hidden = page === 'experiments';
     for (const tab of tabs) {
       const id = tab.getAttribute('aria-controls');

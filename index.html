@@ -191,6 +191,28 @@
     </p>
   </section>
 
+  <section class="framework" aria-labelledby="framework-h">
+    <h2 id="framework-h">Framework Overview</h2>
+    <figure>
+      <button type="button" id="framework-open" aria-haspopup="dialog" aria-controls="framework-viewer" aria-label="Enlarge framework diagram">
+        <img id="framework-image" src="assets/method/framework.webp" width="2580" height="1770" loading="lazy" decoding="async" alt="Model–data co-evolution, multi-view observations and object association">
+        <span><svg aria-hidden="true"><use href="#full"/></svg>Enlarge figure</span>
+      </button>
+      <figcaption>
+        <strong>(a)</strong> Association errors guide sample generation, while replay estimates how each update affects identity consistency on other training clips.
+        <strong>(b)</strong> Cameras observe the same 3D motion from different viewpoints.
+        <strong>(c)</strong> The model uses track memory to select among competing 3D hypotheses and extend tracks.
+      </figcaption>
+    </figure>
+    <dialog id="framework-viewer" aria-labelledby="framework-h">
+      <form method="dialog">
+        <button type="button" id="framework-zoom" aria-pressed="false">Actual size</button>
+        <button autofocus>Close</button>
+      </form>
+      <div class="framework-scroll" role="region" aria-label="Enlarged framework diagram" tabindex="0"></div>
+    </dialog>
+  </section>
+
   <section class="method-detail" aria-labelledby="association-h">
     <div>
       <h2 id="association-h">Association in 3D</h2>

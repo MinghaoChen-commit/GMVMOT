@@ -94,6 +94,49 @@ sup { font-size: .65em; line-height: 0; vertical-align: super }
 .method-abstract h2 { margin-bottom: 1rem }
 .method-abstract p { font-size: clamp(1rem, 1.5vw, 1.1rem) }
 #method p { color: var(--body); line-height: 1.7 }
+.framework { padding-bottom: clamp(2rem, 3.6vw, 3rem) }
+#framework-open { display: block; width: 100%; cursor: zoom-in }
+#framework-open img { width: 100% }
+#framework-open span {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding-top: .65rem;
+  font-size: .93rem;
+  font-weight: 600;
+  color: var(--link);
+}
+#framework-open svg { width: 1em; height: 1em }
+#framework-open:hover span { text-decoration: underline }
+#framework-viewer {
+  width: 96vw;
+  max-width: none;
+  max-height: 96vh;
+  max-height: 96dvh;
+  padding: 0;
+  border: 0;
+  border-radius: .6rem;
+  color: var(--ink);
+}
+#framework-viewer::backdrop { background: #101c30c9 }
+#framework-viewer form {
+  display: flex;
+  justify-content: flex-end;
+  gap: .8rem;
+  padding: .35rem .75rem;
+}
+#framework-viewer button { padding-inline: .75rem; border-radius: .4rem; font-weight: 600; color: var(--link) }
+#framework-viewer button:hover, #framework-zoom[aria-pressed="true"] { background: #e8f1fc }
+.framework-scroll {
+  max-height: calc(96vh - 3.25rem);
+  max-height: calc(96dvh - 3.25rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline-offset: -3px;
+}
+.framework-scroll img { width: max(100%, 72rem); max-width: none; margin-inline: auto }
+.framework-scroll.actual-size img { width: auto }
+body:has(#framework-viewer[open]) { overflow: hidden }
 .method-detail {
   display: grid;
   grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
@@ -137,7 +180,7 @@ sup { font-size: .65em; line-height: 0; vertical-align: super }
 #angle { flex: 1; min-width: 0; margin: 0; height: 2rem; accent-color: var(--blue) }
 #method figcaption { font-size: .91rem; line-height: 1.5; color: var(--muted); margin-top: .62rem }
 @media (max-width: 50rem) {
-  #method { max-width: 36rem }
+  .method-abstract, .method-detail { max-width: 36rem; margin-inline: auto }
   .method-detail { grid-template-columns: minmax(0, 1fr); gap: 1.3rem }
 }
 
