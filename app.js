@@ -306,22 +306,15 @@
     copyTimer = setTimeout(() => { label.textContent = 'Copy BibTeX'; }, 2200);
   };
 
-  // No request is sent while the repository is unset. Once configured, never
-  // substitute the illustrative curve for a failed live Star History request.
-  const repo = $('stars').dataset.repository.trim();
+  // Keep the chart and the Code button pointed at the same repository.
+  const repo = $('code-link').pathname.slice(1).replace(/\/$/, '');
   if (/^[a-z0-9-]+\/[a-z0-9_][a-z0-9._-]*$/i.test(repo)) {
-    $('sample').hidden = true;
     $('history').hidden = false;
-    $('repo-link').href = 'https://github.com/' + repo;
+    $('repo-link').href = $('code-link').href;
     $('repo-link').textContent = repo;
     const link = 'https://www.star-history.com/#' + repo + '&Date';
     $('history-link').href = $('chart-link').href = link;
     $('chart').onerror = () => { $('chart-link').hidden = true; };
     $('chart').src = 'https://api.star-history.com/svg?repos=' + repo + '&type=Date';
-    const code = document.querySelector('.resources details:nth-child(2)');
-    const linkToCode = document.createElement('a');
-    linkToCode.href = $('repo-link').href;
-    linkToCode.innerHTML = code.querySelector('summary').innerHTML;
-    code.replaceWith(linkToCode);
   }
 })();

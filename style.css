@@ -318,7 +318,7 @@ main { padding-bottom: clamp(3.2rem, 6vw, 6rem) }
   gap: clamp(1rem, 2.2vw, 1.75rem);
 }
 .paper-info > section { display: flex; flex-direction: column; min-width: 0 }
-.reference, #sample, #history {
+.reference, #history {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -327,7 +327,7 @@ main { padding-bottom: clamp(3.2rem, 6vw, 6rem) }
   overflow: hidden;
 }
 .reference { background: #f7f9fc }
-.reference-top, #sample figcaption {
+.reference-top {
   min-height: 3.4rem;
   background: #f7f9fc;
   padding: .6rem 1.15rem;
@@ -355,15 +355,12 @@ main { padding-bottom: clamp(3.2rem, 6vw, 6rem) }
 #copy:hover { border-color: var(--link) }
 pre { margin: auto 0; padding: 1.05rem 1.2rem 1.2rem; white-space: pre-wrap; overflow-wrap: anywhere }
 code { font: .90rem/1.7 var(--mono); color: #1a385c; user-select: all }
-#sample figcaption { justify-content: center; text-align: center; text-wrap: balance }
-#sample svg { width: calc(100% - 1.75rem); height: auto; margin: auto; color: var(--muted) }
 #history { justify-content: center; padding: .75rem; gap: .5rem }
 #history figcaption { color: var(--muted); font-size: .9rem; text-align: center; overflow-wrap: anywhere }
 #history img { width: 100% }
 
 @media (min-width: 46.01rem) and (max-width: 60rem) {
-  .reference-top, #sample figcaption { min-height: 4.1rem; padding: .55rem .8rem; font-size: .85rem }
-  #sample text { font-size: 26px }
+  .reference-top { min-height: 4.1rem; padding: .55rem .8rem; font-size: .85rem }
 }
 @media (max-width: 46rem) {
   .masthead { padding: 1.8rem 0 1.55rem }
@@ -388,10 +385,9 @@ code { font: .90rem/1.7 var(--mono); color: #1a385c; user-select: all }
   .comparison-tools { gap: .33rem }
   .band-label { font-size: .77rem }
   .divider::before { width: 1.5px }
-  .reference-top, #sample figcaption { padding: .55rem .8rem; font-size: .85rem }
+  .reference-top { padding: .55rem .8rem; font-size: .85rem }
   pre { padding: .9rem }
   code { font-size: .86rem }
-  #sample svg { margin-block: .85rem }
 }
 @media (max-width: 36rem) {
   .resources { max-width: 22rem }
