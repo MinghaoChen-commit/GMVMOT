@@ -9,7 +9,10 @@
   const movies = new Map();
   function videoURL(key) {
     const source = $('clip-' + key);
-    if (!source) return 'assets/video/' + key + '.mp4';
+    if (!source) {
+      const query = key === 'wildtrack' || key === 'multiviewx' ? '?v=clips1' : '';
+      return 'assets/video/' + key + '.mp4' + query;
+    }
     if (movies.has(key)) return movies.get(key);
     const encoded = source.textContent.trim();
     const parts = [];

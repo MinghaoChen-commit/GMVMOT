@@ -7,13 +7,13 @@
   <meta name="description" content="GMVMOT is a synthetic benchmark for general multi-view multi-object tracking. Explore the benchmark and the model–data co-evolution framework by Minghao Chen, Yuan Xu, Jian Cheng, Hao Sheng, Wei Ke, and Yang Zhang.">
   <title>GMVMOT · Towards General Multi-View Multi-Object Tracking through Model–Data Co-Evolution</title>
   <link rel="icon" href="assets/brand/gmvmot-mark.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=rgb3">
+  <link rel="stylesheet" href="style.css?v=clips1">
   <link rel="stylesheet" href="assets/method/sync.css?v=stream1">
-  <script src="app.js?v=stream1" defer></script>
-  <script src="assets/method/positions.js" defer></script>
-  <script src="assets/method/projections.js" defer></script>
+  <script src="app.js?v=clips1" defer></script>
+  <script src="assets/method/positions.js?v=clips1" defer></script>
+  <script src="assets/method/projections.js?v=clips1" defer></script>
   <script src="assets/method/views.js?v=stream1" defer></script>
-  <script src="assets/method/tracking.js?v=stream1" defer></script>
+  <script src="assets/method/tracking.js?v=clips1" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -221,21 +221,23 @@
     <h2 id="qualitative-h">Qualitative Results</h2>
     <p>Each predicted ID keeps its color across cameras. The close-ups show the same ID from different viewpoints.</p>
     <div class="tracking-result">
-      <h3 id="wildtrack-h">WILDTRACK <span>7 cameras · 19.5 s</span></h3>
+      <h3 id="wildtrack-h">WILDTRACK <span>7 cameras · 10 s</span></h3>
       <video controls autoplay muted playsinline loop preload="none" width="1600" height="960"
-             aria-labelledby="wildtrack-h" poster="assets/posters/wildtrack.jpg" data-clip="wildtrack"></video>
+             aria-labelledby="wildtrack-h" poster="assets/posters/wildtrack.jpg?v=clips1" data-clip="wildtrack" aria-describedby="wildtrack-ref"></video>
+      <div class="dataset-ref" id="wildtrack-ref"><span>Dataset source</span> T. Chavdarova et al. <cite><a href="https://openaccess.thecvf.com/content_cvpr_2018/papers/Chavdarova_WILDTRACK_A_Multi-Camera_CVPR_2018_paper.pdf" target="_blank" rel="noopener noreferrer">WILDTRACK: A Multi-Camera HD Dataset for Dense Unscripted Pedestrian Detection</a></cite>. <span>CVPR 2018.</span></div>
     </div>
     <div class="tracking-result">
-      <h3 id="multiviewx-h">MultiviewX <span>6 cameras · 34.5 s</span></h3>
+      <h3 id="multiviewx-h">MultiviewX <span>6 cameras · 10 s</span></h3>
       <video controls autoplay muted playsinline loop preload="none" width="1440" height="864"
-             aria-labelledby="multiviewx-h" poster="assets/posters/multiviewx.jpg" data-clip="multiviewx"></video>
+             aria-labelledby="multiviewx-h" poster="assets/posters/multiviewx.jpg?v=clips1" data-clip="multiviewx" aria-describedby="multiviewx-ref"></video>
+      <div class="dataset-ref" id="multiviewx-ref"><span>Dataset source</span> Y. Hou, L. Zheng, and S. Gould. <cite><a href="https://arxiv.org/abs/2007.07247" target="_blank" rel="noopener noreferrer">Multiview Detection with Feature Perspective Transformation</a></cite>. <span>ECCV 2020.</span></div>
     </div>
     <p id="tracking-problem" role="status"></p>
   </section>
 
   <section id="tracking-3d" aria-labelledby="tracking-3d-title">
     <h2 id="tracking-3d-title">3D Tracking</h2>
-    <figure id="trajectory-view">
+    <figure id="trajectory-view" aria-describedby="scene-source">
       <div class="trajectory-header">
         <div class="toggle" role="group" aria-label="Tracking dataset">
           <button type="button" aria-pressed="true" data-scene="0">3D-ZeF</button>
@@ -269,6 +271,10 @@
         <button id="track-full" type="button" aria-label="Full screen" hidden><svg aria-hidden="true"><use href="#full"/></svg></button>
       </div>
     </figure>
+    <div id="scene-source" aria-live="polite" aria-atomic="true">
+      <div class="dataset-ref" id="zef-ref" data-scene-ref="0"><span>Dataset source</span> M. Pedersen et al. <cite><a href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Pedersen_3D-ZeF_A_3D_Zebrafish_Tracking_Benchmark_Dataset_CVPR_2020_paper.pdf" target="_blank" rel="noopener noreferrer">3D-ZeF: A 3D Zebrafish Tracking Benchmark Dataset</a></cite>. <span>CVPR 2020.</span></div>
+      <div class="dataset-ref" id="synfish-ref" data-scene-ref="1" hidden><span>Dataset source</span> P. Phurtivilai et al. <cite><a href="https://arxiv.org/abs/2609.38347" target="_blank" rel="noopener noreferrer">TrackFish3D: Self-Supervised 3D Tracking of Schooling Fish from Multi-view Videos</a></cite>. <span>NeurIPS 2026.</span></div>
+    </div>
     <p id="track-problem" role="status"></p>
   </section>
 </div>

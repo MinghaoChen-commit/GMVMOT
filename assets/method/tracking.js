@@ -34,7 +34,7 @@
     cover.onload = () => {
       if (poster === cover && frame === 0 && video.readyState < 2) draw();
     };
-    cover.src = 'assets/posters/' + name + '-frame0.webp';
+    cover.src = 'assets/posters/' + name + '-frame0.webp?v=clips1';
     const clip = document.createElement('video');
     clip.muted = true;
     clip.playsInline = true;
@@ -57,7 +57,7 @@
       $('track-problem').textContent = 'Camera video unavailable. Press play to retry.';
       draw();
     };
-    clip.src = 'assets/method/' + name + '-views.mp4';
+    clip.src = 'assets/method/' + name + '-views.mp4?v=clips1';
     const stream = {clip, cover};
     streams.set(sequence, stream);
     return stream;
@@ -90,8 +90,11 @@
     scene = gmvmotPositions[index];
     cameras.reset(index);
     scenes.forEach((btn,i) => btn.setAttribute('aria-pressed', String(i === index)));
+    document.querySelectorAll('[data-scene-ref]').forEach(ref => {
+      ref.hidden = Number(ref.dataset.sceneRef) !== index;
+    });
     $('scene-info').textContent = 'Sequence ' + scene.sequence + ' · ' + scene.cameras + ' cameras · ' +
-      scene.fps + ' fps';
+      scene.fps + ' fps · Frames ' + scene.startFrame + '–' + (scene.startFrame + scene.frames.length - 1);
     tracks = new Map();
     bounds = Array.from({length: 3}, () => [Infinity, -Infinity]);
     // Sparse arrays preserve dropped predictions. Never interpolate a missing frame.
@@ -290,10 +293,10 @@
     const xyz=selected && tracks.get(selected).points[frame];
     $('track-position').textContent=!selected ? heads.length+' active tracks' :
       xyz ? xyz.map((v,i) => 'XYZ'[i]+' '+v.toFixed(2)).join('  ·  ') : 'No prediction in this frame';
-    $('track-frame').textContent='Frame '+frame;
+    $('track-frame').textContent='Frame '+(scene.startFrame + frame);
     $('track-time').textContent=(frame/scene.fps).toFixed(1)+' / '+(stop/scene.fps).toFixed(1)+' s';
     seek.value=frame;
-    seek.setAttribute('aria-valuetext','Frame '+frame+' of '+seek.max);
+    seek.setAttribute('aria-valuetext','Source frame '+(scene.startFrame + frame)+', clip frame '+frame+' of '+seek.max);
   }
 
   function schedule(clip) {

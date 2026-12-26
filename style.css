@@ -169,6 +169,18 @@ body:has(#framework-viewer[open]) { overflow: hidden }
   background: #eef2f7;
 }
 .tracking-result video:fullscreen { border: none; border-radius: 0; background: #000 }
+.dataset-ref {
+  margin-top: .55rem;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.dataset-ref > span { white-space: nowrap }
+.dataset-ref > span:first-child { margin-right: .45rem; font-weight: 600; color: var(--body) }
+.dataset-ref cite { font-style: normal }
+.dataset-ref a { text-decoration-color: #a7c4dd }
+.dataset-ref a:hover, .dataset-ref a:focus-visible { text-decoration-color: currentColor }
 /* 3D tracking */
 #tracking-3d { padding-block: clamp(2rem, 3.6vw, 3rem) 1rem; border-top: 1px solid var(--rule) }
 #tracking-3d h2 { margin-bottom: .75rem }
