@@ -310,11 +310,8 @@
   const repo = $('code-link').pathname.slice(1).replace(/\/$/, '');
   if (/^[a-z0-9-]+\/[a-z0-9_][a-z0-9._-]*$/i.test(repo)) {
     $('history').hidden = false;
-    $('repo-link').href = $('code-link').href;
-    $('repo-link').textContent = repo;
-    const link = 'https://www.star-history.com/#' + repo + '&Date';
-    $('history-link').href = $('chart-link').href = link;
-    $('chart').onerror = () => { $('chart-link').hidden = true; };
+    $('chart-link').href = 'https://www.star-history.com/#' + repo + '&Date';
+    $('chart').onerror = () => { $('history').hidden = true; };
     $('chart').src = 'https://api.star-history.com/svg?repos=' + repo + '&type=Date';
   }
 })();

@@ -355,8 +355,7 @@ main { padding-bottom: clamp(3.2rem, 6vw, 6rem) }
 #copy:hover { border-color: var(--link) }
 pre { margin: auto 0; padding: 1.05rem 1.2rem 1.2rem; white-space: pre-wrap; overflow-wrap: anywhere }
 code { font: .90rem/1.7 var(--mono); color: #1a385c; user-select: all }
-#history { justify-content: center; padding: .75rem; gap: .5rem }
-#history figcaption { color: var(--muted); font-size: .9rem; text-align: center; overflow-wrap: anywhere }
+#history { justify-content: center; padding: .75rem }
 #history img { width: 100% }
 
 @media (min-width: 46.01rem) and (max-width: 60rem) {
