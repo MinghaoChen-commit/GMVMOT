@@ -118,12 +118,12 @@
           <span class="band-label" aria-hidden="true"><span data-short="Boxes">Boxes + IDs</span></span>
         </div>
         <div class="modality" style="--from:var(--b); --to:var(--c)">
-          <img src="assets/comparison/instance.png" width="1920" height="1080" draggable="false" alt="Individual jellyfish masks">
-          <span class="band-label" aria-hidden="true"><span data-short="Instance">Instance Masks</span></span>
-        </div>
-        <div class="modality" style="--from:var(--c); --to:var(--d)">
           <img src="assets/comparison/semantic.png" width="1920" height="1080" draggable="false" alt="Jellyfish class mask">
           <span class="band-label" aria-hidden="true"><span data-short="Class">Semantic Masks</span></span>
+        </div>
+        <div class="modality" style="--from:var(--c); --to:var(--d)">
+          <img src="assets/comparison/instance.png" width="1920" height="1080" draggable="false" alt="Individual jellyfish masks">
+          <span class="band-label" aria-hidden="true"><span data-short="Instance">Instance Masks</span></span>
         </div>
         <div class="modality" style="--from:var(--d); --to:100%">
           <img src="assets/comparison/depth.png" width="1920" height="1080" draggable="false" alt="Depth from 3D geometry">
@@ -132,13 +132,13 @@
         <div class="divider" role="slider" tabindex="0" data-cut="a" style="left:var(--a)" aria-label="RGB and Boxes + IDs divider" aria-describedby="drag-hint" aria-valuemin="0" aria-valuemax="100" aria-valuenow="27.5">
           <span><svg aria-hidden="true"><use href="#grip"/></svg></span>
         </div>
-        <div class="divider" role="slider" tabindex="0" data-cut="b" style="left:var(--b)" aria-label="Boxes + IDs and Instance Masks divider" aria-describedby="drag-hint" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42">
+        <div class="divider" role="slider" tabindex="0" data-cut="b" style="left:var(--b)" aria-label="Boxes + IDs and Semantic Masks divider" aria-describedby="drag-hint" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42">
           <span><svg aria-hidden="true"><use href="#grip"/></svg></span>
         </div>
-        <div class="divider" role="slider" tabindex="0" data-cut="c" style="left:var(--c)" aria-label="Instance Masks and Semantic Masks divider" aria-describedby="drag-hint" aria-valuemin="0" aria-valuemax="100" aria-valuenow="57">
+        <div class="divider" role="slider" tabindex="0" data-cut="c" style="left:var(--c)" aria-label="Semantic Masks and Instance Masks divider" aria-describedby="drag-hint" aria-valuemin="0" aria-valuemax="100" aria-valuenow="57">
           <span><svg aria-hidden="true"><use href="#grip"/></svg></span>
         </div>
-        <div class="divider" role="slider" tabindex="0" data-cut="d" style="left:var(--d)" aria-label="Semantic Masks and Depth divider" aria-describedby="drag-hint" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72.5">
+        <div class="divider" role="slider" tabindex="0" data-cut="d" style="left:var(--d)" aria-label="Instance Masks and Depth divider" aria-describedby="drag-hint" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72.5">
           <span><svg aria-hidden="true"><use href="#grip"/></svg></span>
         </div>
       </div>
