@@ -89,8 +89,9 @@ sup { font-size: .65em; line-height: 0; vertical-align: super }
 .method-abstract {
   padding-block: .5rem clamp(2rem, 3.6vw, 3rem);
 }
-.method-abstract h2 { margin-bottom: 1rem }
-.method-abstract p { font-size: clamp(1rem, 1.5vw, 1.1rem) }
+.method-abstract h2 { margin-bottom: 1rem; font-weight: 700 }
+.method-abstract p { font-size: clamp(1rem, 1.5vw, 1.1rem); font-weight: 700 }
+.method-abstract strong { color: inherit; font-weight: inherit }
 #method p, #method figcaption {
   text-align: justify;
   text-justify: inter-word;
@@ -99,7 +100,12 @@ sup { font-size: .65em; line-height: 0; vertical-align: super }
 #method p { color: var(--body); line-height: 1.7 }
 .framework { padding-bottom: clamp(2rem, 3.6vw, 3rem) }
 #framework-open { display: block; width: 100%; cursor: zoom-in }
-#framework-open img { width: 100% }
+#framework-open img {
+  width: 100%;
+  padding: clamp(.4rem, 1vw, .85rem);
+  border: 1px solid #c8c8c8;
+  border-radius: .45rem;
+}
 /* Indicate keyboard focus on the label without framing the diagram or page. */
 #method:focus-visible, #framework-open:focus-visible { outline: none }
 #method:focus-visible .method-abstract h2, #framework-open:focus-visible span {
