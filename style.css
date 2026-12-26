@@ -82,18 +82,18 @@ sup { font-size: .65em; line-height: 0; vertical-align: super }
   .page-tabs svg { display: none }
 }
 
+/* Keep the shared masthead in view when loading #home or #method directly. */
+#home, #method { scroll-margin-top: 100vh }
+
 /* Method */
 .method-intro {
   margin-inline: auto;
   max-width: 48rem;
-  padding-block: clamp(2rem, 4.2vw, 3.6rem);
+  padding-bottom: clamp(1.6rem, 3vw, 2.25rem);
+  font-size: clamp(1rem, 1.6vw, 1.14rem);
   text-align: center;
   text-wrap: balance;
 }
-.method-intro a { color: #134c8b; font-weight: 750; font-size: 1.2rem; text-decoration: none }
-.method-intro a:hover { text-decoration: underline }
-.method-intro h1 { font-size: clamp(1.85rem, 4vw, 2.7rem); margin: .25em 0 .4em }
-.method-intro p { font-size: clamp(1rem, 1.6vw, 1.14rem) }
 #method p { color: var(--body); line-height: 1.7 }
 #method section {
   display: grid;

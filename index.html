@@ -40,7 +40,6 @@
   </button>
 </div>
 <main>
-<div id="home" role="tabpanel" aria-labelledby="home-tab">
 <header class="masthead wrap">
   <div class="project"><img src="assets/brand/gmvmot-mark.png" width="74" height="74" alt="">GMVMOT</div>
   <h1 class="title-line">
@@ -72,6 +71,7 @@
     <a href="https://huggingface.co/datasets/minghaochen-commit/GMVMOT/tree/main" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#database"/></svg>Dataset</a>
   </nav>
 </header>
+<div id="home" role="tabpanel" aria-labelledby="home-tab">
   <figure class="teaser wrap" id="overview" aria-label="Tracking overview">
     <div class="player" id="player">
       <video id="wall" controls autoplay muted playsinline loop preload="auto" width="1920" height="540" poster="assets/posters/scenes-id.jpg" src="assets/video/scenes-id.mp4" aria-label="Eighteen scenes with alternating camera views"></video>
@@ -175,11 +175,7 @@
 </div>
 
 <div id="method" class="wrap" role="tabpanel" aria-labelledby="method-tab" tabindex="0" hidden>
-  <header class="method-intro">
-    <a href="#home">GMVMOT</a>
-    <h1>Model–Data Co-Evolution</h1>
-    <p>A single model tracks objects across cameras and over time. It uses 3D geometry to match observations, and its mistakes guide the generation of new training examples.</p>
-  </header>
+  <p class="method-intro">A single model tracks objects across cameras and over time. It uses 3D geometry to match observations, and its mistakes guide the generation of new training examples.</p>
 
   <section aria-labelledby="association-h">
     <div>

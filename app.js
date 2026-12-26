@@ -264,6 +264,7 @@
 
   // Other fragments (e.g. #citation and #stars) still belong to Home.
   const tabList = document.querySelector('.page-tabs');
+  const masthead = document.querySelector('.masthead');
   const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
   const pageIds = new Set(tabs.map(tab => tab.getAttribute('aria-controls')));
   let activePage;
@@ -272,6 +273,7 @@
     const fragment = location.hash.slice(1);
     const page = pageIds.has(fragment) ? fragment : 'home';
     if (page === activePage) return;
+    masthead.hidden = page === 'experiments';
     for (const tab of tabs) {
       const id = tab.getAttribute('aria-controls');
       const selected = id === page;
