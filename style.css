@@ -76,6 +76,73 @@ sup { font-size: .65em; line-height: 0; vertical-align: super }
 .page-tabs button:hover, .page-tabs [aria-selected="true"] { color: var(--link) }
 .page-tabs [aria-selected="true"] { border-bottom-color: var(--blue) }
 .page-tabs button:focus-visible { outline-offset: -3px }
+@media (max-width: 32rem) {
+  .page-tabs { gap: 3vw }
+  .page-tabs button { font-size: clamp(.81rem, 3.8vw, 1rem); padding-inline: .22rem }
+  .page-tabs svg { display: none }
+}
+
+/* Method */
+.method-intro {
+  margin-inline: auto;
+  max-width: 48rem;
+  padding-block: clamp(2rem, 4.2vw, 3.6rem);
+  text-align: center;
+  text-wrap: balance;
+}
+.method-intro a { color: #134c8b; font-weight: 750; font-size: 1.2rem; text-decoration: none }
+.method-intro a:hover { text-decoration: underline }
+.method-intro h1 { font-size: clamp(1.85rem, 4vw, 2.7rem); margin: .25em 0 .4em }
+.method-intro p { font-size: clamp(1rem, 1.6vw, 1.14rem) }
+#method p { color: var(--body); line-height: 1.7 }
+#method section {
+  display: grid;
+  grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+  align-items: center;
+  gap: clamp(1.8rem, 5vw, 4rem);
+  padding-block: clamp(2rem, 3.6vw, 3rem);
+  border-top: 1px solid var(--rule);
+}
+#method h2 {
+  font-size: clamp(1.55rem, 2.45vw, 2rem);
+  text-align: left;
+  margin-bottom: .9rem;
+  text-wrap: balance;
+}
+#method p + p { margin-top: .8rem }
+.method-figure {
+  border: 1px solid var(--rule);
+  border-radius: .62rem;
+  background: #f7fafc;
+  overflow: hidden;
+}
+.method-figure svg { width: 100%; height: auto }
+.method-figure text {
+  fill: currentColor;
+  stroke: none;
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-size: 19px;
+  font-weight: 600;
+}
+.view-angle {
+  display: flex;
+  align-items: center;
+  padding: .15rem .8rem;
+  gap: .8rem;
+  background: white;
+  border-top: 1px solid var(--rule);
+}
+.view-angle button { color: var(--link); font-weight: 600; font-size: .9rem }
+.view-angle button:hover { text-decoration: underline }
+#angle { flex: 1; min-width: 0; margin: 0; height: 2rem; accent-color: var(--blue) }
+#method figcaption { font-size: .91rem; line-height: 1.5; color: var(--muted); margin-top: .62rem }
+@media (max-width: 50rem) {
+  #method { max-width: 36rem }
+  #method section { grid-template-columns: minmax(0, 1fr); gap: 1.3rem }
+}
+
+/* Experimental Details */
 #experiments {
   display: grid;
   gap: clamp(1.8rem, 3.5vw, 3rem);
