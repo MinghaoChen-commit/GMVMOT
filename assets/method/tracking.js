@@ -7,7 +7,6 @@
   const seek = $('track-seek'), picker = $('track-id'), play = $('track-play');
   const scenes = [...viewer.querySelectorAll('[data-scene]')];
   const views = [...viewer.querySelectorAll('[data-view]')];
-  const videos = [...document.querySelectorAll('.tracking-result video')];
   const colors = [
     '#1474cc', '#df6022', '#009784', '#9c4ac7', '#cc366b', '#228930', '#c28b09', '#4453c5',
     '#069dc3', '#d94339', '#6e8c19', '#7955dc', '#ae550e', '#038fba', '#3443a2', '#b34c90',
@@ -51,7 +50,7 @@
     clip.preload = 'auto';
     clip.onloadedmetadata = () => {
       if (clip !== video) return;
-      clip.currentTime = (frame + .25) / scene.fps;
+      if (frame > 0) clip.currentTime = (frame + .25) / scene.fps;
       clip.playbackRate = Number(speed.value);
     };
     clip.onseeked = clip.onloadeddata = () => {
@@ -79,7 +78,7 @@
   function seekFrame(t) {
     playback(false);
     frame = clamp(t, 0, stop-1);
-    if (video && video.readyState >= 1) video.currentTime = (frame + .25) / scene.fps;
+    if (video && video.readyState >= 1) video.currentTime = frame ? (frame + .25) / scene.fps : 0;
     draw();
   }
   function choose(id) {
@@ -88,7 +87,6 @@
     draw();
   }
   function setScene(index) {
-    const resume = running;
     playback(false);
     if (video) {
       const old = video;
@@ -119,13 +117,12 @@
     picker.replaceChildren(new Option('All IDs', '0'));
     for (const id of [...tracks.keys()].sort((a,b) => a-b)) picker.add(new Option('ID ' + id, id));
     selected = 0;
-    frame = scene.initial;
+    frame = 0;
     stop = scene.frames.length;
     seek.max = stop-1;
     attachVideo();
     orient('3d');
     resize();
-    if (resume) playback(true);
   }
 
   function orient(preset) {
@@ -334,7 +331,6 @@
     if (on) {
       inRange = true;
       attachVideo();
-      videos.forEach(other => other.pause());
       if (video.dataset.failed || video.error) {
         video = null;
         attachVideo();
@@ -355,9 +351,12 @@
   $('track-prev').onclick = () => seekFrame(frame-1);
   $('track-next').onclick = () => seekFrame(frame+1);
   seek.oninput = () => seekFrame(Number(seek.value));
-  scenes.forEach((btn,i)=>btn.onclick=()=>{if (scene!==gmvmotPositions[i]) setScene(i);});
+  scenes.forEach((btn,i) => btn.onclick = () => {
+    if (scene === gmvmotPositions[i]) return;
+    setScene(i);
+    playback(true);
+  });
   views.forEach(btn=>btn.onclick=()=>orient(btn.dataset.view));
-  videos.forEach(video=>video.addEventListener('play',()=>playback(false)));
   picker.onchange=()=>{
     selected=Number(picker.value);
     // Jump to the nearest observation if this ID is absent at the cursor.
@@ -434,14 +433,24 @@
   }, {rootMargin:'240px 0px'}).observe(viewer);
   resize();
   new ResizeObserver(resize).observe(canvas);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden) playback(false);});
-  let firstView=true;
-  new IntersectionObserver(([entry])=>{
-    if (!entry.isIntersecting) playback(false);
-    else if (firstView && entry.intersectionRatio>=.4) {
-      firstView=false;
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && videos.every(v=>v.paused) && !document.hidden)
-        playback(true);
+  let viewerVisible = false, resumeOnReturn = false;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      resumeOnReturn = running;
+      playback(false);
+    } else if (viewerVisible && resumeOnReturn) {
+      playback(true);
     }
-  },{threshold:[0,.4]}).observe(viewer);
+  });
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) {
+      viewerVisible = false;
+      playback(false);
+    } else if (!viewerVisible && entry.intersectionRatio >= .2) {
+      viewerVisible = true;
+      seekFrame(0);
+      resumeOnReturn = true;
+      if (!document.hidden) playback(true);
+    }
+  }, {threshold:[0,.2]}).observe(viewer);
 })();

@@ -253,10 +253,25 @@
     });
   });
 
+  // Start each result when it comes into view, so its opening frames aren't missed.
+  const visibleResults = new Set();
+  const watchResults = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const video = entry.target;
+      if (!entry.isIntersecting) {
+        visibleResults.delete(video);
+        video.pause();
+      } else if (entry.intersectionRatio >= .2 && !visibleResults.has(video)) {
+        visibleResults.add(video);
+        video.muted = true;
+        loadEmbeddedVideo(video);
+        video.currentTime = 0;
+        play(video);
+      }
+    }
+  }, {threshold: [0, .2]});
   trackingVideos.forEach(video => {
-    video.addEventListener('play', () => {
-      for (const other of trackingVideos) if (other !== video) other.pause();
-    });
+    watchResults.observe(video);
     video.addEventListener('error', () => {
       $('tracking-problem').textContent = 'Unable to play this tracking video. Check the connection and H.264 support.';
     });
@@ -286,8 +301,7 @@
       tab.tabIndex = selected ? 0 : -1;
       $(id).hidden = !selected;
     }
-    if (page === 'method') trackingVideos.forEach(loadEmbeddedVideo);
-    else trackingVideos.forEach(video => video.pause());
+    if (page !== 'method') trackingVideos.forEach(video => video.pause());
     if (page !== 'home') {
       if (activePage === 'home') resumeVideos = homeVideos.filter(video => !video.paused);
       homeVideos.forEach(video => {

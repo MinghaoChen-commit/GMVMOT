@@ -9,11 +9,11 @@
   <link rel="icon" href="assets/brand/gmvmot-mark.png" type="image/png">
   <link rel="stylesheet" href="style.css?v=rgb3">
   <link rel="stylesheet" href="assets/method/sync.css?v=rgb2">
-  <script src="app.js" defer></script>
+  <script src="app.js?v=loop1" defer></script>
   <script src="assets/method/positions.js" defer></script>
   <script src="assets/method/projections.js" defer></script>
   <script src="assets/method/views.js?v=rgb2" defer></script>
-  <script src="assets/method/tracking.js?v=rgb2" defer></script>
+  <script src="assets/method/tracking.js?v=loop1" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -222,13 +222,13 @@
     <p>Each predicted ID keeps its color across cameras. The close-ups show the same ID from different viewpoints.</p>
     <div class="tracking-result">
       <h3 id="wildtrack-h">WILDTRACK <span>7 cameras · 19.5 s</span></h3>
-      <video controls muted playsinline loop preload="none" width="1600" height="960"
-             aria-labelledby="wildtrack-h" poster="assets/posters/wildtrack.jpg" src="assets/video/wildtrack.mp4"></video>
+      <video controls autoplay muted playsinline loop preload="none" width="1600" height="960"
+             aria-labelledby="wildtrack-h" poster="assets/posters/wildtrack.jpg" data-clip="wildtrack"></video>
     </div>
     <div class="tracking-result">
       <h3 id="multiviewx-h">MultiviewX <span>6 cameras · 34.5 s</span></h3>
-      <video controls muted playsinline loop preload="none" width="1440" height="864"
-             aria-labelledby="multiviewx-h" poster="assets/posters/multiviewx.jpg" src="assets/video/multiviewx.mp4"></video>
+      <video controls autoplay muted playsinline loop preload="none" width="1440" height="864"
+             aria-labelledby="multiviewx-h" poster="assets/posters/multiviewx.jpg" data-clip="multiviewx"></video>
     </div>
     <p id="tracking-problem" role="status"></p>
   </section>
