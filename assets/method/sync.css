@@ -3,11 +3,8 @@
 #tracking-3d h2 {margin-bottom:.32rem}
 #trajectory-view {margin-top:1.05rem}
 #track-id {min-width:5.8rem; flex-shrink:0; color:#182335; padding-right:.3rem}
-#track-help {text-wrap:pretty}
-#overlay-toggle {display:flex;align-items:center;gap:.36rem;white-space:nowrap;cursor:pointer;font-size:.86rem}
-#overlay-toggle input {accent-color:var(--blue); margin:0}
-@media(max-width:920px) {#trajectory-view .trajectory-header{flex-wrap:wrap; gap:.5rem}#scene-info {order:2;width:100%;font-size:.82rem;text-align:center}#overlay-toggle{margin-inline:auto}}
-@media(max-width:470px){#overlay-toggle{order:3}#scene-info{width:auto}.trajectory-header{justify-content:space-between}}
+@media(max-width:920px) {#trajectory-view .trajectory-header{flex-wrap:wrap; gap:.5rem}#scene-info {order:2;width:100%;font-size:.82rem;text-align:center}}
+@media(max-width:470px){.trajectory-header{justify-content:space-between}}
 #trajectory-view .sync-layout {
   --left: 42%;
   display:grid;
@@ -29,7 +26,6 @@
   letter-spacing:.015em; white-space:nowrap
 }
 .camera-source {left:auto;right:9px;color:#bcdbe5; font-weight:500}
-#view-source {color:#224868;font-weight:600}
 .trajectory-controls #track-speed {
   color:#28415a;background:white;border:1px solid #cdd8e4;font:600 .85rem "Segoe UI",sans-serif;
   border-radius:.4rem;padding:.28rem .16rem;cursor:pointer;min-width:3.6rem
@@ -80,3 +76,4 @@
   .track-movies a {display:inline-block; margin:.35rem .5rem}
   .track-movies a:first-child {display:block; margin-bottom:0}
 }
+#track-problem:empty {display:none}

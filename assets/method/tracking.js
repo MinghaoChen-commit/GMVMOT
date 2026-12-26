@@ -24,7 +24,6 @@
   const floorZ = () => bounds[2][up()<0?1:0];
   const speed = $('track-speed');
   const cameras = createCameraPanel(choose);
-  $('show-labels').onchange = draw;
 
   // Each MP4 contains all views. Its presentation timestamp drives the 3D scene.
   // Cache one small clip per sequence, including on hosts without byte ranges.
@@ -45,8 +44,7 @@
   function attachVideo() {
     if (video || !inRange) return;
     const clip = video = document.createElement('video');
-    $('view-source').textContent = scene.sequence === '08' ?
-      '3D-ZeF uses recorded footage.' : 'SynFish uses rendered images.';
+    $('track-problem').textContent = '';
     clip.muted = true;
     clip.playsInline = true;
     clip.loop = true;
@@ -64,7 +62,7 @@
     clip.onerror = () => {
       if (clip !== video) return;
       playback(false);
-      $('view-source').textContent = 'Camera video unavailable. Try the MP4 links below.';
+      $('track-problem').textContent = 'Camera video unavailable. Try the MP4 links below.';
       draw();
     };
     const file = 'assets/method/' + (scene.sequence === '08' ? 'zef-08' : 'synfish-test4') + '-views.mp4';

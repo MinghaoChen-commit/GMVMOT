@@ -2,16 +2,12 @@
 function createCameraPanel(onPick) {
   const group = document.getElementById('sync-cameras');
   let idx, scene, panels, project, lastKey;
-  const overlayControl=document.getElementById('show-labels');
   const light=['#57b9ff','#ff9257','#25e2c0','#da92ff','#ff78a9','#7ddf73','#ffd161','#93a1ff','#3edafa','#ff7b76','#bbdb5f','#b7a0ff','#ffb365','#68d4f2','#8595fa','#ed90ca','#f7bc78','#6de0c1','#b1a8ff','#81c8fd','#ed9a78','#c3ce7b'];
   function reset(index) {
     idx = index;
     scene = gmvmotPositions[index];
     lastKey = '';
     document.getElementById('trajectory-view').dataset.set = String(idx);
-    document.getElementById('overlay-toggle').hidden = false;
-    document.getElementById('view-source').textContent = idx ?
-      'SynFish uses rendered images.' : '3D-ZeF uses recorded footage.';
     group.replaceChildren();
     group.style.setProperty('--cams',scene.cameras);
     panels=projections[index].map((_,c)=>{
@@ -44,7 +40,7 @@ function createCameraPanel(onPick) {
     const ratio=Math.min(2.5,window.devicePixelRatio||1);
     const available=video && video.readyState>=2 && !video.seeking;
     const failed=video && (video.error || video.dataset.failed);
-    const key=[idx,t,selected,ratio,!!available,!!failed,overlayControl.checked,panels[0].cv.clientWidth,panels[0].cv.clientHeight].join('/');
+    const key=[idx,t,selected,ratio,!!available,!!failed,panels[0].cv.clientWidth,panels[0].cv.clientHeight].join('/');
     if(lastKey===key)return;
     lastKey=key;
     panels.forEach((p,c)=>{
@@ -66,7 +62,6 @@ function createCameraPanel(onPick) {
       const vh=video.videoHeight/panels.length;
       ctx.drawImage(video,0,c*vh,video.videoWidth,vh,dx,dy,iw*sc,ih*sc);
       cv.dataset.frame=String(t);
-      if(!overlayControl.checked)return;
       ctx.save();
       ctx.beginPath();ctx.rect(dx,dy,iw*sc,ih*sc);ctx.clip();
       const points=project[c][t], compact=w<215||h<112;

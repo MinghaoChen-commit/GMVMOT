@@ -236,7 +236,7 @@ body:has(#framework-viewer[open]) { overflow: hidden }
 #track-seek { flex: 1; min-width: 0; margin: 0; height: 2.4rem; accent-color: var(--blue) }
 #track-frame { min-width: 5.4rem; color: var(--ink); font-weight: 600 }
 #track-time { min-width: 7.1rem; text-align: right }
-#tracking-3d #track-help { margin-top: .72rem; color: var(--muted); font-size: .91rem }
+#tracking-3d #track-problem { margin-top: .72rem; color: var(--muted); font-size: .91rem }
 #trajectory-view:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; margin: 0 }
 #trajectory-view:fullscreen .trajectory-stage { flex: 1; min-height: 0 }
 @media (max-width: 46rem) {

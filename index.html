@@ -8,12 +8,12 @@
   <title>GMVMOT · Towards General Multi-View Multi-Object Tracking through Model–Data Co-Evolution</title>
   <link rel="icon" href="assets/brand/gmvmot-mark.png" type="image/png">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="assets/method/sync.css">
+  <link rel="stylesheet" href="assets/method/sync.css?v=rgb2">
   <script src="app.js" defer></script>
   <script src="assets/method/positions.js" defer></script>
   <script src="assets/method/projections.js" defer></script>
-  <script src="assets/method/views.js" defer></script>
-  <script src="assets/method/tracking.js?v=rgb1" defer></script>
+  <script src="assets/method/views.js?v=rgb2" defer></script>
+  <script src="assets/method/tracking.js?v=rgb2" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -244,7 +244,6 @@
           <button type="button" aria-pressed="false" data-scene="1">SynFish</button>
         </div>
         <span id="scene-info"></span>
-        <label id="overlay-toggle" hidden><input id="show-labels" type="checkbox" checked> Show IDs</label>
         <div class="toggle" role="group" aria-label="Camera view">
           <button type="button" aria-pressed="true" data-view="3d" title="Reset 3D view">3D</button>
           <button type="button" aria-pressed="false" data-view="top">Top</button>
@@ -258,7 +257,7 @@
             <select id="track-id" aria-label="Highlight a predicted track"></select>
             <span id="track-position"></span>
           </div>
-          <canvas id="track-space" tabindex="0" role="img" aria-describedby="track-help" aria-label="Three-dimensional predicted tracks. Use the arrow keys to rotate, Home to reset."></canvas>
+          <canvas id="track-space" tabindex="0" role="img" aria-label="Three-dimensional predicted tracks. Use the arrow keys to rotate, Home to reset."></canvas>
         </div>
       </div>
       <div class="trajectory-controls">
@@ -272,7 +271,7 @@
         <button id="track-full" type="button" aria-label="Full screen" hidden><svg aria-hidden="true"><use href="#full"/></svg></button>
       </div>
     </figure>
-    <p id="track-help"><strong id="view-source"></strong> The colored markers show where R17’s 3D predictions project into each camera. Trails in 3D show up to three seconds of motion.</p>
+    <p id="track-problem" role="status"></p>
     <p class="track-movies">Watch the synchronized videos
       <a href="assets/method/3D-ZeF-08-RGB-60fps.mp4" target="_blank" rel="noopener">3D-ZeF · 60 fps</a>
       <a href="assets/method/SynFish-test4-RGB.mp4" target="_blank" rel="noopener">SynFish · 25 fps</a>
