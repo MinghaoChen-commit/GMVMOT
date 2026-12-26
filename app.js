@@ -254,6 +254,16 @@
   });
 
   // Start each result when it comes into view, so its opening frames aren't missed.
+  // Warm nearby clips without starting the clock before they are visible.
+  const warmResults = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.boundingClientRect.top < 0) continue;
+      const video = entry.target;
+      video.preload = 'auto';
+      loadEmbeddedVideo(video);
+      warmResults.unobserve(video);
+    }
+  }, {rootMargin:'0px 0px 600px 0px'});
   const visibleResults = new Set();
   const watchResults = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -269,8 +279,10 @@
         play(video);
       }
     }
-  }, {threshold: [0, .2]});
+  }, {rootMargin:'-56px 0px 0px', threshold:[0, .2]});
   trackingVideos.forEach(video => {
+    video.autoplay = false;
+    warmResults.observe(video);
     watchResults.observe(video);
     video.addEventListener('error', () => {
       $('tracking-problem').textContent = 'Unable to play this tracking video. Check the connection and H.264 support.';

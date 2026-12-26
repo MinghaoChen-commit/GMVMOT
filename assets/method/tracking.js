@@ -15,7 +15,7 @@
   const halfPi = Math.PI / 2;
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
   let scene, tracks, bounds, frame, selected, yaw, pitch, width, height;
-  let targets = [], drag = null, running = false, video, pending, stop, inRange = false;
+  let targets = [], drag = null, running = false, video, poster, pending, stop;
   const color = id => tracks.get(id).color;
   const visible = id => !selected || selected === id;
   // ZeF's positive z axis points down from the water surface. Keep native values on the ticks.
@@ -25,25 +25,17 @@
   const cameras = createCameraPanel(choose);
 
   // Each MP4 contains all views. Its presentation timestamp drives the 3D scene.
-  // Cache one small clip per sequence, including on hosts without byte ranges.
-  const sources = new Map();
-  function clipURL(file) {
-    if (location.protocol === 'file:') return Promise.resolve(file);
-    if (!sources.has(file)) {
-      sources.set(file, fetch(file).then(response => {
-        if (!response.ok) throw Error('Failed to fetch camera views');
-        return response.blob();
-      }).then(blob => URL.createObjectURL(blob)).catch(error => {
-        sources.delete(file);
-        throw error;
-      }));
-    }
-    return sources.get(file);
-  }
-  function attachVideo() {
-    if (video || !inRange) return;
-    const clip = video = document.createElement('video');
-    $('track-problem').textContent = '';
+  // Use native MP4 buffering. Keep both decoders so switching back needs no new download.
+  const streams = new Map();
+  function streamFor(sequence) {
+    if (streams.has(sequence)) return streams.get(sequence);
+    const name = sequence === '08' ? 'zef-08' : 'synfish-test4';
+    const cover = new Image();
+    cover.onload = () => {
+      if (poster === cover && frame === 0 && video.readyState < 2) draw();
+    };
+    cover.src = 'assets/posters/' + name + '-frame0.webp';
+    const clip = document.createElement('video');
     clip.muted = true;
     clip.playsInline = true;
     clip.loop = true;
@@ -59,26 +51,32 @@
       draw();
     };
     clip.onerror = () => {
+      streams.delete(sequence);
       if (clip !== video) return;
       playback(false);
-      $('track-problem').textContent = 'Camera video unavailable. Try the MP4 links below.';
+      $('track-problem').textContent = 'Camera video unavailable. Press play to retry.';
       draw();
     };
-    const file = 'assets/method/' + (scene.sequence === '08' ? 'zef-08' : 'synfish-test4') + '-views.mp4';
-    clipURL(file).then(url => {
-      if (video !== clip) return;
-      clip.src = url;
-      if (running) startClip(clip);
-    }).catch(() => {
-      if (video !== clip) return;
-      clip.dataset.failed = 'true';
-      clip.onerror();
-    });
+    clip.src = 'assets/method/' + name + '-views.mp4';
+    const stream = {clip, cover};
+    streams.set(sequence, stream);
+    return stream;
+  }
+  function attachVideo() {
+    if ($('method').hidden || (video && !video.error)) return;
+    const stream = streamFor(scene.sequence);
+    video = stream.clip;
+    poster = stream.cover;
+    $('track-problem').textContent = '';
+    if (video.currentTime > 0) video.currentTime = 0;
+    draw();
   }
   function seekFrame(t) {
     playback(false);
     frame = clamp(t, 0, stop-1);
-    if (video && video.readyState >= 1) video.currentTime = frame ? (frame + .25) / scene.fps : 0;
+    if (video && video.readyState >= 1 && (frame || video.currentTime > 0)) {
+      video.currentTime = frame ? (frame + .25) / scene.fps : 0;
+    }
     draw();
   }
   function choose(id) {
@@ -88,12 +86,7 @@
   }
   function setScene(index) {
     playback(false);
-    if (video) {
-      const old = video;
-      video = null;
-      old.removeAttribute('src');
-      old.load();
-    }
+    video = poster = null;
     scene = gmvmotPositions[index];
     cameras.reset(index);
     scenes.forEach((btn,i) => btn.setAttribute('aria-pressed', String(i === index)));
@@ -221,7 +214,7 @@
 
   function draw() {
     if (!width || !height || !scene) return;
-    cameras.paint(video,frame,selected,id=>tracks.get(id).palette);
+    cameras.paint(video,frame,selected,id=>tracks.get(id).palette,poster);
     canvas.dataset.frame=String(frame);
     ctx.clearRect(0,0,width,height);
     ctx.lineJoin=ctx.lineCap='round';
@@ -329,14 +322,10 @@
   function playback(on) {
     if (on === running) return;
     if (on) {
-      inRange = true;
       attachVideo();
-      if (video.dataset.failed || video.error) {
-        video = null;
-        attachVideo();
-      }
+      if (!video) return;
       running = true;
-      if (video.src) startClip(video);
+      startClip(video);
     } else {
       running = false;
       video.pause();
@@ -427,10 +416,13 @@
   }
   const requested = new URLSearchParams(location.search).get('seq');
   setScene(requested === 'test4' ? 1 : 0);
-  new IntersectionObserver(([entry]) => {
-    inRange = entry.isIntersecting;
-    if (inRange) attachVideo();
-  }, {rootMargin:'240px 0px'}).observe(viewer);
+  // Buffer as soon as Method opens. Playback still waits for the viewer.
+  new MutationObserver(attachVideo).observe($('method'), {attributes:true, attributeFilter:['hidden']});
+  scenes.forEach((button, index) => {
+    const prepare = () => streamFor(gmvmotPositions[index].sequence);
+    button.addEventListener('pointerenter', prepare);
+    button.addEventListener('focus', prepare);
+  });
   resize();
   new ResizeObserver(resize).observe(canvas);
   let viewerVisible = false, resumeOnReturn = false;

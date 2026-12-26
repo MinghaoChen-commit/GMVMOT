@@ -65,15 +65,4 @@
   #track-position {font-size:.68rem}
 }
 
-#tracking-3d .track-movies {
-  display:flex; flex-wrap:wrap; align-items:baseline; justify-content:center;
-  gap:.35rem 1rem; margin:.65rem 0 0; font-size:.93rem; color:var(--muted);
-}
-.track-movies a {color:var(--link); font-weight:600; text-underline-offset:3px}
-.track-movies a:hover {text-decoration:underline}
-@media (max-width:520px) {
-  #tracking-3d .track-movies {display:block; text-align:center}
-  .track-movies a {display:inline-block; margin:.35rem .5rem}
-  .track-movies a:first-child {display:block; margin-bottom:0}
-}
 #track-problem:empty {display:none}

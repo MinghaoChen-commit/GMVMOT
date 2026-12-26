@@ -36,11 +36,14 @@ function createCameraPanel(onPick) {
       return pts;
     }));
   }
-  function paint(video,t,selected,indices){
+  function paint(video,t,selected,indices,poster){
     const ratio=Math.min(2.5,window.devicePixelRatio||1);
     const available=video && video.readyState>=2 && !video.seeking;
-    const failed=video && (video.error || video.dataset.failed);
-    const key=[idx,t,selected,ratio,!!available,!!failed,panels[0].cv.clientWidth,panels[0].cv.clientHeight].join('/');
+    const failed=video && video.error;
+    // Only the true opening frame can stand in for a not-yet-decoded video.
+    const cover=!available && !failed && t===0 && poster && poster.naturalWidth;
+    const image=available ? video : cover ? poster : null;
+    const key=[idx,t,selected,ratio,!!available,!!cover,!!failed,panels[0].cv.clientWidth,panels[0].cv.clientHeight].join('/');
     if(lastKey===key)return;
     lastKey=key;
     panels.forEach((p,c)=>{
@@ -51,7 +54,7 @@ function createCameraPanel(onPick) {
       ctx.setTransform(ratio,0,0,ratio,0,0);
       ctx.fillStyle='#0b1f2f';ctx.fillRect(0,0,w,h);
       p.points=[];
-      if(!available){
+      if(!image){
         ctx.fillStyle='#bcdbe5';ctx.font='12px Segoe UI';ctx.textAlign='center';ctx.fillText(failed?'Video unavailable':'Loading…',w/2,h/2);
         delete cv.dataset.frame;
         return;
@@ -59,8 +62,9 @@ function createCameraPanel(onPick) {
       // The video stores all camera views vertically in a single decoded frame.
       const [iw,ih]=idx?[1920,1080]:[2704,1520];
       const sc=Math.min(w/iw,h/ih), dx=(w-sc*iw)/2,dy=(h-sc*ih)/2;
-      const vh=video.videoHeight/panels.length;
-      ctx.drawImage(video,0,c*vh,video.videoWidth,vh,dx,dy,iw*sc,ih*sc);
+      const vw=image.videoWidth || image.naturalWidth;
+      const vh=(image.videoHeight || image.naturalHeight)/panels.length;
+      ctx.drawImage(image,0,c*vh,vw,vh,dx,dy,iw*sc,ih*sc);
       cv.dataset.frame=String(t);
       ctx.save();
       ctx.beginPath();ctx.rect(dx,dy,iw*sc,ih*sc);ctx.clip();

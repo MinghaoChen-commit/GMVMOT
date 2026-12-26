@@ -8,12 +8,12 @@
   <title>GMVMOT · Towards General Multi-View Multi-Object Tracking through Model–Data Co-Evolution</title>
   <link rel="icon" href="assets/brand/gmvmot-mark.png" type="image/png">
   <link rel="stylesheet" href="style.css?v=rgb3">
-  <link rel="stylesheet" href="assets/method/sync.css?v=rgb2">
-  <script src="app.js?v=loop1" defer></script>
+  <link rel="stylesheet" href="assets/method/sync.css?v=stream1">
+  <script src="app.js?v=stream1" defer></script>
   <script src="assets/method/positions.js" defer></script>
   <script src="assets/method/projections.js" defer></script>
-  <script src="assets/method/views.js?v=rgb2" defer></script>
-  <script src="assets/method/tracking.js?v=loop1" defer></script>
+  <script src="assets/method/views.js?v=stream1" defer></script>
+  <script src="assets/method/tracking.js?v=stream1" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -79,7 +79,7 @@
 <div id="home" role="tabpanel" aria-labelledby="home-tab">
   <figure class="teaser wrap" id="overview" aria-label="Tracking overview">
     <div class="player" id="player">
-      <video id="wall" controls autoplay muted playsinline loop preload="auto" width="1920" height="540" poster="assets/posters/scenes-id.jpg" src="assets/video/scenes-id.mp4" aria-label="Eighteen scenes with alternating camera views"></video>
+      <video id="wall" controls autoplay muted playsinline loop preload="auto" width="1920" height="540" poster="assets/posters/scenes-id.jpg" data-clip="scenes-id" aria-label="Eighteen scenes with alternating camera views"></video>
       <div class="controls" hidden>
         <button type="button" id="playback" aria-label="Play"><svg aria-hidden="true"><use href="#play"/></svg></button>
         <span class="clock"><span id="time">0:00</span> <span class="slash">/</span> <span id="duration">0:20</span></span>
@@ -98,9 +98,9 @@
   <section id="demos" class="wrap" aria-labelledby="demos-h">
     <h2 id="demos-h">Annotation Videos</h2>
     <div class="films">
-      <video class="film featured" id="jellyfish" controls autoplay muted playsinline loop preload="auto" width="1920" height="1080" poster="assets/posters/jellyfish.jpg" src="assets/video/jellyfish.mp4" aria-label="Jellyfish in RGB, bounding boxes, instance masks, semantic masks and depth"></video>
-      <video class="film" id="racing" controls autoplay muted playsinline loop preload="auto" width="1280" height="720" poster="assets/posters/racing.jpg" src="assets/video/racing.mp4" aria-label="One Object, Six Views. Follow car 17 through a hairpin turn."></video>
-      <video class="film" id="metro" controls autoplay muted playsinline loop preload="auto" width="1600" height="900" poster="assets/posters/metro.jpg" src="assets/video/metro.mp4" aria-label="From 2D to 3D. Six platform views and the 3D paths of 36 passengers."></video>
+      <video class="film featured" id="jellyfish" controls autoplay muted playsinline loop preload="auto" width="1920" height="1080" poster="assets/posters/jellyfish.jpg" data-clip="jellyfish" aria-label="Jellyfish in RGB, bounding boxes, instance masks, semantic masks and depth"></video>
+      <video class="film" id="racing" controls autoplay muted playsinline loop preload="auto" width="1280" height="720" poster="assets/posters/racing.jpg" data-clip="racing" aria-label="One Object, Six Views. Follow car 17 through a hairpin turn."></video>
+      <video class="film" id="metro" controls autoplay muted playsinline loop preload="auto" width="1600" height="900" poster="assets/posters/metro.jpg" data-clip="metro" aria-label="From 2D to 3D. Six platform views and the 3D paths of 36 passengers."></video>
     </div>
     <p id="film-problem" role="status"></p>
   </section>
@@ -235,7 +235,6 @@
 
   <section id="tracking-3d" aria-labelledby="tracking-3d-title">
     <h2 id="tracking-3d-title">3D Tracking</h2>
-    <p>Select a fish to follow its ID across views. Drag the 3D scene to rotate it.</p>
     <figure id="trajectory-view">
       <div class="trajectory-header">
         <div class="toggle" role="group" aria-label="Tracking dataset">
@@ -271,10 +270,6 @@
       </div>
     </figure>
     <p id="track-problem" role="status"></p>
-    <p class="track-movies">Watch the synchronized videos
-      <a href="assets/method/3D-ZeF-08-RGB-60fps.mp4" target="_blank" rel="noopener">3D-ZeF · 60 fps</a>
-      <a href="assets/method/SynFish-test4-RGB.mp4" target="_blank" rel="noopener">SynFish · 25 fps</a>
-    </p>
   </section>
 </div>
 
