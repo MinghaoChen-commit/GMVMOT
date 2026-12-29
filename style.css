@@ -51,7 +51,7 @@ h2 { font-size: clamp(1.75rem, 2.5vw, 2.125rem); text-align: center; margin-bott
 strong { color: var(--ink); font-weight: 650 }
 sup { font-size: .65em; line-height: 0; vertical-align: super }
 
-/* Project tabs and empty experiment tables */
+/* Project tabs */
 .page-tabs {
   position: sticky;
   top: 0;
@@ -214,24 +214,259 @@ body:has(#framework-viewer[open]) { overflow: hidden }
 
 /* Experimental Details */
 #experiments {
-  display: grid;
-  gap: clamp(1.8rem, 3.5vw, 3rem);
-  padding-top: clamp(1.8rem, 3.5vw, 3rem);
-}
-#experiments table {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
+  padding-top: clamp(1.7rem, 3.6vw, 3rem);
   font-variant-numeric: tabular-nums;
 }
-#experiments :is(th, td) {
-  height: clamp(2.25rem, 3.4vw, 2.85rem);
-  border: 1px solid #cbd5e1;
-  padding: .35rem;
-  text-align: center;
-  overflow-wrap: anywhere;
+#experiments:focus-visible { outline: none }
+.exp-title br, .exp-mobile-order { display: none }
+.exp-title { text-align: center; margin-bottom: 2rem }
+.exp-title h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .28em;
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
 }
-#experiments th { background: #f1f5fa }
+.exp-brand { color: #104c87 }
+.exp-title img { width: 1.08em; height: 1.08em; object-fit: contain }
+.exp-title p { margin-top: .75rem; color: var(--body); font-size: 1.08rem }
+.exp-title p span, .exp-guide p span { margin-inline: .35em; color: #8595aa }
+#exp-status, #exp-empty { padding-block: 2.5rem; text-align: center; color: var(--muted) }
+#exp-retry, #exp-empty button { color: var(--link); font-weight: 600 }
+#exp-retry { display: flex; margin: auto }
+.exp-overview { position: relative; margin-bottom: 2.3rem }
+.exp-overview h2 {
+  text-align: left;
+  font-size: 1.22rem;
+  letter-spacing: -.015em;
+  margin-bottom: .85rem;
+  line-height: 1.6;
+}
+#exp-coverage { margin-left: .35em; font-size: .92rem; color: var(--muted); font-weight: 400; letter-spacing: 0 }
+.exp-info summary {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  color: var(--link);
+  font-size: .94rem;
+  font-weight: 600;
+  min-height: 1.95rem;
+  padding-right: .25em;
+}
+.exp-info summary::after, .exp-toggle::before {
+  content: "";
+  flex: none;
+  width: .45em;
+  height: .45em;
+  border: solid currentColor;
+  border-width: 0 .13em .13em 0;
+  transform: rotate(45deg);
+  margin-top: -.25em;
+}
+.exp-info[open] summary::after { transform: rotate(225deg); margin-top: .25em }
+.exp-info > div {
+  padding: .8rem 0 1.12rem;
+  border-top: 1px solid var(--rule);
+  color: var(--body);
+  font-size: .94rem;
+}
+.exp-info p + p { margin-top: .5em }
+#exp-overall {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  padding-block: 1.15rem;
+  margin: 0;
+  border-radius: .65rem;
+  background: #f0f6fc;
+  text-align: center;
+}
+#exp-overall > div + div { border-left: 1px solid #d5e2ef }
+#exp-overall dt { font-weight: 600; color: var(--muted); font-size: .92rem }
+#exp-overall dd { margin: .14rem 0 0; font-size: clamp(1.4rem, 2.6vw, 1.95rem); font-weight: 650; color: #104c87; line-height: 1.2; letter-spacing: -.02em }
+.exp-tools, .exp-switch, .exp-guide, .exp-find { display: flex; align-items: center }
+.exp-tools { gap: .75rem; font-size: .94rem; font-weight: 600 }
+.exp-tools button { border-radius: .4rem; padding-inline: .85rem; gap: .5rem; white-space: nowrap }
+.exp-switch { padding: .22rem; background: #eef2f6; border-radius: .55rem; margin-right: auto }
+.exp-switch button { min-height: 2.25rem; color: var(--muted) }
+.exp-switch button span { font-size: .86em; font-weight: 500 }
+.exp-switch [aria-pressed=true] { color: var(--link); background: white; box-shadow: 0 1px 5px #112c4b26 }
+.exp-find, #exp-csv { gap: .5rem; min-height: 2.65rem; border: 1px solid #cdd7e3; border-radius: .45rem }
+.exp-find { padding-inline: .8rem .35rem; min-width: 0; color: var(--muted); cursor: text; width: min(27%,16rem) }
+.exp-tools svg { width: 1.12rem; height: 1.12rem; flex-shrink: 0 }
+.exp-find input { width: 100%; min-width: 0; border: 0; outline: 0; cursor: text; color: var(--ink); font-weight: 400 }
+.exp-find input::placeholder { color: var(--muted) }
+.exp-find:focus-within { border-color: var(--blue); box-shadow: 0 0 0 2px #1466c328 }
+#exp-csv { color: var(--link); gap: 0 }
+#exp-csv svg { margin-right: .4em }
+#exp-csv span { margin-right: .25em }
+#exp-csv:hover, .exp-switch button:hover { color: #004382; background: #f7fbff }
+#exp-csv:disabled { color: var(--muted); opacity: .65; cursor: default }
+.exp-guide { justify-content: space-between; gap: .25rem; margin: .85rem .1rem .7rem; font-size: .875rem; color: var(--muted) }
+#exp-table { width: 100%; table-layout: fixed; border-spacing: 0; font-size: .95rem; line-height: 1.32 }
+#exp-table th, #exp-table td { text-align: right; padding: .5rem .85rem; border-bottom: 1px solid var(--rule) }
+#exp-table th:first-child { text-align: left; width: 30% }
+#exp-table th:nth-child(2) { width: 8%; text-align: center }
+#exp-table td:first-of-type { text-align: center; color: var(--muted); font-size: .89rem }
+#exp-table thead th:last-child { width: 14.5% }
+#exp-table thead th {
+  position: sticky;
+  top: calc(3.4rem + 1px);
+  z-index: 2;
+  padding-block: .2rem;
+  background: #f2f5f9;
+  border-top: 1px solid var(--rule);
+  color: var(--body);
+  font-size: .89rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+#exp-table thead th[aria-sort] { color: var(--link); box-shadow: inset 0 -2px var(--blue) }
+#exp-table thead button { min-width: 0; gap: .25em; font-weight: inherit }
+#exp-table thead button[data-order=asc]::before, #exp-table thead button[data-order=desc]::before { content: ""; width: 0; height: 0; border: .27rem solid transparent; border-bottom-color: var(--link); margin: -.27rem .08rem 0 0 }
+#exp-table thead button[data-order=desc]::before { transform: rotate(180deg); margin-top: .27rem }
+#exp-table thead span { color: var(--link); font-weight: 500 }
+#exp-table button:focus-visible { outline-offset: 0 }
+#exp-table tbody tr { background: white }
+#exp-table tbody th { font-weight: 600; background: inherit; overflow-wrap: anywhere }
+#exp-table tbody td { color: var(--body) }
+#exp-table tr.exp-parent { cursor: pointer }
+#exp-table tr.exp-child { background: #f8fafc; font-size: .91rem }
+#exp-table tbody tr:hover, #exp-table .exp-parent:has([aria-expanded=true]) { background: #edf5fd }
+.exp-toggle, .exp-sequence { display: flex; text-align: left; align-items: center; gap: .8rem }
+.exp-toggle { width: 100%; justify-content: flex-start; font-weight: 600 }
+.exp-toggle::before { color: var(--link); transform: rotate(-45deg); margin-top: 0 }
+.exp-toggle[aria-expanded=true]::before { transform: rotate(45deg); margin-top: -.2em }
+.exp-sample {
+  display: block;
+  width: 4.25rem;
+  aspect-ratio: 16/9;
+  flex: none;
+  border-radius: .28rem;
+  background: #dae6f2 url(assets/experiments/categories.webp?v=ours1) no-repeat;
+  background-size: 800% 900%;
+}
+#exp-table small { display: block; font-size: .8rem; color: var(--muted); font-weight: 400; margin-top: .13rem }
+.exp-sequence b { font-family: var(--mono); font-weight: 600; color: var(--link) }
+.exp-child .exp-sequence { padding-left: 1.25rem }
+@media (max-width: 69rem) {
+  #exp-table th, #exp-table td { padding-inline: .55rem }
+  .exp-sample { width: 3.65rem }
+  .exp-tools button { padding-inline: .65rem }
+}
+@media (max-width: 61rem) {
+  .exp-scroll { overflow: auto; max-height: 73vh; max-height: 73dvh; scroll-padding-top: 3rem }
+  #exp-table { min-width: 54rem; font-size: .9rem }
+  #exp-table thead th { top: 0 }
+  #exp-table th:first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 var(--rule) }
+  #exp-table thead th:first-child { z-index: 3 }
+}
+@media (max-width: 53rem) {
+  .exp-tools { flex-wrap: wrap; gap: .65rem }
+  .exp-switch { width: 100% }
+  .exp-switch button { flex: auto }
+  .exp-find { flex: 1 }
+  .exp-find input { font-size: 1rem }
+  #exp-overall { grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 1.15rem }
+  #exp-overall > div:nth-child(4) { border-left: 0 }
+  .exp-overview { margin-bottom: 1.65rem }
+  .exp-guide { flex-wrap: wrap }
+}
+@media (max-width: 39rem) {
+  .exp-title img, .exp-title .exp-dot { display: none }
+  .exp-title br { display: block }
+  .exp-title { margin-bottom: 1.25rem }
+  .exp-title h1 { font-size: clamp(1.5rem, 7vw, 2rem) }
+  .exp-brand { display: block; margin-bottom: .1em }
+  .exp-title p { font-size: .9rem; text-wrap: balance }
+  .exp-title p span { margin-inline: .15em }
+  .exp-overview h2 { font-size: 1.05rem }
+  #exp-coverage { display: block; margin: 0; font-size: .81rem }
+  .exp-info summary { font-size: .85rem }
+  #exp-overall { padding-block: .9rem; row-gap: 1rem }
+  #exp-overall dt { font-size: clamp(.72rem, 3vw, .87rem) }
+  #exp-overall dd { font-size: 1.3rem }
+  .exp-tools { font-size: .85rem }
+  .exp-tools button { gap: .3rem; padding-inline: .38rem }
+  .exp-find { padding-left: .48rem; gap: .28rem }
+  .exp-guide { font-size: .8rem }
+  .exp-mobile-order {
+    display: flex;
+    align-items: center;
+    font-size: .86rem;
+    color: var(--body);
+    gap: .45rem;
+    background: #f2f5f9;
+    padding-inline: .5rem;
+    border-block: 1px solid var(--rule);
+  }
+  .exp-mobile-order select {
+    min-width: 0;
+    font: inherit;
+    border: 0;
+    padding: .5rem 0;
+    font-weight: 600;
+    background: transparent;
+    color: var(--link);
+    flex: 1;
+  }
+  .exp-mobile-order button { color: var(--link); font-weight: 600 }
+  .exp-scroll { overflow: visible; max-height: none }
+  #exp-table, #exp-table tbody { display: block; min-width: 0; font-size: .9rem }
+  #exp-table thead { display: none }
+  #exp-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    align-items: center;
+    padding: .7rem .22rem .85rem;
+    row-gap: .6rem;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+  #exp-table tbody tr th:first-child {
+    width: auto;
+    grid-column: 1 / -1;
+    padding-right: 4rem;
+    position: static;
+    box-shadow: none;
+    z-index: auto;
+  }
+  #exp-table tbody th, #exp-table tbody td { border: 0; padding: 0 }
+  #exp-table tbody td:first-of-type {
+    font-size: .78rem;
+    position: absolute;
+    right: .3rem;
+    top: 1.4rem;
+  }
+  #exp-table .exp-parent td:first-of-type::after { content: " seq." }
+  #exp-table .exp-single td:first-of-type::before { content: "Layout " }
+  #exp-table .exp-child td:first-of-type { display: none }
+  #exp-table tbody td[data-metric] {
+    font-weight: 600;
+    font-size: .97rem;
+    text-align: center;
+  }
+  #exp-table tbody td[data-metric]::before {
+    content: attr(data-metric);
+    display: block;
+    font-weight: 400;
+    color: var(--muted);
+    font-size: .72rem;
+    margin-bottom: .07rem;
+  }
+  #exp-table tbody td:nth-child(3n+4), #exp-table tbody td:nth-child(3n+5) { border-left: 1px solid var(--rule) }
+  .exp-toggle, .exp-sequence { gap: .55rem }
+  .exp-sample { width: 3.15rem }
+  #exp-table small { font-size: .75rem }
+  .exp-child .exp-sequence { padding-left: .5rem }
+}
+@media (max-width: 23rem) {
+  #exp-csv span { display: none }
+  .exp-mobile-order { font-size: .79rem }
+  .exp-sample { display: none }
+}
 
 /* Identity, byline and project resources */
 .masthead { text-align: center; padding: clamp(1.7rem, 2.6vw, 2.6rem) 0 clamp(1.6rem, 2.25vw, 2.25rem) }
