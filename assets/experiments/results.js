@@ -19,31 +19,50 @@
     return n;
   };
 
+  const tabs = Array.from(panel.querySelectorAll('.exp-switch [role="tab"]'));
+  function selectTab(selected) {
+    for (const tab of tabs) {
+      const active = tab === selected;
+      tab.setAttribute('aria-selected', active);
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    }
+  }
+  for (const tab of tabs) {
+    tab.onclick = () => selectTab(tab);
+    tab.onkeydown = event => {
+      if (event.ctrlKey || event.altKey || event.metaKey) return;
+      const next = { ArrowLeft: 1 - tabs.indexOf(tab), ArrowRight: 1 - tabs.indexOf(tab),
+        Home: 0, End: tabs.length - 1 }[event.key];
+      if (typeof next !== 'number') return;
+      event.preventDefault();
+      selectTab(tabs[next]);
+      tabs[next].focus();
+    };
+  }
+
   function build(data) {
     const groups = data.categories.map((cat, index) => {
       const group = { ...cat, index };
       const keywords = [cat.id, cat.name, cat.zh, cat.id === 'M064' ? '特技摩托' : ''].join(' ').toLowerCase();
       group.sequences = cat.sequences.map(seq => ({
-        ...seq, group, keywords: [keywords, seq.id.toLowerCase(), aliases[seq.id] || ''].join(' ')
+        ...seq, keywords: [keywords, seq.id.toLowerCase(), aliases[seq.id] || ''].join(' ')
       }));
       return group;
     });
-    const sequences = groups.flatMap(cat => cat.sequences);
-    get('coverage').textContent = 'All ' + sequences.length + ' sequences';
-    get('cats').querySelector('span').textContent = groups.length;
-    get('seqs').querySelector('span').textContent = sequences.length;
+    get('coverage').textContent = groups.length;
     get('overall').replaceChildren(...data.metrics.map((name, i) => {
       const item = node('div');
       item.append(node('dt', label(name, i)), node('dd', score(data.overall[i], i)));
       return item;
     }));
 
-    let flat = false, column = 0, order = 1, rows = [];
+    let column = 0, order = 1, rows = [];
     const expanded = new Set();
     const compare = (a, b) => {
       let diff = 0;
       if (column === 0) diff = a.id.localeCompare(b.id);
-      if (column === 1) diff = flat ? a.layout.localeCompare(b.layout) : a.sequences.length - b.sequences.length;
+      if (column === 1) diff = a.sequences.length - b.sequences.length;
       if (column >= 2) diff = a.scores[column - 2] - b.scores[column - 2];
       return order * diff || a.id.localeCompare(b.id);
     };
@@ -55,9 +74,8 @@
     }
 
     function headings() {
-      const titles = [flat ? 'Sequence' : 'Scene category', flat ? 'Layout' : 'Seqs.', ...data.metrics.map(label)];
-      table.classList.toggle('exp-flat', flat);
-      const options = [flat ? 'Sequence ID' : 'Category ID', flat ? 'Layout' : 'Sequence count', ...data.metrics];
+      const titles = ['Scene category', 'Seqs.', ...data.metrics.map(label)];
+      const options = ['Category ID', 'Sequence count', ...data.metrics];
       get('order').replaceChildren(...options.map((name, i) => new Option(name, i)));
       head.replaceChildren(...titles.map((title, i) => {
         const th = node('th');
@@ -100,13 +118,10 @@
       const name = node('div', null, 'exp-sequence');
       const text = node('span');
       text.append(node('b', seq.id));
-      if (flat) text.append(' · ' + seq.group.name);
-      else if (seq.layout) text.append(' · Layout ' + seq.layout);
-      const range = 'Frames ' + seq.first + '–' + seq.last;
-      text.append(node('small', (flat ? seq.group.id + ' · ' : '') + range));
-      if (flat) name.append(sample(seq.group));
+      if (seq.layout) text.append(' · Layout ' + seq.layout);
+      text.append(node('small', 'Frames ' + seq.first + '–' + seq.last));
       name.append(text);
-      return metricRow(seq, name, flat ? seq.layout || '—' : '—', flat ? 'exp-single' : 'exp-child');
+      return metricRow(seq, name, '—', 'exp-child');
     }
 
     function categoryRow(cat) {
@@ -133,13 +148,9 @@
       const query = search.value.trim().toLowerCase();
       const terms = query.split(/\s+/);
       const matches = seq => terms.every(word => seq.keywords.includes(word));
-      if (flat) {
-        rows = sequences.filter(matches);
-      } else {
-        rows = groups.map(cat => ({ ...cat, matches: cat.sequences.filter(matches) }))
-          .filter(cat => cat.matches.length);
-        if (autoExpand && query && rows.length === 1) expanded.add(rows[0].id);
-      }
+      rows = groups.map(cat => ({ ...cat, matches: cat.sequences.filter(matches) }))
+        .filter(cat => cat.matches.length);
+      if (autoExpand && query && rows.length === 1) expanded.add(rows[0].id);
       rows.sort(compare);
       get('order').value = column;
       get('reverse').textContent = order === 1 ? 'Ascending ↑' : 'Descending ↓';
@@ -152,49 +163,32 @@
       }
       const result = document.createDocumentFragment();
       for (const row of rows) {
-        result.append(flat ? sequenceRow(row) : categoryRow(row));
-        if (!flat && expanded.has(row.id)) result.append(...row.matches.map(sequenceRow));
+        result.append(categoryRow(row));
+        if (expanded.has(row.id)) result.append(...row.matches.map(sequenceRow));
       }
       body.replaceChildren(result);
       table.parentElement.scrollTop = 0;
       get('csv').disabled = rows.length === 0;
       get('empty').hidden = rows.length > 0;
-      const unit = flat ? 'sequences' : 'categories';
-      const total = flat ? sequences.length : groups.length;
-      const info = rows.length + ' of ' + total + ' ' + unit;
+      const info = rows.length + ' of ' + groups.length + ' categories';
       get('csv').title = 'Download ' + info + ' as CSV';
       get('message').textContent = query
-        ? info + (flat ? '' : ' · Category scores include all sequences.')
-        : flat ? 'Frame ranges refer to the validation split.' : 'Expand a category to see individual sequences.';
-    }
-
-    function switchView(showSequences) {
-      if (flat === showSequences) return;
-      flat = showSequences;
-      get('cats').setAttribute('aria-pressed', !flat);
-      get('seqs').setAttribute('aria-pressed', flat);
-      if (column === 1) { column = 0; order = 1; }
-      table.parentElement.scrollLeft = 0;
-      headings();
-      render(true);
+        ? info + ' · Category scores include all sequences.'
+        : 'Expand a category to see individual sequences.';
     }
 
     function exportCSV() {
       const field = value => '"' + String(value).replaceAll('"', '""') + '"';
       const meta = [data.method, data.protocol, data.split, data.input, data.seed];
       const titles = ['Method', 'Protocol', 'Split', 'Input', 'Seed', 'Category ID', 'Scene category',
-        ...(flat ? ['Sequence ID', 'Layout', 'First frame', 'Last frame'] : ['Sequences']),
+        'Sequences',
         ...data.metrics.map((name, i) => name + (i === lowerIsBetter ? '' : ' (%)'))];
-      const records = rows.map(row => {
-        const cat = flat ? row.group : row;
-        return [...meta, cat.id, cat.name,
-          ...(flat ? [row.id, row.layout, row.first, row.last] : [cat.sequences.length]), ...row.scores];
-      });
+      const records = rows.map(cat => [...meta, cat.id, cat.name, cat.sequences.length, ...cat.scores]);
       const csv = [titles, ...records].map(row => row.map(field).join(',')).join('\r\n');
       const file = new Blob(['\ufeff', csv, '\r\n'], { type: 'text/csv;charset=utf-8' });
       const link = node('a');
       link.href = URL.createObjectURL(file);
-      link.download = 'GMVMOT-Ours3D-IV2-val-' + (flat ? 'sequences' : 'categories') +
+      link.download = 'GMVMOT-Ours3D-IV2-GT-val-categories' +
         (search.value.trim() ? '-filtered' : '') + '.csv';
       document.body.append(link);
       link.click();
@@ -204,8 +198,6 @@
 
     get('order').onchange = e => sortBy(Number(e.target.value));
     get('reverse').onclick = () => sortBy(column);
-    get('cats').onclick = () => switchView(false);
-    get('seqs').onclick = () => switchView(true);
     get('csv').onclick = exportCSV;
     search.oninput = () => { expanded.clear(); render(true); };
     get('empty').querySelector('button').onclick = () => {

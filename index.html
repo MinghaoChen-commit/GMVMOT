@@ -7,10 +7,10 @@
   <meta name="description" content="GMVMOT is a synthetic benchmark for general multi-view multi-object tracking. Explore the benchmark and the model–data co-evolution framework by Minghao Chen, Yuan Xu, Jian Cheng, Hao Sheng, Wei Ke, and Yang Zhang.">
   <title>GMVMOT · Towards General Multi-View Multi-Object Tracking through Model–Data Co-Evolution</title>
   <link rel="icon" href="assets/brand/gmvmot-mark.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=ours1">
+  <link rel="stylesheet" href="style.css?v=gt-det1">
   <link rel="stylesheet" href="assets/method/sync.css?v=gm3d1">
   <script src="app.js?v=gm3d1" defer></script>
-  <script src="assets/experiments/results.js?v=ours1" defer></script>
+  <script src="assets/experiments/results.js?v=gt-det1" defer></script>
   <script src="assets/method/positions.js?v=clips1" defer></script>
   <script src="assets/method/projections.js?v=clips1" defer></script>
   <script src="assets/method/views.js?v=gm3d1" defer></script>
@@ -310,54 +310,50 @@
 <div id="experiments" class="wrap" role="tabpanel" aria-labelledby="experiments-tab" tabindex="0" hidden>
   <header class="exp-title">
     <h1><img src="assets/brand/gmvmot-mark.png" width="48" height="48" alt=""><span><span class="exp-brand">GMVMOT</span> Quantitative Results</span></h1>
-    <p><strong>Ours (3D)</strong> <span>·</span> Validation split <span class="exp-dot">·</span> <br>GT box input <span>·</span> Protocol IV.2</p>
   </header>
-  <div id="exp-status" role="status">Loading validation results…</div>
-  <button id="exp-retry" type="button" hidden>Retry</button>
-  <section id="exp-content" aria-label="Ours (3D) validation results" hidden>
-    <div class="exp-overview">
-      <h2>Overall <span id="exp-coverage"></span></h2>
-      <details class="exp-info">
-        <summary>Evaluation protocol</summary>
-        <div>
-          <p>We evaluate the middle 20% of each sequence, with the first 50% used for training and the last 30% reserved for testing. Ours (3D) receives ground-truth 2D boxes without identities and predicts the associations across all six cameras and over time.</p>
-          <p>HOTA and IDF1 are averaged over cameras within each sequence, then equally over sequences. MOTA uses pooled errors and ground-truth counts. IDSW counts all identity switches.</p>
-          <p>Pair-F1 measures same-frame associations across cameras. Global IDF1 uses one identity assignment across all views and frames of each validation segment. Both scores use pooled counts.</p>
-          <p>Sequence rows show the camera layout code when available and the inclusive validation frame range. Thumbnails show an example frame from each category.</p>
-        </div>
-      </details>
+  <div class="exp-bar">
+    <h2>Overall</h2>
+    <div class="exp-switch" role="tablist" aria-label="Detection input">
+      <button type="button" id="exp-gt-tab" role="tab" aria-selected="true" aria-controls="exp-gt">GT</button>
+      <button type="button" id="exp-det-tab" role="tab" aria-selected="false" aria-controls="exp-det" tabindex="-1">DET</button>
+    </div>
+  </div>
+  <div id="exp-det" role="tabpanel" aria-labelledby="exp-det-tab" tabindex="0" hidden>
+    <p>DET results are not available yet.</p>
+  </div>
+  <div id="exp-gt" role="tabpanel" aria-labelledby="exp-gt-tab" tabindex="0">
+    <div id="exp-status" role="status">Loading validation results…</div>
+    <button id="exp-retry" type="button" hidden>Retry</button>
+    <section id="exp-content" aria-label="Ours (3D) validation results" hidden>
       <dl id="exp-overall"></dl>
-    </div>
-    <div class="exp-tools">
-      <div class="exp-switch" role="group" aria-label="Group results by">
-        <button type="button" id="exp-cats" aria-pressed="true">Scene categories <span></span></button>
-        <button type="button" id="exp-seqs" aria-pressed="false">Sequences <span></span></button>
+      <div class="exp-tools">
+        <h2>Scene categories <span id="exp-coverage"></span></h2>
+        <label class="exp-find">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <input type="search" id="exp-search" placeholder="Scene or ID" aria-label="Search by scene, category ID or sequence ID" autocomplete="off" spellcheck="false">
+        </label>
+        <button id="exp-csv" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Download </span>CSV
+        </button>
       </div>
-      <label class="exp-find">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
-        <input type="search" id="exp-search" placeholder="Scene or ID" aria-label="Search by scene, category ID or sequence ID" autocomplete="off" spellcheck="false">
-      </label>
-      <button id="exp-csv" type="button">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Download </span>CSV
-      </button>
-    </div>
-    <div class="exp-guide">
-      <p id="exp-message" role="status"></p>
-      <p>Scores in % <span>·</span> IDSW in counts</p>
-    </div>
-    <div class="exp-mobile-order">
-      <label for="exp-order">Sort by</label>
-      <select id="exp-order"></select>
-      <button id="exp-reverse" type="button" aria-label="Reverse sort order"></button>
-    </div>
-    <div class="exp-scroll" role="region" aria-label="Scrollable GMVMOT results" tabindex="0">
-      <table id="exp-table" aria-label="GMVMOT validation results">
-        <thead><tr></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p id="exp-empty" hidden>No matching scenes. <button type="button">Clear search</button></p>
-  </section>
+      <div class="exp-guide">
+        <p id="exp-message" role="status"></p>
+        <p>Scores in % <span>·</span> IDSW in counts</p>
+      </div>
+      <div class="exp-mobile-order">
+        <label for="exp-order">Sort by</label>
+        <select id="exp-order"></select>
+        <button id="exp-reverse" type="button" aria-label="Reverse sort order"></button>
+      </div>
+      <div class="exp-scroll" role="region" aria-label="Scrollable GMVMOT results" tabindex="0">
+        <table id="exp-table" aria-label="GMVMOT validation results">
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="exp-empty" hidden>No matching scenes. <button type="button">Clear search</button></p>
+    </section>
+  </div>
 </div>
 </main>
 </body>
