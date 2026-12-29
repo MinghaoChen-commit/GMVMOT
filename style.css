@@ -242,14 +242,7 @@ body:has(#framework-viewer[open]) { overflow: hidden }
   line-height: 1.6;
 }
 #exp-coverage { margin-left: .35em; font-size: .92rem; color: var(--muted); font-weight: 400; letter-spacing: 0 }
-#exp-det {
-  padding: 2rem 1rem;
-  color: var(--muted);
-  border-radius: .65rem;
-  text-align: center;
-  background: #f0f6fc;
-}
-#exp-gt:focus-visible, #exp-det:focus-visible { outline: none; box-shadow: inset 0 2px var(--blue) }
+#exp-panel:focus-visible { outline: none; box-shadow: inset 0 2px var(--blue) }
 .exp-toggle::before {
   content: "";
   flex: none;

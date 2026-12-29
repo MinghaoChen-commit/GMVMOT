@@ -20,12 +20,30 @@
   };
 
   const tabs = Array.from(panel.querySelectorAll('.exp-switch [role="tab"]'));
-  function selectTab(selected) {
+  const inputs = {
+    gt:  { file: 'ours-3d.json?v=gt-test1', input: 'GT boxes' },
+    det: { file: 'ours-3d-det.json?v=det-test1', input: 'DET1 (YOLO26m)' }
+  };
+  const cache = new Map();
+  const expanded = new Set();
+  let column = 0, order = 1, activeMode;
+
+  function selectTab(selected, updateURL = true) {
+    const mode = selected.dataset.input;
+    if (mode === activeMode) return;
+    activeMode = mode;
     for (const tab of tabs) {
       const active = tab === selected;
       tab.setAttribute('aria-selected', active);
       tab.tabIndex = active ? 0 : -1;
-      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    }
+    get('panel').setAttribute('aria-labelledby', selected.id);
+    load(mode);
+    if (updateURL && location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      if (mode === 'det') url.searchParams.set('input', mode);
+      else url.searchParams.delete('input');
+      history.replaceState(history.state, '', url);
     }
   }
   for (const tab of tabs) {
@@ -41,7 +59,8 @@
     };
   }
 
-  function build(data) {
+  function build(data, mode) {
+    table.setAttribute('aria-label', 'GMVMOT test results with ' + data.input);
     const groups = data.categories.map((cat, index) => {
       const group = { ...cat, index };
       const keywords = [cat.id, cat.name, cat.zh, cat.id === 'M064' ? '特技摩托' : ''].join(' ').toLowerCase();
@@ -57,8 +76,7 @@
       return item;
     }));
 
-    let column = 0, order = 1, rows = [];
-    const expanded = new Set();
+    let rows = [];
     const compare = (a, b) => {
       let diff = 0;
       if (column === 0) diff = a.id.localeCompare(b.id);
@@ -188,7 +206,7 @@
       const file = new Blob(['\ufeff', csv, '\r\n'], { type: 'text/csv;charset=utf-8' });
       const link = node('a');
       link.href = URL.createObjectURL(file);
-      link.download = 'GMVMOT-Ours3D-IV2-GT-test-categories' +
+      link.download = 'GMVMOT-Ours3D-IV2-' + mode.toUpperCase() + '-test-categories' +
         (search.value.trim() ? '-filtered' : '') + '.csv';
       document.body.append(link);
       link.click();
@@ -209,27 +227,46 @@
     render();
   }
 
-  async function load() {
-    if (panel.hidden) return;
-    observer.disconnect();
+  async function fetchScores(mode) {
+    const source = inputs[mode];
+    const response = await fetch('assets/experiments/' + source.file);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    if (data.split !== 'test' || data.input !== source.input || data.method !== 'Ours (3D)') {
+      throw new Error('Unexpected evaluation data');
+    }
+    return data;
+  }
+
+  async function load(mode) {
+    get('content').hidden = true;
     get('retry').hidden = true;
-    get('status').textContent = 'Loading test results…';
+    get('status').hidden = false;
+    get('status').textContent = 'Loading ' + mode.toUpperCase() + ' test results…';
+    // Reuse in-flight requests and never render a response under the other tab.
+    if (!cache.has(mode)) cache.set(mode, fetchScores(mode));
     try {
-      const response = await fetch('assets/experiments/ours-3d.json?v=gt-test1');
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      const data = await response.json();
-      if (data.split !== 'test' || data.input !== 'GT boxes') throw new Error('Unexpected evaluation data');
-      build(data);
+      const data = await cache.get(mode);
+      if (activeMode !== mode) return;
+      build(data, mode);
       get('content').hidden = false;
       get('status').hidden = true;
     } catch (error) {
-      get('status').textContent = 'The test results could not be loaded.';
+      cache.delete(mode);
+      if (activeMode !== mode) return;
+      get('status').textContent = 'The ' + mode.toUpperCase() + ' test results could not be loaded.';
       get('retry').hidden = false;
       console.error(error);
     }
   }
-  const observer = new MutationObserver(load);
+
+  function openResults() {
+    if (panel.hidden) return;
+    const mode = new URL(location.href).searchParams.get('input') === 'det' ? 'det' : 'gt';
+    selectTab(get(mode + '-tab'), false);
+  }
+  const observer = new MutationObserver(openResults);
   observer.observe(panel, { attributes: true, attributeFilter: ['hidden'] });
-  get('retry').onclick = load;
-  load();
+  get('retry').onclick = () => load(activeMode);
+  openResults();
 })();
