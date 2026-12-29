@@ -19,48 +19,90 @@
     return n;
   };
 
-  const tabs = Array.from(panel.querySelectorAll('.exp-switch [role="tab"]'));
-  const inputs = {
-    gt:  { file: 'ours-3d.json?v=gt-test1', input: 'GT boxes' },
-    det: { file: 'ours-3d-det.json?v=det-test1', input: 'DET1 (YOLO26m)' }
+  const inputs = { gt: 'GT boxes', det: 'DET1 (YOLO26m)' };
+  const trackers = {
+    '2d': { method: 'Ours (2D)', gt: null, det: null },
+    '3d': { method: 'Ours (3D)', gt: 'ours-3d.json?v=gt-test1', det: 'ours-3d-det.json?v=det-test1' }
   };
+  const catalog = 'test-scenes.json?v=tracks1';
   const cache = new Map();
   const expanded = new Set();
-  let column = 0, order = 1, activeMode;
+  const tabs = group => Array.from(panel.querySelectorAll(group + ' [role="tab"]'));
+  const dimensions = tabs('.tracking-tabs');
+  const modes = tabs('.exp-switch');
+  const sort = { '2d': { column: 0, order: 1 }, '3d': { column: 0, order: 1 } };
+  let activeTracker, activeMode, request = 0;
 
-  function selectTab(selected, updateURL = true) {
-    const mode = selected.dataset.input;
-    if (mode === activeMode) return;
-    activeMode = mode;
-    for (const tab of tabs) {
+  function setSelected(items, selected) {
+    for (const tab of items) {
       const active = tab === selected;
       tab.setAttribute('aria-selected', active);
       tab.tabIndex = active ? 0 : -1;
     }
-    get('panel').setAttribute('aria-labelledby', selected.id);
-    load(mode);
-    if (updateURL && location.protocol !== 'file:') {
-      const url = new URL(location.href);
-      if (mode === 'det') url.searchParams.set('input', mode);
-      else url.searchParams.delete('input');
-      history.replaceState(history.state, '', url);
-    }
-  }
-  for (const tab of tabs) {
-    tab.onclick = () => selectTab(tab);
-    tab.onkeydown = event => {
-      if (event.ctrlKey || event.altKey || event.metaKey) return;
-      const next = { ArrowLeft: 1 - tabs.indexOf(tab), ArrowRight: 1 - tabs.indexOf(tab),
-        Home: 0, End: tabs.length - 1 }[event.key];
-      if (typeof next !== 'number') return;
-      event.preventDefault();
-      selectTab(tabs[next]);
-      tabs[next].focus();
-    };
   }
 
-  function build(data, mode) {
-    table.setAttribute('aria-label', 'GMVMOT test results with ' + data.input);
+  function resultURL(tracker, mode) {
+    const url = new URL(location.href);
+    url.hash = 'experiments';
+    if (tracker === '2d') url.searchParams.set('tracking', tracker);
+    else url.searchParams.delete('tracking');
+    if (mode === 'det') url.searchParams.set('input', mode);
+    else url.searchParams.delete('input');
+    return url;
+  }
+
+  function selectResults(tracker, mode, updateURL = true) {
+    if (tracker === activeTracker && mode === activeMode) return;
+    activeTracker = tracker;
+    activeMode = mode;
+    const dimensionTab = get(tracker + '-tab');
+    const inputTab = get(mode + '-tab');
+    setSelected(dimensions, dimensionTab);
+    setSelected(modes, inputTab);
+    get('panel').setAttribute('aria-labelledby', dimensionTab.id + ' ' + inputTab.id);
+    load(tracker, mode);
+    if (updateURL && location.protocol !== 'file:') {
+      history.replaceState(history.state, '', resultURL(tracker, mode));
+    }
+  }
+
+  for (const items of [dimensions, modes]) {
+    items.forEach((tab, i) => {
+      tab.onclick = () => selectResults(tab.dataset.tracking || activeTracker, tab.dataset.input || activeMode);
+      tab.onkeydown = event => {
+        if (event.ctrlKey || event.altKey || event.metaKey) return;
+        const next = { ArrowLeft: (i + items.length - 1) % items.length, ArrowRight: (i + 1) % items.length,
+          Home: 0, End: items.length - 1 }[event.key];
+        if (typeof next !== 'number') return;
+        event.preventDefault();
+        items[next].focus();
+        items[next].click();
+      };
+    });
+  }
+
+  // Keep the montage loaded when following a benchmark link in this tab.
+  for (const link of document.querySelectorAll('.tracking-link')) {
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+          location.protocol === 'file:') return;
+      event.preventDefault();
+      const url = resultURL(link.dataset.tracking, activeMode || 'gt');
+      location.hash = 'experiments';
+      history.replaceState(history.state, '', url);
+      get(link.dataset.tracking + '-tab').focus({ preventScroll: true });
+    });
+  }
+
+  function build(data, tracker, mode, pending) {
+    const display = (row, i) => pending ? '—' : score(row.scores[i], i);
+    get('content').toggleAttribute('data-pending', pending);
+    get('pending').hidden = !pending;
+    get('pending').querySelector('span').textContent =
+      tracker.toUpperCase() + ' tracking results with ' + mode.toUpperCase() + ' input are pending.';
+    get('csv').hidden = pending;
+    table.setAttribute('aria-label', tracker.toUpperCase() + ' tracking · ' + mode.toUpperCase() +
+      (pending ? ' · test scenes' : ' · test results'));
     const groups = data.categories.map((cat, index) => {
       const group = { ...cat, index };
       const keywords = [cat.id, cat.name, cat.zh, cat.id === 'M064' ? '特技摩托' : ''].join(' ').toLowerCase();
@@ -72,10 +114,11 @@
     get('coverage').textContent = groups.length;
     get('overall').replaceChildren(...data.metrics.map((name, i) => {
       const item = node('div');
-      item.append(node('dt', label(name, i)), node('dd', score(data.overall[i], i)));
+      item.append(node('dt', label(name, i)), node('dd', pending ? '—' : score(data.overall[i], i)));
       return item;
     }));
 
+    let { column, order } = sort[tracker];
     let rows = [];
     const compare = (a, b) => {
       let diff = 0;
@@ -88,16 +131,22 @@
     function sortBy(i) {
       order = column === i ? -order : i >= 2 && i !== lowerIsBetter + 2 ? -1 : 1;
       column = i;
+      sort[tracker] = { column, order };
       render();
     }
 
     function headings() {
       const titles = ['Scene category', 'Seqs.', ...data.metrics.map(label)];
       const options = ['Category ID', 'Sequence count', ...data.metrics];
+      if (pending) options.length = 2;
       get('order').replaceChildren(...options.map((name, i) => new Option(name, i)));
       head.replaceChildren(...titles.map((title, i) => {
         const th = node('th');
         th.scope = 'col';
+        if (pending && i >= 2) {
+          th.append(node('span', title, 'metric-label'));
+          return th;
+        }
         const btn = node('button');
         const text = i < 2 ? title : data.metrics[i - 2];
         btn.append(text);
@@ -124,9 +173,9 @@
       const th = node('th');
       th.scope = 'row';
       th.append(title);
-      tr.append(th, node('td', second), ...item.scores.map((value, i) => {
-        const cell = node('td', score(value, i));
-        cell.dataset.metric = data.metrics[i];
+      tr.append(th, node('td', second), ...data.metrics.map((metric, i) => {
+        const cell = node('td', display(item, i));
+        cell.dataset.metric = metric;
         return cell;
       }));
       return tr;
@@ -186,12 +235,12 @@
       }
       body.replaceChildren(result);
       table.parentElement.scrollTop = 0;
-      get('csv').disabled = rows.length === 0;
+      get('csv').disabled = pending || rows.length === 0;
       get('empty').hidden = rows.length > 0;
       const info = rows.length + ' of ' + groups.length + ' categories';
       get('csv').title = 'Download ' + info + ' as CSV';
       get('message').textContent = query
-        ? info + ' · Category scores include all sequences.'
+        ? info + (pending ? '' : ' · Category scores include all sequences.')
         : 'Expand a category to see individual sequences.';
     }
 
@@ -206,7 +255,7 @@
       const file = new Blob(['\ufeff', csv, '\r\n'], { type: 'text/csv;charset=utf-8' });
       const link = node('a');
       link.href = URL.createObjectURL(file);
-      link.download = 'GMVMOT-Ours3D-IV2-' + mode.toUpperCase() + '-test-categories' +
+      link.download = 'GMVMOT-Ours' + tracker.toUpperCase() + '-IV2-' + mode.toUpperCase() + '-test-categories' +
         (search.value.trim() ? '-filtered' : '') + '.csv';
       document.body.append(link);
       link.click();
@@ -216,7 +265,7 @@
 
     get('order').onchange = e => sortBy(Number(e.target.value));
     get('reverse').onclick = () => sortBy(column);
-    get('csv').onclick = exportCSV;
+    get('csv').onclick = pending ? null : exportCSV;
     search.oninput = () => { expanded.clear(); render(true); };
     get('empty').querySelector('button').onclick = () => {
       search.value = '';
@@ -227,34 +276,36 @@
     render();
   }
 
-  async function fetchScores(mode) {
-    const source = inputs[mode];
-    const response = await fetch('assets/experiments/' + source.file);
+  async function fetchScores(file) {
+    const response = await fetch('assets/experiments/' + file);
     if (!response.ok) throw new Error('HTTP ' + response.status);
-    const data = await response.json();
-    if (data.split !== 'test' || data.input !== source.input || data.method !== 'Ours (3D)') {
-      throw new Error('Unexpected evaluation data');
-    }
-    return data;
+    return response.json();
   }
 
-  async function load(mode) {
+  async function load(tracker, mode) {
+    const current = ++request;
+    const source = trackers[tracker];
+    const pending = !source[mode];
+    const file = source[mode] || catalog;
     get('content').hidden = true;
     get('retry').hidden = true;
     get('status').hidden = false;
-    get('status').textContent = 'Loading ' + mode.toUpperCase() + ' test results…';
-    // Reuse in-flight requests and never render a response under the other tab.
-    if (!cache.has(mode)) cache.set(mode, fetchScores(mode));
+    get('status').textContent = pending ? 'Loading test scenes…' : 'Loading test results…';
+    // The catalog contains only names, layouts and frame ranges. Never borrow another tracker's scores.
+    if (!cache.has(file)) cache.set(file, fetchScores(file));
     try {
-      const data = await cache.get(mode);
-      if (activeMode !== mode) return;
-      build(data, mode);
+      const data = await cache.get(file);
+      if (current !== request) return;
+      if (data.split !== 'test' || (!pending && (data.method !== source.method || data.input !== inputs[mode]))) {
+        throw new Error('Unexpected evaluation data');
+      }
+      build(data, tracker, mode, pending);
       get('content').hidden = false;
       get('status').hidden = true;
     } catch (error) {
-      cache.delete(mode);
-      if (activeMode !== mode) return;
-      get('status').textContent = 'The ' + mode.toUpperCase() + ' test results could not be loaded.';
+      cache.delete(file);
+      if (current !== request) return;
+      get('status').textContent = pending ? 'The scene list could not be loaded.' : 'The test results could not be loaded.';
       get('retry').hidden = false;
       console.error(error);
     }
@@ -262,11 +313,12 @@
 
   function openResults() {
     if (panel.hidden) return;
-    const mode = new URL(location.href).searchParams.get('input') === 'det' ? 'det' : 'gt';
-    selectTab(get(mode + '-tab'), false);
+    const params = new URL(location.href).searchParams;
+    selectResults(params.get('tracking') === '2d' ? '2d' : '3d', params.get('input') === 'det' ? 'det' : 'gt', false);
   }
   const observer = new MutationObserver(openResults);
   observer.observe(panel, { attributes: true, attributeFilter: ['hidden'] });
-  get('retry').onclick = () => load(activeMode);
+  get('retry').onclick = () => load(activeTracker, activeMode);
   openResults();
 })();
+
