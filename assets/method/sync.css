@@ -1,68 +1,116 @@
-#tracking-3d {scroll-margin-top: .35rem; padding-block: 1.2rem 1rem}
-#tracking-3d > p {text-align: center; hyphens:none}
-#tracking-3d h2 {margin-bottom:.32rem}
-#trajectory-view {margin-top:1.05rem}
-#track-id {min-width:5.8rem; flex-shrink:0; color:#182335; padding-right:.3rem}
-@media(max-width:920px) {#trajectory-view .trajectory-header{flex-wrap:wrap; gap:.5rem}#scene-info {order:2;width:100%;font-size:.82rem;text-align:center}}
-@media(max-width:470px){.trajectory-header{justify-content:space-between}}
-#trajectory-view .sync-layout {
-  --left: 42%;
-  display:grid;
+/* Each result owns its cameras, 3D canvas and controls. */
+.trajectory-view {
+  container: player / inline-size;
+  background: white;
+  border: 1px solid #cdd8e4;
+  border-radius: .5rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: .83rem;
+  font-variant-numeric: tabular-nums;
+}
+.trajectory-header, .trajectory-controls, .trajectory-inspector {
+  display: flex;
+  align-items: center;
+  padding: .5rem .65rem;
+  gap: .55rem;
+}
+.trajectory-header { justify-content: space-between; border-bottom: 1px solid var(--rule) }
+.trajectory-header .toggle { font-size: .8rem }
+.trajectory-header .toggle button { min-width: 2rem; min-height: 1.65rem; padding-inline: .62rem }
+.sync-layout {
+  --left: 44%;
+  display: grid;
   grid-template-columns: minmax(0,var(--left)) minmax(0,1fr);
-  grid-template-rows:minmax(0,1fr);
-  height:clamp(25rem,min(53vw,calc(100vh - 23rem)),36rem);
+  grid-template-rows: minmax(0,1fr);
+  height: clamp(14.5rem, 55cqi, 25rem);
 }
-#trajectory-view[data-set="1"] .sync-layout {--left:34%}
-.sync-layout .trajectory-stage { min-width:0; height:100%; min-height:0 }
+[data-scene-index="1"] .sync-layout { --left: 34% }
 .sync-cameras {
-  display:grid; grid-auto-rows: minmax(0,1fr); grid-template-columns:minmax(0,1fr);
-  background:#9db5c9; gap:1px; overflow:hidden; isolation:isolate
+  display: grid;
+  grid-auto-rows: minmax(0,1fr);
+  grid-template-columns: minmax(0,1fr);
+  background: #9db5c9;
+  gap: 1px;
+  overflow: hidden;
+  isolation: isolate;
 }
-.camera-view {position:relative; min-width:0; min-height:0; background:#0c2234}
-.camera-view canvas {display:block;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
-.camera-label,.camera-source {
-  position:absolute; pointer-events:none; color:#f0f7fe; background:#071a29cb;
-  top:8px; left:9px; font:600 .76rem/1.5 "Segoe UI",sans-serif; border-radius:4px; padding:2px 7px;
-  letter-spacing:.015em; white-space:nowrap
+.camera-view { position: relative; min-width: 0; min-height: 0; background: #0c2234 }
+.camera-view canvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y }
+.camera-label, .camera-source {
+  position: absolute;
+  pointer-events: none;
+  color: #f0f7fe;
+  background: #071a29cb;
+  top: 4px;
+  left: 5px;
+  font: 600 .65rem/1.5 "Segoe UI",sans-serif;
+  border-radius: 3px;
+  padding: 1px 5px;
+  white-space: nowrap;
 }
-.camera-source {left:auto;right:9px;color:#bcdbe5; font-weight:500}
-.trajectory-controls #track-speed {
-  color:#28415a;background:white;border:1px solid #cdd8e4;font:600 .85rem "Segoe UI",sans-serif;
-  border-radius:.4rem;padding:.28rem .16rem;cursor:pointer;min-width:3.6rem
+.camera-source { left: auto; right: 5px; color: #bcdbe5; font-weight: 500 }
+.trajectory-stage { position: relative; min-width: 0; min-height: 0; background: linear-gradient(white,#f5f9fd) }
+.trajectory-inspector {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  font-size: .76rem;
+  line-height: 1.35;
 }
-#track-prev,#track-next {min-width:1.8rem; color:#2e5577}
-#track-prev:hover,#track-next:hover {background:#edf5fb;border-radius:5px;color:var(--blue)}
-#track-prev svg,#track-next svg {width:1.12rem;height:1.12rem}
-#trajectory-view:fullscreen .sync-layout {height:auto; flex:1; min-height:0}
-@media(max-width:960px) {
-  .camera-label,.camera-source {font-size:.68rem; left:5px;top:5px;padding:1px 5px}
-  .camera-source {left:auto;right:5px}
-  #trajectory-view[data-set="1"] .sync-layout {--left:38%}
-  .trajectory-inspector {gap:.45rem;padding:.55rem}
+.track-id, .track-speed {
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  background: white;
+  border: 1px solid #cdd8e4;
+  border-radius: .35rem;
+  padding: .3rem .2rem;
+  cursor: pointer;
 }
-@media (max-width:720px) and (orientation:portrait), (max-width:565px) {
-  #tracking-3d > p {text-align:left; text-wrap:pretty}
-  #tracking-3d {padding-top:1.1rem}
-  #trajectory-view .sync-layout {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:clamp(25rem,112vw,37rem)}
-  .sync-cameras {grid-template-columns:repeat(var(--cams),minmax(0,1fr));height:clamp(6.5rem,28vw,11rem)}
-  #trajectory-view[data-set="1"] .sync-cameras {height:clamp(5rem,21vw,9rem)}
-  .camera-label {font-size:.62rem;top:3px;left:3px;padding:0 4px}
-  .camera-source {display:none}
-  .trajectory-controls {gap:.24rem;padding:.45rem .34rem}
-  #track-prev,#track-next {min-width:1.45rem}
-  #track-frame {min-width:3.9rem;font-size:.74rem}
-  .trajectory-controls #track-speed {min-width:2.8rem;font-size:.74rem; padding-inline:0}
-  #track-position {font-size:.72rem}
-  #track-time {display:none}
-  #track-full, #track-play {min-width:2rem;min-height:2rem}
-  #track-seek {width:3.5rem}
+.track-id { pointer-events: auto; min-width: 4.7rem }
+.track-space { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -3px }
+.track-space:active { cursor: grabbing }
+.trajectory-controls { border-top: 1px solid var(--rule); gap: .42rem }
+.trajectory-controls button { min-width: 1.72rem; min-height: 2rem; color: #2e5577; border-radius: .3rem }
+.trajectory-controls svg { width: 1.07rem; height: 1.07rem }
+.trajectory-controls button:hover { color: var(--blue); background: #edf5fb }
+.trajectory-controls .track-play { color: white; background: var(--blue); border-radius: 50%; min-width: 2rem }
+.trajectory-controls .track-play:hover { background: var(--link); color: white }
+.track-seek { flex: 1; min-width: 0; width: 4rem; margin: 0; height: 2rem; accent-color: var(--blue) }
+.track-frame { min-width: 4.3rem; color: var(--ink); font-weight: 600 }
+.track-time { min-width: 6rem; text-align: right }
+.track-problem { padding: .35rem .65rem }
+.track-problem:empty { display: none }
+.trajectory-view:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0 }
+.trajectory-view:fullscreen .sync-layout { height: auto; min-height: 0; flex: 1 }
+@container player (min-width: 46rem) {
+  .trajectory-controls, .trajectory-inspector, .trajectory-header { gap: .9rem; font-size: .92rem; padding: .7rem 1rem }
+  .camera-label, .camera-source { top: 8px; padding: 2px 7px; font-size: .78rem }
+  .trajectory-controls button { min-height: 2.5rem; min-width: 2.5rem }
 }
-@media(max-width:375px){#track-frame {display:none}}
-@media (orientation:landscape) and (max-height:540px){
-  #trajectory-view .sync-layout{height:clamp(15rem,67vh,25rem)}
-  .trajectory-controls {gap:.3rem}
-  #track-time {display:none}
-  #track-position {font-size:.68rem}
+@container player (max-width: 30rem) {
+  .track-time { display: none }
+  .trajectory-header, .trajectory-controls, .trajectory-inspector { padding: .45rem; gap: .32rem; font-size: .75rem }
+  .trajectory-header .toggle button { padding-inline: .4rem; font-size: .75rem }
+  .track-position { font-size: .69rem }
+  .camera-source { display: none }
 }
-
-#track-problem:empty {display:none}
+@container player (max-width: 25rem) {
+  .sync-layout { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); height: clamp(21rem, 103cqi, 26rem) }
+  .sync-cameras { grid-template-columns: repeat(var(--cams),minmax(0,1fr)); height: 27cqi }
+  [data-scene-index="1"] .sync-cameras { height: 20cqi }
+  .trajectory-controls { gap: .2rem; padding-inline: .32rem }
+  .track-frame { min-width: 3.9rem }
+  .camera-label { font-size: .6rem; top: 2px; left: 2px; padding: 0 3px }
+}
+@container player (max-width: 21rem) {
+  .trajectory-header { font-size: .69rem; gap: .15rem }
+  .trajectory-header .toggle button { min-width: 1.5rem; padding-inline: .25rem }
+  .track-frame { display: none }
+}
+@media (max-height: 28rem) {
+  .trajectory-view:fullscreen .trajectory-header, .trajectory-view:fullscreen .trajectory-controls { padding-block: .15rem }
+}

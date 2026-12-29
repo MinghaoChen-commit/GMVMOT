@@ -1,11 +1,13 @@
 // Orthographic projection of R17 predictions in dataset coordinates.
-(() => {
-  const $ = id => document.getElementById(id);
-  const viewer = $('trajectory-view');
+document.querySelectorAll('.trajectory-view').forEach(viewer => {
+  const method = document.getElementById('method');
+  const index = Number(viewer.dataset.sceneIndex);
+  const scene = gmvmotPositions[index];
+  viewer.append(document.getElementById('trajectory-player').content.cloneNode(true));
+  const $ = name => viewer.querySelector('.' + name);
   const canvas = $('track-space');
   const ctx = canvas.getContext('2d');
   const seek = $('track-seek'), picker = $('track-id'), play = $('track-play');
-  const scenes = [...viewer.querySelectorAll('[data-scene]')];
   const views = [...viewer.querySelectorAll('[data-view]')];
   const colors = [
     '#1474cc', '#df6022', '#009784', '#9c4ac7', '#cc366b', '#228930', '#c28b09', '#4453c5',
@@ -14,22 +16,21 @@
   ];
   const halfPi = Math.PI / 2;
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
-  let scene, tracks, bounds, frame, selected, yaw, pitch, width, height;
-  let targets = [], drag = null, running = false, video, poster, pending, stop;
+  const tracks = new Map(), stop = scene.frames.length;
+  let bounds, frame = 0, selected = 0, yaw, pitch, width, height;
+  let targets = [], drag = null, running = false, video, poster, pending;
   const color = id => tracks.get(id).color;
   const visible = id => !selected || selected === id;
   // ZeF's positive z axis points down from the water surface. Keep native values on the ticks.
   const up = () => scene.sequence==='08' ? -1 : 1;
   const floorZ = () => bounds[2][up()<0?1:0];
   const speed = $('track-speed');
-  const cameras = createCameraPanel(choose);
+  const cameras = createCameraPanel($('sync-cameras'), index, choose);
 
-  // Each MP4 contains all views. Its presentation timestamp drives the 3D scene.
-  // Use native MP4 buffering. Keep both decoders so switching back needs no new download.
-  const streams = new Map();
-  function streamFor(sequence) {
-    if (streams.has(sequence)) return streams.get(sequence);
-    const name = sequence === '08' ? 'zef-08' : 'synfish-test4';
+  // The cameras in one clip share a timestamp. Each viewer owns its own clock.
+  function attachVideo() {
+    if (method.hidden || (video && !video.error)) return;
+    const name = scene.sequence === '08' ? 'zef-08' : 'synfish-test4';
     const cover = new Image();
     cover.onload = () => {
       if (poster === cover && frame === 0 && video.readyState < 2) draw();
@@ -51,24 +52,15 @@
       draw();
     };
     clip.onerror = () => {
-      streams.delete(sequence);
       if (clip !== video) return;
       playback(false);
       $('track-problem').textContent = 'Camera video unavailable. Press play to retry.';
       draw();
     };
-    clip.src = 'assets/method/' + name + '-views.mp4?v=clips1';
-    const stream = {clip, cover};
-    streams.set(sequence, stream);
-    return stream;
-  }
-  function attachVideo() {
-    if ($('method').hidden || (video && !video.error)) return;
-    const stream = streamFor(scene.sequence);
-    video = stream.clip;
-    poster = stream.cover;
+    video = clip;
+    poster = cover;
     $('track-problem').textContent = '';
-    if (video.currentTime > 0) video.currentTime = 0;
+    clip.src = 'assets/method/' + name + '-views.mp4?v=clips1';
     draw();
   }
   function seekFrame(t) {
@@ -84,18 +76,9 @@
     picker.value=String(selected);
     draw();
   }
-  function setScene(index) {
-    playback(false);
-    video = poster = null;
-    scene = gmvmotPositions[index];
-    cameras.reset(index);
-    scenes.forEach((btn,i) => btn.setAttribute('aria-pressed', String(i === index)));
-    document.querySelectorAll('[data-scene-ref]').forEach(ref => {
-      ref.hidden = Number(ref.dataset.sceneRef) !== index;
-    });
-    $('scene-info').textContent = 'Sequence ' + scene.sequence + ' · ' + scene.cameras + ' cameras · ' +
-      scene.fps + ' fps · Frames ' + scene.startFrame + '–' + (scene.startFrame + scene.frames.length - 1);
-    tracks = new Map();
+  function initTracks() {
+    $('scene-info').textContent = 'Sequence ' + scene.sequence + ' · Frames ' +
+      scene.startFrame + '–' + (scene.startFrame + stop - 1);
     bounds = Array.from({length: 3}, () => [Infinity, -Infinity]);
     // Sparse arrays preserve dropped predictions. Never interpolate a missing frame.
     scene.frames.forEach((row, t) => {
@@ -112,9 +95,6 @@
     bounds = bounds.map(([lo, hi]) => [Math.floor(lo), Math.ceil(hi)]);
     picker.replaceChildren(new Option('All IDs', '0'));
     for (const id of [...tracks.keys()].sort((a,b) => a-b)) picker.add(new Option('ID ' + id, id));
-    selected = 0;
-    frame = 0;
-    stop = scene.frames.length;
     seek.max = stop-1;
     attachVideo();
     orient('3d');
@@ -145,7 +125,7 @@
     const c = Math.cos(yaw), s = Math.sin(yaw), u = Math.cos(pitch), v = Math.sin(pitch);
     const sx = dx*Math.abs(c) + dy*Math.abs(s);
     const sy = (dx*Math.abs(s) + dy*Math.abs(c))*v + dz*u;
-    const top = Math.min(62, $('track-id').offsetHeight + 19);
+    const top = $('trajectory-inspector').offsetHeight;
     const pad = width < 530 || height < 300 ? 28 : 43;
     const scale = Math.max(.1, Math.min((width-2*pad)/sx, (height-top-pad-12)/sy));
     return ([x,y,z]) => {
@@ -343,11 +323,6 @@
   $('track-prev').onclick = () => seekFrame(frame-1);
   $('track-next').onclick = () => seekFrame(frame+1);
   seek.oninput = () => seekFrame(Number(seek.value));
-  scenes.forEach((btn,i) => btn.onclick = () => {
-    if (scene === gmvmotPositions[i]) return;
-    setScene(i);
-    playback(true);
-  });
   views.forEach(btn=>btn.onclick=()=>orient(btn.dataset.view));
   picker.onchange=()=>{
     selected=Number(picker.value);
@@ -417,16 +392,9 @@
       full.querySelector('use').setAttribute('href',expanded?'#exit-full':'#full');
     });
   }
-  const requested = new URLSearchParams(location.search).get('seq');
-  setScene(requested === 'test4' ? 1 : 0);
-  // Buffer as soon as Method opens. Playback still waits for the viewer.
-  new MutationObserver(attachVideo).observe($('method'), {attributes:true, attributeFilter:['hidden']});
-  scenes.forEach((button, index) => {
-    const prepare = () => streamFor(gmvmotPositions[index].sequence);
-    button.addEventListener('pointerenter', prepare);
-    button.addEventListener('focus', prepare);
-  });
-  resize();
+  initTracks();
+  // Preload on Method only. Playback starts as the viewer scrolls into view.
+  new MutationObserver(attachVideo).observe(method, {attributes:true, attributeFilter:['hidden']});
   new ResizeObserver(resize).observe(canvas);
   let viewerVisible = false, resumeOnReturn = false;
   document.addEventListener('visibilitychange', () => {
@@ -448,4 +416,4 @@
       if (!document.hidden) playback(true);
     }
   }, {threshold:[0,.2]}).observe(viewer);
-})();
+});

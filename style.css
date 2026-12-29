@@ -141,25 +141,53 @@ sup { font-size: .65em; line-height: 0; vertical-align: super }
 .framework-scroll img { width: max(100%, 72rem); max-width: none; margin-inline: auto }
 .framework-scroll.actual-size img { width: auto }
 body:has(#framework-viewer[open]) { overflow: hidden }
-#qualitative-results { padding-bottom: clamp(2rem, 3.6vw, 3rem) }
-#qualitative-h { margin-bottom: .75rem }
+#qualitative-results { padding-bottom: 1.6rem }
+#qualitative-h { margin-bottom: .65rem }
 #qualitative-results > p { text-align: center; text-wrap: balance }
-.tracking-result { margin-top: clamp(1.25rem, 2.7vw, 2rem) }
+.results-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.65rem;
+  margin-top: 1.6rem;
+}
+#tracking-3d { scroll-margin-top: .5rem; margin-top: 2rem }
+.tracking-result { min-width: 0; container-type: inline-size }
 .tracking-result h3 {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  column-gap: .7rem;
+  gap: .25rem .65rem;
   margin-bottom: .55rem;
-  font-size: clamp(1.125rem, 2vw, 1.35rem);
+  font-size: 1.25rem;
   font-weight: 650;
+  line-height: 1.45;
 }
-.tracking-result h3 span {
+.det-label {
+  background: #eaf3fb;
+  color: #155993;
+  padding: .19rem .48rem;
+  border-radius: .32rem;
+  font-size: .78rem;
+  line-height: 1.35;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.result-meta {
+  margin-left: auto;
   color: var(--muted);
-  font-size: .925rem;
+  font-size: .86rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
+}
+@media (max-width: 51rem) {
+  .results-row { grid-template-columns: minmax(0,1fr) }
+}
+@container (max-width: 24rem) {
+  .tracking-result h3 { font-size: 1.08rem; column-gap: .4rem }
+  .det-label, .result-meta { font-size: .73rem }
+}
+@container (max-width: 20rem) {
+  .result-meta { width: 100%; margin-left: 0 }
 }
 .tracking-result video {
   width: 100%;
@@ -172,7 +200,7 @@ body:has(#framework-viewer[open]) { overflow: hidden }
 .dataset-ref {
   margin-top: .55rem;
   color: var(--muted);
-  font-size: .9rem;
+  font-size: .85rem;
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -181,83 +209,6 @@ body:has(#framework-viewer[open]) { overflow: hidden }
 .dataset-ref cite { font-style: normal }
 .dataset-ref a { text-decoration-color: #a7c4dd }
 .dataset-ref a:hover, .dataset-ref a:focus-visible { text-decoration-color: currentColor }
-/* 3D tracking */
-#tracking-3d { padding-block: clamp(2rem, 3.6vw, 3rem) 1rem; border-top: 1px solid var(--rule) }
-#tracking-3d h2 { margin-bottom: .75rem }
-#tracking-3d > p { text-align: center; text-wrap: balance }
-#trajectory-view {
-  margin-top: 1.35rem;
-  border: 1px solid #cdd8e4;
-  border-radius: .6rem;
-  background: white;
-  overflow: hidden;
-  font-size: .92rem;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.trajectory-header, .trajectory-controls, .trajectory-inspector {
-  display: flex;
-  gap: .9rem;
-  align-items: center;
-  padding: .7rem 1rem;
-}
-.trajectory-header { border-bottom: 1px solid var(--rule) }
-#scene-info { margin-right: auto }
-.trajectory-stage {
-  position: relative;
-  height: clamp(24rem, 50vw, 34rem);
-  background: linear-gradient(#fff 0%, #f5f9fd 100%);
-}
-.trajectory-inspector { position: absolute; z-index: 1; left: 0; top: 0; pointer-events: none }
-#track-id {
-  pointer-events: auto;
-  color: var(--ink);
-  font: inherit;
-  font-weight: 600;
-  background: white;
-  border: 1px solid #cdd8e4;
-  border-radius: .4rem;
-  padding: .35rem .5rem;
-  cursor: pointer;
-}
-#track-position { font-size: .86rem; line-height: 1.4 }
-#track-space {
-  display: block;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-  cursor: grab;
-  outline-offset: -3px;
-}
-#track-space:active { cursor: grabbing }
-.trajectory-controls { border-top: 1px solid var(--rule); padding-block: .55rem; gap: .72rem }
-#track-play { color: white; background: var(--blue); border-radius: 50% }
-#track-play:hover { background: var(--link) }
-#track-seek { flex: 1; min-width: 0; margin: 0; height: 2.4rem; accent-color: var(--blue) }
-#track-frame { min-width: 5.4rem; color: var(--ink); font-weight: 600 }
-#track-time { min-width: 7.1rem; text-align: right }
-#tracking-3d #track-problem { margin-top: .72rem; color: var(--muted); font-size: .91rem }
-#trajectory-view:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; margin: 0 }
-#trajectory-view:fullscreen .trajectory-stage { flex: 1; min-height: 0 }
-@media (max-width: 46rem) {
-  .trajectory-header { flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .62rem }
-  #trajectory-view .toggle button { padding-inline: .56rem; min-width: 2rem; min-height: 2.1rem }
-  #scene-info { order: 1; width: 100%; font-size: .86rem; text-align: center }
-  .trajectory-controls, .trajectory-inspector { padding: .55rem .65rem; gap: .55rem }
-  .trajectory-stage { height: clamp(18rem, 88vw, 26rem) }
-  #track-position { font-size: .77rem }
-  #track-frame { min-width: 4.7rem; font-size: .85rem }
-}
-@media (max-width: 35rem) {
-  #track-time { display: none }
-}
-@media (max-width: 23rem) {
-  #trajectory-view .toggle button { font-size: .81rem; padding-inline: .32rem }
-}
-@media (max-height: 28rem) {
-  #trajectory-view:fullscreen #scene-info { display: none }
-  #trajectory-view:fullscreen .trajectory-header, #trajectory-view:fullscreen .trajectory-controls { padding-block: .17rem }
-}
 #method p + p { margin-top: .8rem }
 #method figcaption { font-size: .91rem; line-height: 1.5; color: var(--muted); margin-top: .62rem }
 
