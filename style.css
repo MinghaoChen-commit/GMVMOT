@@ -337,7 +337,7 @@ body:has(#framework-viewer[open]) { overflow: hidden }
   aspect-ratio: 16/9;
   flex: none;
   border-radius: .28rem;
-  background: #dae6f2 url(assets/experiments/categories.webp?v=ours1) no-repeat;
+  background: #dae6f2 url(assets/experiments/categories.webp?v=gt-test1) no-repeat;
   background-size: 800% 900%;
 }
 #exp-table small { display: block; font-size: .8rem; color: var(--muted); font-weight: 400; margin-top: .13rem }

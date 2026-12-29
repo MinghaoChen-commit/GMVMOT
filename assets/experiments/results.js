@@ -188,7 +188,7 @@
       const file = new Blob(['\ufeff', csv, '\r\n'], { type: 'text/csv;charset=utf-8' });
       const link = node('a');
       link.href = URL.createObjectURL(file);
-      link.download = 'GMVMOT-Ours3D-IV2-GT-val-categories' +
+      link.download = 'GMVMOT-Ours3D-IV2-GT-test-categories' +
         (search.value.trim() ? '-filtered' : '') + '.csv';
       document.body.append(link);
       link.click();
@@ -213,15 +213,17 @@
     if (panel.hidden) return;
     observer.disconnect();
     get('retry').hidden = true;
-    get('status').textContent = 'Loading validation results…';
+    get('status').textContent = 'Loading test results…';
     try {
-      const response = await fetch('assets/experiments/ours-3d.json?v=ours1');
+      const response = await fetch('assets/experiments/ours-3d.json?v=gt-test1');
       if (!response.ok) throw new Error('HTTP ' + response.status);
-      build(await response.json());
+      const data = await response.json();
+      if (data.split !== 'test' || data.input !== 'GT boxes') throw new Error('Unexpected evaluation data');
+      build(data);
       get('content').hidden = false;
       get('status').hidden = true;
     } catch (error) {
-      get('status').textContent = 'The validation results could not be loaded.';
+      get('status').textContent = 'The test results could not be loaded.';
       get('retry').hidden = false;
       console.error(error);
     }
