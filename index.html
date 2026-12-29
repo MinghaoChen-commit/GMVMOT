@@ -7,10 +7,10 @@
   <meta name="description" content="GMVMOT is a synthetic benchmark for general multi-view multi-object tracking. Explore the benchmark and the model–data co-evolution framework by Minghao Chen, Yuan Xu, Jian Cheng, Hao Sheng, Wei Ke, and Yang Zhang.">
   <title>GMVMOT · Towards General Multi-View Multi-Object Tracking through Model–Data Co-Evolution</title>
   <link rel="icon" href="assets/brand/gmvmot-mark.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=det-test1">
+  <link rel="stylesheet" href="style.css?v=tracks1">
   <link rel="stylesheet" href="assets/method/sync.css?v=gm3d1">
   <script src="app.js?v=gm3d1" defer></script>
-  <script src="assets/experiments/results.js?v=det-test1" defer></script>
+  <script src="assets/experiments/results.js?v=tracks1" defer></script>
   <script src="assets/method/positions.js?v=clips1" defer></script>
   <script src="assets/method/projections.js?v=clips1" defer></script>
   <script src="assets/method/views.js?v=gm3d1" defer></script>
@@ -18,6 +18,15 @@
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="tracking-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="tracking-image" viewBox="0 0 24 24">
+    <rect x="2.5" y="4" width="19" height="16" rx="2"/>
+    <path d="M6 15c3-1 4-5 7-5" stroke-dasharray="1 3"/>
+    <rect x="13" y="7.5" width="5" height="5" rx=".5"/>
+  </symbol>
+  <symbol id="tracking-space" viewBox="0 0 24 24">
+    <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/>
+  </symbol>
   <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.8q0-1.2 1.3-.5l13 7.8q1.2.9 0 1.8l-13 7.8q-1.3.7-1.3-.5Z"/></symbol>
   <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
   <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5"/></symbol>
@@ -95,6 +104,43 @@
     <p id="problem" role="status"></p>
     <noscript><a href="assets/video/scenes-rgb.mp4">Watch the RGB montage</a></noscript>
   </figure>
+
+  <nav class="tracking-links wrap" aria-label="Tracking benchmarks">
+    <a class="tracking-link" data-tracking="2d" href="?tracking=2d#experiments">
+      <svg class="tracking-sketch" aria-hidden="true" viewBox="0 0 128 86">
+        <rect x="22" y="6" width="98" height="62" rx="5" fill="#e1edfc" stroke="#99bade" stroke-width="1.5"/>
+        <rect x="8" y="17" width="98" height="62" rx="5" fill="#fff" stroke="#6698cd" stroke-width="1.6"/>
+        <path d="M32.5 18v60M57 18v60M81.5 18v60M9 38h96M9 58h96" stroke="#dce8f6" stroke-width="1"/>
+        <path d="M16 65Q32 61 43 48T78 33" stroke="#1264b4" stroke-dasharray="3 4"/>
+        <path d="M20 33Q38 28 47 44T86 62" stroke="#008b85" stroke-dasharray="3 4"/>
+        <rect x="68" y="24" width="20" height="18" rx="1.5" stroke="#1264b4" fill="#e3efff"/>
+        <rect x="76" y="53" width="20" height="18" rx="1.5" stroke="#008b85" fill="#d8f6f1"/>
+        <circle cx="78" cy="33" r="4" fill="#1264b4" stroke="none"/>
+        <circle cx="86" cy="62" r="4" fill="#008b85" stroke="none"/>
+      </svg>
+      <span class="tracking-copy"><strong>2D Tracking</strong><span>Test results pending</span></span>
+      <svg class="tracking-go" aria-hidden="true"><use href="#tracking-arrow"/></svg>
+    </a>
+    <a class="tracking-link" data-tracking="3d" href="?tracking=3d#experiments">
+      <svg class="tracking-sketch" aria-hidden="true" viewBox="0 0 128 86">
+        <g stroke="#7eaebf" stroke-width="1.35">
+          <path d="M10 24 65 5l53 17-54 21Z" fill="#fff" fill-opacity=".72"/>
+          <path d="M10 24v38l54 20 54-22V22L64 43Z" fill="#eefaff" fill-opacity=".7"/>
+          <path d="m10 62 55-20 53 18-54 22Z" fill="#d7eff0" stroke="none"/>
+          <path d="M10 62 65 42V5m0 37 53 18" stroke-dasharray="3 3"/>
+          <path d="m24 67 54-21M37 72l55-21M50 77l55-22M24 57l54 19M37 52l55 19M51 47l54 18" stroke="#b3d5df" stroke-width="1"/>
+          <path d="M64 43v39"/>
+        </g>
+        <path d="M91 21v40M97 50v11" stroke-dasharray="2 3" stroke="#87adc2" stroke-width="1.4"/>
+        <path d="M18 53C49 48 51 18 91 21" stroke="#1264b4" stroke-width="2.7"/>
+        <path d="M24 35C51 19 52 66 97 50" stroke="#008b85" stroke-width="2.7"/>
+        <circle cx="91" cy="21" r="5.6" fill="#1264b4" stroke="white"/>
+        <circle cx="97" cy="50" r="5.6" fill="#008b85" stroke="white"/>
+      </svg>
+      <span class="tracking-copy"><strong>3D Tracking</strong><span>GT and DET test results</span></span>
+      <svg class="tracking-go" aria-hidden="true"><use href="#tracking-arrow"/></svg>
+    </a>
+  </nav>
 
   <section id="demos" class="wrap" aria-labelledby="demos-h">
     <h2 id="demos-h">Annotation Videos</h2>
@@ -312,16 +358,29 @@
     <h1><img src="assets/brand/gmvmot-mark.png" width="48" height="48" alt=""><span><span class="exp-brand">GMVMOT</span> Quantitative Results</span></h1>
   </header>
   <div class="exp-bar">
-    <h2>Test set</h2>
-    <div class="exp-switch" role="tablist" aria-label="Detection input">
-      <button type="button" id="exp-gt-tab" role="tab" aria-selected="true" aria-controls="exp-panel" data-input="gt" title="Ground-truth boxes">GT</button>
-      <button type="button" id="exp-det-tab" role="tab" aria-selected="false" aria-controls="exp-panel" data-input="det" title="YOLO26m detections" tabindex="-1">DET</button>
+    <div class="tracking-tabs" role="tablist" aria-label="Tracking dimension">
+      <button type="button" id="exp-2d-tab" role="tab" aria-selected="false" aria-controls="exp-panel" data-tracking="2d" tabindex="-1">
+        <svg aria-hidden="true"><use href="#tracking-image"/></svg>2D Tracking
+      </button>
+      <button type="button" id="exp-3d-tab" role="tab" aria-selected="true" aria-controls="exp-panel" data-tracking="3d">
+        <svg aria-hidden="true"><use href="#tracking-space"/></svg>3D Tracking
+      </button>
+    </div>
+    <div class="exp-inputs">
+      <h2>Test set</h2>
+      <div class="exp-switch" role="tablist" aria-label="Detection input">
+        <button type="button" id="exp-gt-tab" role="tab" aria-selected="true" aria-controls="exp-panel" data-input="gt" title="Ground-truth boxes">GT</button>
+        <button type="button" id="exp-det-tab" role="tab" aria-selected="false" aria-controls="exp-panel" data-input="det" title="YOLO26m detections" tabindex="-1">DET</button>
+      </div>
     </div>
   </div>
-  <div id="exp-panel" role="tabpanel" aria-labelledby="exp-gt-tab" tabindex="0">
+  <div id="exp-panel" role="tabpanel" aria-labelledby="exp-3d-tab exp-gt-tab" tabindex="0">
     <div id="exp-status" role="status">Loading test results…</div>
     <button id="exp-retry" type="button" hidden>Retry</button>
     <section id="exp-content" aria-label="Ours (3D) test results" hidden>
+      <p id="exp-pending" role="status" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span></span>
+      </p>
       <dl id="exp-overall"></dl>
       <div class="exp-tools">
         <h2>Scene categories <span id="exp-coverage"></span></h2>

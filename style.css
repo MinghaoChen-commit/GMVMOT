@@ -447,6 +447,101 @@ body:has(#framework-viewer[open]) { overflow: hidden }
   .exp-sample { display: none }
 }
 
+/* Tracking benchmarks */
+.tracking-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 1.2rem;
+}
+.tracking-link {
+  --accent: #145da3;
+  --line: #d7e5f4;
+  --wash: #edf5fe;
+  display: flex;
+  gap: clamp(.85rem, 2vw, 1.7rem);
+  align-items: center;
+  padding: .92rem clamp(1rem, 2vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: linear-gradient(110deg, var(--wash), #fff 96%);
+  text-decoration: none;
+  color: var(--accent);
+}
+.tracking-link[data-tracking="3d"] {
+  --accent: #007971;
+  --line: #cfe7e5;
+  --wash: #ecf9f7;
+}
+.tracking-link:hover, .tracking-link:focus-visible { color: var(--accent); border-color: var(--accent) }
+.tracking-sketch { width: clamp(5rem, 8.7vw, 7.5rem); height: auto; flex: none }
+.tracking-copy { display: grid; text-align: left; gap: .3rem; line-height: 1.3 }
+.tracking-copy strong { font-size: clamp(1.13rem, 1.7vw, 1.38rem); letter-spacing: -.025em }
+.tracking-copy > span { color: var(--muted); font-size: .94rem }
+.tracking-go { width: 1.4rem; height: 1.4rem; margin-left: auto; flex: none }
+@media (prefers-reduced-motion: no-preference) {
+  .tracking-go { transition: transform .18s ease }
+  .tracking-link:hover .tracking-go { transform: translateX(.2rem) }
+  .tracking-link { transition: border-color .15s ease }
+}
+.exp-bar { gap: 1rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.25rem }
+.tracking-tabs, .exp-inputs { display: flex; align-items: center }
+.tracking-tabs { gap: 1.5rem }
+.tracking-tabs button {
+  position: relative;
+  min-height: 3.8rem;
+  gap: .48rem;
+  padding: 0 .25rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.tracking-tabs [aria-selected=true], .tracking-tabs button:hover { color: var(--link) }
+.tracking-tabs [aria-selected=true]::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 0;
+  height: 3px;
+  background: var(--blue);
+}
+.tracking-tabs svg { width: 1.28em; height: 1.28em }
+.exp-inputs { gap: .85rem }
+.exp-bar .exp-inputs h2 { font-size: .94rem; font-weight: 500; color: var(--muted); letter-spacing: 0 }
+#exp-pending {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .94rem;
+  color: var(--muted);
+  margin: 0 0 .8rem;
+}
+#exp-pending svg { width: 1.05rem; height: 1.05rem }
+#exp-content[data-pending] #exp-overall dd { color: #78889a; font-weight: 400 }
+#exp-content[data-pending] #exp-table td[data-metric] { color: #8493a5; font-weight: 400 }
+#exp-table thead .metric-label { color: inherit; font-weight: inherit }
+@media (max-width: 48rem) {
+  .tracking-links { gap: .7rem; margin-top: .75rem }
+  .tracking-link { padding: .75rem; gap: .6rem }
+  .tracking-sketch { width: 4.4rem }
+  .tracking-copy > span { font-size: .81rem }
+  .tracking-go { width: 1.12rem }
+}
+@media (max-width: 40rem) {
+  .tracking-links { gap: .55rem }
+  .tracking-link { flex-direction: column; padding: .8rem .25rem .95rem; gap: .5rem; position: relative }
+  .tracking-sketch { width: 5rem }
+  .tracking-go { position: absolute; top: .4rem; right: .6rem; width: .95rem }
+  .tracking-copy { text-align: center; gap: .2rem }
+  .tracking-copy strong { font-size: 1.03rem }
+  .tracking-copy > span { font-size: clamp(.7rem, 3.08vw, .81rem) }
+  .exp-bar { flex-direction: column; border: 0; gap: .85rem; margin-bottom: .9rem }
+  .tracking-tabs { width: 100%; gap: 0; border-bottom: 1px solid var(--rule) }
+  .tracking-tabs button { flex: 1; min-height: 3rem; gap: .35rem; font-size: clamp(.91rem, 4vw, 1.02rem) }
+  .exp-inputs { width: 100%; justify-content: space-between }
+  #exp-pending { font-size: .84rem }
+}
+
 /* Identity, byline and project resources */
 .masthead { text-align: center; padding: clamp(1.7rem, 2.6vw, 2.6rem) 0 clamp(1.6rem, 2.25vw, 2.25rem) }
 .project {
