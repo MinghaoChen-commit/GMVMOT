@@ -114,3 +114,62 @@
 @media (max-height: 28rem) {
   .trajectory-view:fullscreen .trajectory-header, .trajectory-view:fullscreen .trajectory-controls { padding-block: .15rem }
 }
+
+/* GMVMOT has six cameras packed as two columns and three rows. */
+#gmvmot-3d { scroll-margin-top: 3.8rem }
+#method .result-heading p { text-align: center; hyphens: none; text-wrap: balance }
+.result-heading { text-align: center; text-wrap: balance; padding-top: .8rem }
+.result-heading h3 { font-size: 1.4rem; letter-spacing: -.02em; line-height: 1.3; margin: 0 0 .4rem }
+.external-heading { border-top: 1px solid var(--rule); padding-top: 2rem; margin-top: 2.4rem }
+#gmvmot-grid { margin-top: 1.2rem; row-gap: 1.35rem }
+#gmvmot-grid .tracking-result h3 { margin-bottom: .4rem }
+.trajectory-view[data-ours] .sync-layout { --left: 52%; height: 43.9cqi }
+.trajectory-view[data-ours] .sync-cameras {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  grid-template-rows: repeat(3, minmax(0,1fr));
+}
+[data-ours] .camera-source { display: none }
+[data-ours] .camera-label { top: 3px; left: 3px; font-size: .57rem; padding: 0 3px }
+[data-ours] .scene-info { font-size: .79rem }
+[data-ours] :is(.trajectory-header,.trajectory-inspector,.trajectory-controls) { padding: .37rem .6rem }
+[data-ours] .trajectory-inspector { gap: .42rem; max-width: 100% }
+[data-ours] .track-position { font-variant-numeric: tabular-nums; line-height: 1.2 }
+.trajectory-view[data-ours]:fullscreen .sync-layout { height: auto; flex: 1 }
+.trajectory-view[aria-busy="true"] { pointer-events: none }
+.trajectory-view[aria-busy="true"] .trajectory-controls { visibility: hidden }
+.trajectory-view[aria-busy="true"] .sync-cameras { background: #e9f2fb }
+.track-problem button { color: var(--link); text-decoration: underline; padding-left: .5rem }
+@container player (min-width:50rem) {
+  [data-ours] .camera-label { font-size: .85rem; top: 6px; left: 6px; padding: 1px 5px }
+  [data-ours] :is(.trajectory-header,.trajectory-inspector,.trajectory-controls) { padding: .6rem 1rem }
+  [data-ours] .scene-info { font-size: 1rem }
+}
+@container player (max-width:34rem) {
+  [data-ours] .track-position { font-size: .69rem; max-width: 8rem }
+  [data-ours] .track-id { min-width: 4rem; padding: .21rem 0 }
+  [data-ours] :is(.trajectory-header,.trajectory-inspector,.trajectory-controls) { gap: .27rem; padding: .34rem }
+  [data-ours] .scene-info { font-size: .72rem }
+}
+@container player (max-width:27rem) {
+  .trajectory-view[data-ours] .sync-layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(0,1fr); height: 107cqi }
+  .trajectory-view[data-ours] .sync-cameras { height: 37.5cqi; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr)) }
+  [data-ours] .track-position { max-width: none }
+  [data-ours] .scene-info { font-size: .68rem }
+}
+@container (max-width:30rem) {
+  #gmvmot-grid .tracking-result h3 { font-size: 1rem; gap: .28rem .4rem }
+  #gmvmot-grid :is(.det-label,.result-meta) { font-size: .72rem }
+}
+@container player (max-width:23rem) {
+  [data-ours] .trajectory-header .toggle button { padding-inline: .25rem; min-width: 1.4rem }
+}
+@container player (max-width:20rem) {
+  [data-ours] .scene-info { max-width: 9rem }
+}
+@media (orientation:portrait) {
+  .trajectory-view[data-ours]:fullscreen .sync-layout { grid-template-columns:1fr; grid-template-rows:auto 1fr }
+  .trajectory-view[data-ours]:fullscreen .sync-cameras { height:min(55dvh,84cqi); grid-template-columns:repeat(2,1fr); grid-template-rows:repeat(3,1fr) }
+}
+@media (max-height:34rem) and (orientation:landscape) {
+  .trajectory-view[data-ours]:fullscreen .sync-layout { --left:min(52%,calc((100dvh - 5rem)*1.185)) }
+}

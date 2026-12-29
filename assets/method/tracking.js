@@ -1,9 +1,61 @@
-// Orthographic projection of R17 predictions in dataset coordinates.
+// One viewer per result. Only fetch GMVMOT tracks and RGB when a reader
+// approaches this part of Method, including via its direct URL.
+let gmvmotRequest;
+async function prepareViewer(viewer) {
+  const id = viewer.dataset.ours;
+  const message = viewer.querySelector('.track-problem');
+  viewer.setAttribute('aria-busy', 'true');
+  viewer.inert = true;
+  message.replaceChildren();
+  let scene, coordinates;
+  if (id) {
+    try {
+      if (!gmvmotRequest) {
+        gmvmotRequest = fetch('assets/method/gmvmot-val.json?v=gm3d1').then(response => {
+          if (!response.ok) throw new Error('GMVMOT data unavailable');
+          return response.json();
+        });
+      }
+      scene = (await gmvmotRequest)[id];
+      coordinates = scene.uv;
+    } catch {
+      gmvmotRequest = null;
+      viewer.inert = false;
+      viewer.removeAttribute('aria-busy');
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = 'Retry';
+      retry.onclick = () => prepareViewer(viewer);
+      message.append('Tracking data unavailable.',retry);
+      return;
+    }
+  } else {
+    const index = Number(viewer.dataset.sceneIndex);
+    scene = gmvmotPositions[index];
+    coordinates = projections[index];
+  }
+  viewer.inert = false;
+  viewer.removeAttribute('aria-busy');
+  startTrajectoryViewer(viewer, scene, coordinates);
+}
+const nearbyTrackers = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    nearbyTrackers.unobserve(entry.target);
+    prepareViewer(entry.target);
+  }
+}, {rootMargin:'650px 0px'});
 document.querySelectorAll('.trajectory-view').forEach(viewer => {
-  const method = document.getElementById('method');
-  const index = Number(viewer.dataset.sceneIndex);
-  const scene = gmvmotPositions[index];
   viewer.append(document.getElementById('trajectory-player').content.cloneNode(true));
+  viewer.inert = true;
+  viewer.setAttribute('aria-busy','true');
+  nearbyTrackers.observe(viewer);
+});
+
+function startTrajectoryViewer(viewer, scene, coordinates) {
+  const method = document.getElementById('method');
+  const ours = Boolean(viewer.dataset.ours);
+  const traffic = scene.sequence === 'S0053';
   const $ = name => viewer.querySelector('.' + name);
   const canvas = $('track-space');
   const ctx = canvas.getContext('2d');
@@ -14,6 +66,7 @@ document.querySelectorAll('.trajectory-view').forEach(viewer => {
     '#069dc3', '#d94339', '#6e8c19', '#7955dc', '#ae550e', '#038fba', '#3443a2', '#b34c90',
     '#c27522', '#0d8372', '#6f65b9', '#277eae', '#a9573d', '#657820'
   ];
+  for (let i=colors.length; i<60; i++) colors.push('hsl('+Math.round(i*137.508%360)+' 69% 39%)');
   const halfPi = Math.PI / 2;
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
   const tracks = new Map(), stop = scene.frames.length;
@@ -25,12 +78,12 @@ document.querySelectorAll('.trajectory-view').forEach(viewer => {
   const up = () => scene.sequence==='08' ? -1 : 1;
   const floorZ = () => bounds[2][up()<0?1:0];
   const speed = $('track-speed');
-  const cameras = createCameraPanel($('sync-cameras'), index, choose);
+  const cameras = createCameraPanel($('sync-cameras'), scene, coordinates, choose);
 
   // The cameras in one clip share a timestamp. Each viewer owns its own clock.
   function attachVideo() {
     if (method.hidden || (video && !video.error)) return;
-    const name = scene.sequence === '08' ? 'zef-08' : 'synfish-test4';
+    const name = scene.stream || (scene.sequence === '08' ? 'zef-08' : 'synfish-test4');
     const cover = new Image();
     cover.onload = () => {
       if (poster === cover && frame === 0 && video.readyState < 2) draw();
@@ -77,7 +130,7 @@ document.querySelectorAll('.trajectory-view').forEach(viewer => {
     draw();
   }
   function initTracks() {
-    $('scene-info').textContent = 'Sequence ' + scene.sequence + ' · Frames ' +
+    $('scene-info').textContent = (ours ? '' : 'Sequence ') + scene.sequence + ' · Frames ' +
       scene.startFrame + '–' + (scene.startFrame + stop - 1);
     bounds = Array.from({length: 3}, () => [Infinity, -Infinity]);
     // Sparse arrays preserve dropped predictions. Never interpolate a missing frame.
@@ -92,7 +145,13 @@ document.querySelectorAll('.trajectory-view').forEach(viewer => {
         });
       }
     });
-    bounds = bounds.map(([lo, hi]) => [Math.floor(lo), Math.ceil(hi)]);
+    if (ours) {
+      // Preserve the XYZ scale even in small scenes with sub-metre motion.
+      const pad = Math.max(...bounds.map(([a,b]) => b-a)) * .035;
+      bounds = bounds.map(([lo,hi]) => [lo-pad,hi+pad]);
+    } else {
+      bounds = bounds.map(([lo,hi]) => [Math.floor(lo),Math.ceil(hi)]);
+    }
     picker.replaceChildren(new Option('All IDs', '0'));
     for (const id of [...tracks.keys()].sort((a,b) => a-b)) picker.add(new Option('ID ' + id, id));
     seek.max = stop-1;
@@ -102,8 +161,8 @@ document.querySelectorAll('.trajectory-view').forEach(viewer => {
   }
 
   function orient(preset) {
-    yaw = preset === '3d' ? (scene === gmvmotPositions[0] ? .62 : .93) : 0;
-    pitch = preset === 'top' ? halfPi : preset === 'side' ? 0 : .41;
+    yaw = preset === '3d' ? (scene.yaw ?? (scene.sequence === '08' ? .62 : .93)) : 0;
+    pitch = preset === 'top' ? halfPi : preset === 'side' ? 0 : (scene.pitch ?? .41);
     for (const btn of views) btn.setAttribute('aria-pressed', String(btn.dataset.view === preset));
     draw();
   }
@@ -126,8 +185,8 @@ document.querySelectorAll('.trajectory-view').forEach(viewer => {
     const sx = dx*Math.abs(c) + dy*Math.abs(s);
     const sy = (dx*Math.abs(s) + dy*Math.abs(c))*v + dz*u;
     const top = $('trajectory-inspector').offsetHeight;
-    const pad = width < 530 || height < 300 ? 28 : 43;
-    const scale = Math.max(.1, Math.min((width-2*pad)/sx, (height-top-pad-12)/sy));
+    const pad = width < 240 ? 18 : width < 530 || height < 300 ? (ours ? 23 : 28) : 43;
+    const scale = Math.max(.001, Math.min((width-2*pad)/sx, (height-top-pad-12)/sy));
     return ([x,y,z]) => {
       const a = x-cx, b = y-cy, h = (z-cz)*up(), d = (b*c - a*s)*up();
       return [width/2 + scale*(a*c+b*s), (height+top-pad+12)/2 - scale*(d*v+h*u), h*v-d*u];
@@ -150,7 +209,12 @@ document.querySelectorAll('.trajectory-view').forEach(viewer => {
     const [[x0,x1],[y0,y1],[z0,z1]] = bounds;
     const xf = Math.sin(yaw)*up() >= 0 ? x1 : x0, xb = xf===x1 ? x0 : x1;
     const yf = Math.cos(yaw)*up() >= 0 ? y0 : y1, yb = yf===y0 ? y1 : y0;
-    const step = width < 560 ? 10 : 5;
+    let step = width < 560 ? 10 : 5;
+    if (ours) {
+      const extent = Math.max(...bounds.map(([a,b]) => b-a));
+      const unit = 10 ** Math.floor(Math.log10(extent/5));
+      step = unit * [1,2,2.5,5,10].find(v => v*unit >= extent/6);
+    }
     function plane(i,j,k,fixed,fill) {
       const a = bounds[i], b = bounds[j];
       function position(x,y) {
@@ -182,7 +246,7 @@ document.querySelectorAll('.trajectory-view').forEach(viewer => {
         for (let v=Math.ceil(lo/step)*step; v<hi; v+=step) {
           if (Math.min(v-lo,hi-v)*len/(hi-lo)<18) continue;
           const [x,y]=xy(v);
-          ctx.fillText(v,x+nx*15,y+ny*15);
+          ctx.fillText(+v.toFixed(2),x+nx*15,y+ny*15);
         }
       }
       const [x,y]=xy((lo+hi)/2);
@@ -204,8 +268,9 @@ document.querySelectorAll('.trajectory-view').forEach(viewer => {
     ctx.textAlign='center'; ctx.textBaseline='middle';
     const project=camera();
     grid(project);
-    const radius=clamp(Math.min(width/104,height/58),5,9);
-    const period=3*scene.fps;
+    const radius = ours ? clamp(Math.min(width/60,height/45),3.7,9) * (traffic ? .69 : 1)
+                        : clamp(Math.min(width/104,height/58),5,9);
+    const period = Math.round((scene.tail || 3)*scene.fps);
     const heads=[];
     for (const [id,track] of tracks) {
       const p=track.points[frame];
@@ -252,19 +317,20 @@ document.querySelectorAll('.trajectory-view').forEach(viewer => {
       targets.push({id,x,y});
     }
     ctx.globalAlpha=1;
-    const labelSize=width<560?11:14;
+    const labelSize = width < 225 ? 9.5 : width < 560 ? (traffic ? 10 : 11) : 14;
+    const inspectorHeight = $('trajectory-inspector').offsetHeight;
     const placed=[];
     ctx.font='bold '+labelSize+'px Segoe UI, Arial, sans-serif';
     for (const target of targets) {
       const {id,x,y}=target;
       if (!visible(id)) continue;
-      const offset=radius+labelSize*.85+(selected?3:0);
+      const offset=radius+labelSize*(id>99 ? 1.2 : .88)+(selected?3:0);
       const possible=[[1,-.55],[-1,-.55],[1,.65],[-1,.65],[0,-1],[0,1]];
       for (const [dx,dy] of possible) {
         const a=x+offset*dx,b=y+offset*dy;
-        if (a<10 || a>width-10 || b<12 || b>height-12) continue;
+        if (a<14 || a>width-14 || b<11+inspectorHeight || b>height-10) continue;
         if (!selected && targets.some(q=>q!==target && Math.hypot(a-q.x,b-q.y)<radius+10)) continue;
-        if (placed.some(q=>Math.abs(a-q[0])<labelSize*1.6 && Math.abs(b-q[1])<labelSize+2)) continue;
+        if (placed.some(q=>Math.abs(a-q[0])<labelSize*(ours ? 2 : 1.6) && Math.abs(b-q[1])<labelSize+2)) continue;
         ctx.strokeStyle='white'; ctx.lineWidth=3.8;
         ctx.strokeText(id,a,b); ctx.fillStyle=color(id); ctx.fillText(id,a,b);
         placed.push([a,b]); target.label=[a,b]; break;
@@ -393,8 +459,8 @@ document.querySelectorAll('.trajectory-view').forEach(viewer => {
     });
   }
   initTracks();
-  // Preload on Method only. Playback starts as the viewer scrolls into view.
-  new MutationObserver(attachVideo).observe(method, {attributes:true, attributeFilter:['hidden']});
+  // Playback starts as the viewer scrolls into view.
+
   new ResizeObserver(resize).observe(canvas);
   let viewerVisible = false, resumeOnReturn = false;
   document.addEventListener('visibilitychange', () => {
@@ -411,9 +477,10 @@ document.querySelectorAll('.trajectory-view').forEach(viewer => {
       playback(false);
     } else if (!viewerVisible && entry.intersectionRatio >= .2) {
       viewerVisible = true;
+      attachVideo();
       seekFrame(0);
       resumeOnReturn = true;
       if (!document.hidden) playback(true);
     }
   }, {threshold:[0,.2]}).observe(viewer);
-});
+}

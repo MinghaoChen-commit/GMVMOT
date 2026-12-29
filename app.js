@@ -304,7 +304,7 @@
   }
   function showPage() {
     const fragment = location.hash.slice(1);
-    const results = fragment === 'qualitative-results' || fragment === 'tracking-3d';
+    const results = ['qualitative-results', 'gmvmot-3d', 'tracking-3d'].includes(fragment);
     const page = results ? 'method' : pageIds.has(fragment) ? fragment : 'home';
     if (page === activePage) return;
     if (viewer.open) viewer.close();

@@ -1,14 +1,17 @@
-// Image geometry is indexed by the same integer frame as the R17 trajectory viewer.
-function createCameraPanel(group, idx, onPick) {
-  const scene = gmvmotPositions[idx];
+// Image coordinates and 3D predictions share the same integer frame and track order.
+function createCameraPanel(group, scene, coordinates, onPick) {
+  const zef = scene.sequence === '08';
+  const columns = scene.cameras === 6 ? 2 : 1;
+  const rows = scene.cameras / columns;
   let lastKey = '';
   const light=['#57b9ff','#ff9257','#25e2c0','#da92ff','#ff78a9','#7ddf73','#ffd161','#93a1ff','#3edafa','#ff7b76','#bbdb5f','#b7a0ff','#ffb365','#68d4f2','#8595fa','#ed90ca','#f7bc78','#6de0c1','#b1a8ff','#81c8fd','#ed9a78','#c3ce7b'];
+  for (let i=light.length; i<60; i++) light.push('hsl('+Math.round(i*137.508%360)+' 96% 72%)');
   group.style.setProperty('--cams',scene.cameras);
-  const panels=projections[idx].map((_,c)=>{
+  const panels=coordinates.map((_,c)=>{
     const el=document.createElement('div'), cv=document.createElement('canvas');
     const label=document.createElement('span'),tag=document.createElement('span');
     el.className='camera-view';label.className='camera-label';tag.className='camera-source';
-    label.textContent='C'+(c+1)+(idx?'':(c?' · Front':' · Top'));
+    label.textContent='C'+(c+1)+(zef ? (c ? ' · Front' : ' · Top') : '');
     cv.setAttribute('aria-label',label.textContent+' camera view');
     tag.textContent='RGB';
     el.append(cv,label,tag);group.append(el);
@@ -24,9 +27,11 @@ function createCameraPanel(group, idx, onPick) {
     };
     return p;
   });
-  const project=projections[idx].map(cam=>cam.map((uv,t)=>{
+  const project=coordinates.map(cam=>cam.map((uv,t)=>{
     const pts=new Map(), row=scene.frames[t];
-    for(let j=0;j<uv.length;j+=2)pts.set(row[2*j],[uv[j],uv[j+1]]);
+    for(let j=0;j<uv.length;j+=2) {
+      if (uv[j] !== null && uv[j+1] !== null) pts.set(row[2*j],[uv[j],uv[j+1]]);
+    }
     return pts;
   }));
 
@@ -37,7 +42,7 @@ function createCameraPanel(group, idx, onPick) {
     // Only the true opening frame can stand in for a not-yet-decoded video.
     const cover=!available && !failed && t===0 && poster && poster.naturalWidth;
     const image=available ? video : cover ? poster : null;
-    const key=[idx,t,selected,ratio,!!available,!!cover,!!failed,panels[0].cv.clientWidth,panels[0].cv.clientHeight].join('/');
+    const key=[t,selected,ratio,!!available,!!cover,!!failed,panels[0].cv.clientWidth,panels[0].cv.clientHeight].join('/');
     if(lastKey===key)return;
     lastKey=key;
     panels.forEach((p,c)=>{
@@ -53,22 +58,24 @@ function createCameraPanel(group, idx, onPick) {
         delete cv.dataset.frame;
         return;
       }
-      // The video stores all camera views vertically in a single decoded frame.
-      const [iw,ih]=idx?[1920,1080]:[2704,1520];
+      // One decoder serves every camera in a synchronized mosaic.
+      const [iw,ih]=zef ? [2704,1520] : [1920,1080];
       const sc=Math.min(w/iw,h/ih), dx=(w-sc*iw)/2,dy=(h-sc*ih)/2;
-      const vw=image.videoWidth || image.naturalWidth;
-      const vh=(image.videoHeight || image.naturalHeight)/panels.length;
-      ctx.drawImage(image,0,c*vh,vw,vh,dx,dy,iw*sc,ih*sc);
+      const vw=(image.videoWidth || image.naturalWidth)/columns;
+      const vh=(image.videoHeight || image.naturalHeight)/rows;
+      ctx.drawImage(image,(c%columns)*vw,Math.floor(c/columns)*vh,vw,vh,dx,dy,iw*sc,ih*sc);
       cv.dataset.frame=String(t);
       ctx.save();
       ctx.beginPath();ctx.rect(dx,dy,iw*sc,ih*sc);ctx.clip();
       const points=project[c][t], compact=w<215||h<112;
-      const r=compact?2.25:selected?4.5:3.35;
+      const dense = points.size > 15;
+      const r = selected ? (compact ? 3 : 4.5) : compact ? (dense ? 1.55 : 2.05) : dense ? 2.35 : 3.35;
       ctx.lineCap=ctx.lineJoin='round';
-      const tail=Math.round(scene.fps*(idx?.75:1.1));
+      const seconds = columns === 2 ? (selected ? .82 : dense ? .34 : .53) : zef ? 1.1 : .75;
+      const tail=Math.round(scene.fps*seconds);
       for(const [id] of points){
         if(selected&&id!==selected)continue;
-        ctx.strokeStyle=light[indices(id)];ctx.lineWidth=selected?2.6:1.65;ctx.globalAlpha=.85;
+        ctx.strokeStyle=light[indices(id)];ctx.lineWidth=selected ? 2.6 : compact ? 1.12 : 1.65;ctx.globalAlpha=.85;
         ctx.beginPath();
         let gap=true;
         for(let f=Math.max(0,t-tail);f<=t;f++){
@@ -89,13 +96,13 @@ function createCameraPanel(group, idx, onPick) {
         const bright=light[indices(id)], focus=!selected||id===selected;
         ctx.globalAlpha=focus?1:.17;
         ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);
-        ctx.fillStyle=bright;ctx.fill();ctx.strokeStyle='#061423';ctx.lineWidth=1.45;ctx.stroke();
+        ctx.fillStyle=bright;ctx.fill();ctx.strokeStyle='#061423';ctx.lineWidth=compact ? 1 : 1.45;ctx.stroke();
         const pt=[id,x,y,x,y];p.points.push(pt);
         if(!focus || (compact&&!selected))continue;
         const off=font+.8;
         for(const [a,b] of [[1,-.65],[-1,-.65],[1,.75],[-1,.75],[0,-1.12],[0,1.12]]){
           const xx=x+off*a,yy=y+off*b;
-          if(xx<10||xx>w-10||yy<9||yy>h-9||(yy<28&&(xx<85||xx>w-85)))continue;
+          if(xx<10||xx>w-10||yy<9||yy>h-9||(columns===2 ? yy<21 && xx<35 : yy<28 && (xx<85||xx>w-85)))continue;
           if(labels.some(([u,v])=>Math.abs(u-xx)<17&&Math.abs(v-yy)<13))continue;
           if(!selected&&dots.some(([other,u,v])=>id!==other&&Math.hypot(u-xx,v-yy)<11))continue;
           ctx.lineWidth=3.45;ctx.strokeStyle='#051929';ctx.strokeText(id,xx,yy);

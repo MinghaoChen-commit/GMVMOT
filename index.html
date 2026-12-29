@@ -8,12 +8,12 @@
   <title>GMVMOT · Towards General Multi-View Multi-Object Tracking through Model–Data Co-Evolution</title>
   <link rel="icon" href="assets/brand/gmvmot-mark.png" type="image/png">
   <link rel="stylesheet" href="style.css?v=det2x2">
-  <link rel="stylesheet" href="assets/method/sync.css?v=det2x2">
-  <script src="app.js?v=clips1" defer></script>
+  <link rel="stylesheet" href="assets/method/sync.css?v=gm3d1">
+  <script src="app.js?v=gm3d1" defer></script>
   <script src="assets/method/positions.js?v=clips1" defer></script>
   <script src="assets/method/projections.js?v=clips1" defer></script>
-  <script src="assets/method/views.js?v=det2x2" defer></script>
-  <script src="assets/method/tracking.js?v=det2x2" defer></script>
+  <script src="assets/method/views.js?v=gm3d1" defer></script>
+  <script src="assets/method/tracking.js?v=gm3d1" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -219,7 +219,32 @@
 
   <section id="qualitative-results" aria-labelledby="qualitative-h">
     <h2 id="qualitative-h">Qualitative Results</h2>
-    <p>DET identifies the detector used for each dataset. Each predicted ID keeps its color across cameras.</p>
+    <div id="gmvmot-3d" class="result-heading">
+      <h3>GMVMOT · Interactive 3D</h3>
+      <p id="gmvmot-info">Ours (3D) takes ground-truth boxes as input and predicts identities and 3D trajectories.</p>
+    </div>
+    <div class="results-row" id="gmvmot-grid" role="group" aria-labelledby="gmvmot-3d">
+      <article class="tracking-result" aria-labelledby="s0053-h">
+        <h3 id="s0053-h">Overpass <span class="det-label">Ours (3D)</span><span class="result-meta">6 cameras · 25 fps</span></h3>
+        <figure class="trajectory-view" data-ours="S0053" aria-labelledby="s0053-h" aria-describedby="gmvmot-info"></figure>
+      </article>
+      <article class="tracking-result" aria-labelledby="s0103-h">
+        <h3 id="s0103-h">Ball Exchange <span class="det-label">Ours (3D)</span><span class="result-meta">6 cameras · 25 fps</span></h3>
+        <figure class="trajectory-view" data-ours="S0103" aria-labelledby="s0103-h" aria-describedby="gmvmot-info"></figure>
+      </article>
+      <article class="tracking-result" aria-labelledby="s0249-h">
+        <h3 id="s0249-h">Jellyfish <span class="det-label">Ours (3D)</span><span class="result-meta">6 cameras · 25 fps</span></h3>
+        <figure class="trajectory-view" data-ours="S0249" aria-labelledby="s0249-h" aria-describedby="gmvmot-info"></figure>
+      </article>
+      <article class="tracking-result" aria-labelledby="s0472-h">
+        <h3 id="s0472-h">Stunt Motorcycles <span class="det-label">Ours (3D)</span><span class="result-meta">6 cameras · 25 fps</span></h3>
+        <figure class="trajectory-view" data-ours="S0472" aria-labelledby="s0472-h" aria-describedby="gmvmot-info"></figure>
+      </article>
+    </div>
+    <div class="result-heading external-heading">
+      <h3>Other Benchmarks</h3>
+      <p>DET identifies the detector used for each dataset. Each predicted ID keeps its color across cameras.</p>
+    </div>
     <div class="results-row">
       <article class="tracking-result" aria-labelledby="multiviewx-h">
         <h3 id="multiviewx-h">MultiviewX <span class="det-label" title="Detector input (DET1)">DET · YOLO11m</span><span class="result-meta">6 cameras · 10 s</span></h3>
