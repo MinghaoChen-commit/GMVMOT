@@ -1,6 +1,68 @@
-# GMVMOT test results
+# Table II · Multi-View 2D Tracking with Shared Detections and Ground-Truth Boxes
 
-[Table II · Multi-View 2D Tracking on WILDTRACK, MultiviewX and MvMHAT](table-ii.md)
+[GMVMOT test results](#gmvmot-test-results) · [Category CSV](categories.csv) · [Sequence CSV](sequences.csv)
+
+<table>
+<thead>
+<tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="6">WILDTRACK [6]</th><th scope="colgroup" colspan="6">MultiviewX [16]</th><th scope="colgroup" colspan="6">MvMHAT [4]</th></tr>
+<tr><th scope="col">HOTA↑</th><th scope="col">IDF1↑</th><th scope="col">MOTA↑</th><th scope="col">IDSW↓</th><th scope="col">Pair-F1↑</th><th scope="col">GIDF1↑</th><th scope="col">HOTA↑</th><th scope="col">IDF1↑</th><th scope="col">MOTA↑</th><th scope="col">IDSW↓</th><th scope="col">Pair-F1↑</th><th scope="col">GIDF1↑</th><th scope="col">HOTA↑</th><th scope="col">IDF1↑</th><th scope="col">MOTA↑</th><th scope="col">IDSW↓</th><th scope="col">Pair-F1↑</th><th scope="col">GIDF1↑</th></tr>
+</thead>
+<tbody>
+<tr><th scope="rowgroup" colspan="19">(a) Shared detections (DET)</th></tr>
+<tr><th scope="row">CrossMOT [36]</th><td>32.37</td><td>40.65</td><td>−4.94</td><td>143</td><td>12.44</td><td>23.52</td><td>18.17</td><td>25.03</td><td>−1.58</td><td>847</td><td>4.12</td><td>12.79</td><td>54.17</td><td>61.47</td><td>61.40</td><td>2,352</td><td><ins>69.12</ins></td><td>50.99</td></tr>
+<tr><th scope="row">GMT [14]</th><td>33.45</td><td>43.40</td><td>30.03</td><td><ins>47</ins></td><td>25.15</td><td>42.09</td><td><strong>35.88</strong></td><td><strong>51.66</strong></td><td><strong>42.26</strong></td><td><ins>226</ins></td><td>38.03</td><td><strong>50.33</strong></td><td><strong>64.24</strong></td><td><strong>76.56</strong></td><td><strong>73.82</strong></td><td>1,554</td><td><strong>72.24</strong></td><td><strong>67.75</strong></td></tr>
+<tr><th scope="row">MvMHAT [4]</th><td>15.24</td><td>16.34</td><td>8.90</td><td>54</td><td>0.10</td><td>11.17</td><td>11.52</td><td>14.45</td><td>6.32</td><td><strong>189</strong></td><td>0</td><td>6.97</td><td>52.70</td><td>62.45</td><td>63.28</td><td><strong>950</strong></td><td>27.67</td><td>37.45</td></tr>
+<tr><th scope="row">MvMHAT++ [13]</th><td>21.34</td><td>24.72</td><td>12.73</td><td><strong>26</strong></td><td>0.13</td><td>17.35</td><td>15.87</td><td>21.20</td><td>9.08</td><td>239</td><td>5.55</td><td>16.62</td><td><ins>54.91</ins></td><td><ins>67.18</ins></td><td>62.86</td><td><ins>1,212</ins></td><td>61.03</td><td><ins>58.45</ins></td></tr>
+<tr><th scope="row">UMPN [15]</th><td>32.79</td><td>43.98</td><td>27.11</td><td>103</td><td>19.76</td><td>42.16</td><td>28.84</td><td>41.23</td><td>31.31</td><td>514</td><td>27.36</td><td>38.42</td><td>51.75</td><td>57.66</td><td>69.63</td><td>2,414</td><td>42.42</td><td>40.81</td></tr>
+<tr><th scope="row">MV-GLMB-AB*</th><td>34.28</td><td>46.31</td><td><strong>35.81</strong></td><td>535</td><td>32.04</td><td>42.29</td><td>30.86</td><td><ins>42.39</ins></td><td><ins>38.95</ins></td><td>2,005</td><td>34.58</td><td><ins>40.68</ins></td><td>42.19</td><td>50.67</td><td>53.42</td><td>9,880</td><td>54.24</td><td>42.26</td></tr>
+<tr><th scope="row">ReST [7]</th><td>35.67</td><td>44.52</td><td>−4.75</td><td>459</td><td>45.92</td><td>44.28</td><td>12.57</td><td>4.44</td><td>−26.06</td><td>8,051</td><td>0</td><td>0.85</td><td>36.29</td><td>33.90</td><td>41.32</td><td>40,401</td><td>42.40</td><td>20.48</td></tr>
+<tr><th scope="row">Ours (no co-evolution)</th><td><ins>42.54</ins></td><td><ins>57.46</ins></td><td>30.16</td><td>255</td><td><ins>46.74</ins></td><td><ins>57.89</ins></td><td>31.03</td><td>39.21</td><td>29.48</td><td>2,649</td><td><ins>45.80</ins></td><td>37.14</td><td>53.83</td><td>59.50</td><td>71.58</td><td>2,456</td><td>67.82</td><td>51.10</td></tr>
+<tr><th scope="row">Ours (full model)</th><td><strong>42.69</strong></td><td><strong>57.87</strong></td><td><ins>30.20</ins></td><td>237</td><td><strong>47.14</strong></td><td><strong>58.59</strong></td><td><ins>31.61</ins></td><td>40.42</td><td>30.11</td><td>2,569</td><td><strong>46</strong></td><td>38.54</td><td>54.82</td><td>61.39</td><td><ins>71.61</ins></td><td>2,410</td><td>67.80</td><td>52.96</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="19">(b) ChatGPT 6.3</th></tr>
+<tr><th scope="row">CrossMOT [36]</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">GMT [14]</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">MvMHAT [4]</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">MvMHAT++ [13]</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">UMPN [15]</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">MV-GLMB-AB*</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">ReST [7]</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">Ours (no co-evolution)</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">Ours (full model)</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="19">(c) YOLO26</th></tr>
+<tr><th scope="row">CrossMOT [36]</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">GMT [14]</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">MvMHAT [4]</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">MvMHAT++ [13]</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">UMPN [15]</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">MV-GLMB-AB*</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">ReST [7]</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">Ours (no co-evolution)</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">Ours (full model)</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="19">(d) Ground-truth boxes (GT)</th></tr>
+<tr><th scope="row">CrossMOT [36]</th><td>64.74</td><td>75.69</td><td>54</td><td>130</td><td>30.41</td><td>41.69</td><td>31.69</td><td>40.37</td><td>31.81</td><td>1,362</td><td>12.37</td><td>21.77</td><td>82.24</td><td>83.58</td><td>96.70</td><td>1,465</td><td>81.04</td><td>76.29</td></tr>
+<tr><th scope="row">GMT [14]</th><td>54.16</td><td>55.04</td><td>47.56</td><td>157</td><td>51.08</td><td>51.71</td><td>77.32</td><td>79.25</td><td>79.96</td><td><ins>375</ins></td><td>80.60</td><td>79.16</td><td>80.60</td><td>79.73</td><td>90.11</td><td>1,547</td><td>79.56</td><td>73.34</td></tr>
+<tr><th scope="row">MvMHAT [4]</th><td>59.08</td><td>62.96</td><td>60.83</td><td>187</td><td>0.05</td><td>16.30</td><td>26.17</td><td>31.52</td><td>18.67</td><td>1,174</td><td>0.01</td><td>11.47</td><td><ins>84.65</ins></td><td><ins>84.05</ins></td><td>98.79</td><td><strong>334</strong></td><td>34.76</td><td>50.65</td></tr>
+<tr><th scope="row">MvMHAT++ [13]</th><td>63.42</td><td>72.79</td><td>67.07</td><td>224</td><td>2.84</td><td>19.90</td><td>41.98</td><td>55.92</td><td>46.67</td><td>1,134</td><td>34.45</td><td>44.70</td><td>83.17</td><td><strong>84.91</strong></td><td>97.80</td><td>1,088</td><td>76.14</td><td>74.79</td></tr>
+<tr><th scope="row">UMPN [15]</th><td>94.51</td><td>94.11</td><td>97.36</td><td>115</td><td>91.60</td><td>91.64</td><td>90.23</td><td>87.88</td><td><strong>98.33</strong></td><td><strong>164</strong></td><td>81.98</td><td>80.42</td><td>79.37</td><td>74.47</td><td>97.34</td><td>2,749</td><td>54.30</td><td>59.27</td></tr>
+<tr><th scope="row">MV-GLMB-AB*</th><td>64.53</td><td>67.77</td><td>74.92</td><td>833</td><td>66.37</td><td>64.43</td><td>63.87</td><td>65.32</td><td>73.36</td><td>2,228</td><td>67</td><td>64.26</td><td>56.86</td><td>57.52</td><td>68.93</td><td>11,437</td><td>66.64</td><td>51.36</td></tr>
+<tr><th scope="row">ReST [7]</th><td>95.48</td><td>94.39</td><td>98.25</td><td>89</td><td><ins>99.95</ins></td><td>94.35</td><td>21.25</td><td>4.53</td><td>4.47</td><td>12,568</td><td>0</td><td>0.81</td><td>54.01</td><td>44.41</td><td>73.36</td><td>48,384</td><td>52.17</td><td>28.41</td></tr>
+<tr><th scope="row">Ours (no co-evolution)</th><td><ins>99.39</ins></td><td><ins>99.47</ins></td><td><ins>99.62</ins></td><td><ins>19</ins></td><td><strong>100</strong></td><td><ins>99.41</ins></td><td><ins>90.65</ins></td><td><ins>88.47</ins></td><td>94.98</td><td>660</td><td><strong>93.56</strong></td><td><ins>87.33</ins></td><td>83.78</td><td>78.80</td><td><ins>99.63</ins></td><td>671</td><td><ins>86.67</ins></td><td><ins>76.45</ins></td></tr>
+<tr><th scope="row">Ours (full model)</th><td><strong>99.48</strong></td><td><strong>99.56</strong></td><td><strong>99.71</strong></td><td><strong>15</strong></td><td><strong>100</strong></td><td><strong>99.51</strong></td><td><strong>91.47</strong></td><td><strong>89.58</strong></td><td><ins>95.33</ins></td><td>614</td><td><ins>93.43</ins></td><td><strong>88.46</strong></td><td><strong>84.97</strong></td><td>80.37</td><td><strong>99.65</strong></td><td><ins>636</ins></td><td><strong>86.83</strong></td><td><strong>78.24</strong></td></tr>
+</tbody>
+</table>
+<p>A dash (—) indicates an unreported score. Bold and underlined values mark the best and second-best scores within each group.</p>
+<p>DET uses shared detections with their original confidence scores. GT supplies 2D boxes without identity labels or cross-view correspondences. GIDF1 denotes global IDF1. IDSW counts identity switches.</p>
+<p>Reference numbers follow the manuscript. * MV-GLMB-AB was adapted to the evaluation protocol.</p>
+
+---
+
+# GMVMOT test results
 
 Ours (2D) and Ours (3D) were evaluated on the same test segments of 448 six-view sequences across 67 scene categories. GT uses ground-truth boxes without identity labels. DET uses YOLO26m detections.
 
