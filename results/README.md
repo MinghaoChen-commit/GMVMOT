@@ -40,7 +40,7 @@
 </details>
 
 <details>
-<summary><strong>(c) YOLO26</strong> · No scores reported</summary>
+<summary><strong>(c) Fine-tuned YOLO26m</strong> · No scores reported</summary>
 
 | Method | HOTA ↑ | IDF1 ↑ | MOTA ↑ | IDSW ↓ | Pair-F1 ↑ | GIDF1 ↑ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -106,7 +106,7 @@
 </details>
 
 <details>
-<summary><strong>(c) YOLO26</strong> · No scores reported</summary>
+<summary><strong>(c) Fine-tuned YOLO26m</strong> · No scores reported</summary>
 
 | Method | HOTA ↑ | IDF1 ↑ | MOTA ↑ | IDSW ↓ | Pair-F1 ↑ | GIDF1 ↑ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -172,7 +172,7 @@
 </details>
 
 <details>
-<summary><strong>(c) YOLO26</strong> · No scores reported</summary>
+<summary><strong>(c) Fine-tuned YOLO26m</strong> · No scores reported</summary>
 
 | Method | HOTA ↑ | IDF1 ↑ | MOTA ↑ | IDSW ↓ | Pair-F1 ↑ | GIDF1 ↑ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |

@@ -23,9 +23,9 @@
 | GIDF1↑ | **58.59** | **99.51** |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -51,9 +51,9 @@
 | GIDF1↑ | <ins>57.89</ins> | <ins>99.41</ins> |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -79,9 +79,9 @@
 | GIDF1↑ | 23.52 | 41.69 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -107,9 +107,9 @@
 | GIDF1↑ | 42.09 | 51.71 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -135,9 +135,9 @@
 | GIDF1↑ | 11.17 | 16.30 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -163,9 +163,9 @@
 | GIDF1↑ | 17.35 | 19.90 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -191,9 +191,9 @@
 | GIDF1↑ | 42.16 | 91.64 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -219,9 +219,9 @@
 | GIDF1↑ | 42.29 | 64.43 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -247,9 +247,9 @@
 | GIDF1↑ | 44.28 | 94.35 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -281,9 +281,9 @@
 | GIDF1↑ | 38.54 | **88.46** |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -309,9 +309,9 @@
 | GIDF1↑ | 37.14 | <ins>87.33</ins> |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -337,9 +337,9 @@
 | GIDF1↑ | 12.79 | 21.77 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -365,9 +365,9 @@
 | GIDF1↑ | **50.33** | 79.16 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -393,9 +393,9 @@
 | GIDF1↑ | 6.97 | 11.47 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -421,9 +421,9 @@
 | GIDF1↑ | 16.62 | 44.70 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -449,9 +449,9 @@
 | GIDF1↑ | 38.42 | 80.42 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -477,9 +477,9 @@
 | GIDF1↑ | <ins>40.68</ins> | 64.26 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -505,9 +505,9 @@
 | GIDF1↑ | 0.85 | 0.81 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -539,9 +539,9 @@
 | GIDF1↑ | 52.96 | **78.24** |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -567,9 +567,9 @@
 | GIDF1↑ | 51.10 | <ins>76.45</ins> |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -595,9 +595,9 @@
 | GIDF1↑ | 50.99 | 76.29 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -623,9 +623,9 @@
 | GIDF1↑ | **67.75** | 73.34 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -651,9 +651,9 @@
 | GIDF1↑ | 37.45 | 50.65 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -679,9 +679,9 @@
 | GIDF1↑ | <ins>58.45</ins> | 74.79 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -707,9 +707,9 @@
 | GIDF1↑ | 40.81 | 59.27 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -735,9 +735,9 @@
 | GIDF1↑ | 42.26 | 51.36 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
@@ -763,9 +763,9 @@
 | GIDF1↑ | 20.48 | 28.41 |
 
 <details>
-<summary>(b) ChatGPT 6.3 · (c) YOLO26</summary>
+<summary>(b) ChatGPT 6.3 · (c) Fine-tuned YOLO26m</summary>
 
-| Metric | ChatGPT 6.3 | YOLO26 |
+| Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
 | HOTA↑ | — | — |
 | IDF1↑ | — | — |
