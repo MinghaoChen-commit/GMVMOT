@@ -21,7 +21,7 @@
 
   const inputs = { gt: 'GT boxes', det: 'DET1 (YOLO26m)' };
   const trackers = {
-    '2d': { method: 'Ours (2D)', gt: null, det: null },
+    '2d': { method: 'Ours (2D)', gt: 'ours-2d.json?v=test1', det: 'ours-2d-det.json?v=test1' },
     '3d': { method: 'Ours (3D)', gt: 'ours-3d.json?v=gt-test1', det: 'ours-3d-det.json?v=det-test1' }
   };
   const catalog = 'test-scenes.json?v=tracks1';
