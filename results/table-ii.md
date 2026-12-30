@@ -8,6 +8,8 @@
 
 ## WILDTRACK
 
+**DET** · Pretrained YOLO11m
+
 <details open>
 <summary><strong>Ours (full model)</strong></summary>
 
@@ -264,6 +266,8 @@
 
 ## MultiviewX
 
+**DET** · Pretrained YOLO11m
+
 <details open>
 <summary><strong>Ours (full model)</strong></summary>
 
@@ -519,6 +523,8 @@
 [Back to datasets](#table-ii--compact-view) · [Compare methods](README.md#multiviewx)
 
 ## MvMHAT
+
+**DET** · Pretrained YOLO11m
 
 <details open>
 <summary><strong>Ours (full model)</strong></summary>
@@ -780,6 +786,6 @@ Scores are ranked within each dataset and input setting.
 
 IDSW counts identity switches. GIDF1 denotes global IDF1. Higher scores are better for ↑ and lower counts are better for ↓.
 
-DET uses shared detections with their original confidence scores. GT supplies 2D boxes without identity labels or cross-view correspondences.
+All methods in Table II(a) use the same [detections from pretrained YOLO11m](../detections/yolo11m/), with the original confidence scores. GT supplies 2D boxes without identity labels or cross-view correspondences.
 
 Dataset references follow the manuscript. WILDTRACK [6], MultiviewX [16], MvMHAT [4]. The asterisk marks MV-GLMB-AB as adapted to the evaluation protocol.

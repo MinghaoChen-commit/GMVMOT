@@ -8,7 +8,7 @@
 
 ## WILDTRACK
 
-**(a) Shared detections (DET)**
+**(a) Shared detections (DET) · Pretrained YOLO11m**
 
 | Method | HOTA ↑ | IDF1 ↑ | MOTA ↑ | IDSW ↓ | Pair-F1 ↑ | GIDF1 ↑ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -74,7 +74,7 @@
 
 ## MultiviewX
 
-**(a) Shared detections (DET)**
+**(a) Shared detections (DET) · Pretrained YOLO11m**
 
 | Method | HOTA ↑ | IDF1 ↑ | MOTA ↑ | IDSW ↓ | Pair-F1 ↑ | GIDF1 ↑ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -140,7 +140,7 @@
 
 ## MvMHAT
 
-**(a) Shared detections (DET)**
+**(a) Shared detections (DET) · Pretrained YOLO11m**
 
 | Method | HOTA ↑ | IDF1 ↑ | MOTA ↑ | IDSW ↓ | Pair-F1 ↑ | GIDF1 ↑ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -210,7 +210,7 @@ Scores are ranked within each dataset and input setting.
 
 IDSW counts identity switches. GIDF1 denotes global IDF1. Higher scores are better for ↑ and lower counts are better for ↓.
 
-DET uses shared detections with their original confidence scores. GT supplies 2D boxes without identity labels or cross-view correspondences.
+All methods in Table II(a) use the same [detections from pretrained YOLO11m](../detections/yolo11m/), with the original confidence scores. GT supplies 2D boxes without identity labels or cross-view correspondences.
 
 Dataset references follow the manuscript. WILDTRACK [6], MultiviewX [16], MvMHAT [4]. The asterisk marks MV-GLMB-AB as adapted to the evaluation protocol.
 
