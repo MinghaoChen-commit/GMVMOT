@@ -230,6 +230,18 @@ body:has(#framework-viewer[open]) { overflow: hidden }
 .exp-brand { color: #104c87 }
 .exp-title img { width: 1.08em; height: 1.08em; object-fit: contain }
 .exp-guide p span { margin-inline: .35em; color: #8595aa }
+.exp-tables { margin-top: 1.65rem; text-align: center }
+.exp-tables a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 2.75rem;
+  font-weight: 600;
+  font-size: clamp(.85rem, 3.6vw, 1rem);
+  text-decoration: none;
+}
+.exp-tables svg { width: 1em; height: 1em; flex: none }
+.exp-tables a:hover, .exp-tables a:focus-visible { text-decoration: underline }
 #exp-status, #exp-empty { padding-block: 2.5rem; text-align: center; color: var(--muted) }
 #exp-retry, #exp-empty button { color: var(--link); font-weight: 600 }
 #exp-retry { display: flex; margin: auto }
