@@ -1,5 +1,7 @@
 # GMVMOT test results
 
+[Table II · Multi-View 2D Tracking on WILDTRACK, MultiviewX and MvMHAT](table-ii.md)
+
 Ours (2D) and Ours (3D) were evaluated on the same test segments of 448 six-view sequences across 67 scene categories. GT uses ground-truth boxes without identity labels. DET uses YOLO26m detections.
 
 All scores are percentages except IDSW, which counts identity switches. Higher scores are better for ↑ and lower counts are better for ↓.
