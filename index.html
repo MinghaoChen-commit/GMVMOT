@@ -7,10 +7,10 @@
   <meta name="description" content="GMVMOT is a synthetic benchmark for general multi-view multi-object tracking. Explore the benchmark and the model–data co-evolution framework by Minghao Chen, Yuan Xu, Jian Cheng, Hao Sheng, Wei Ke, and Yang Zhang.">
   <title>GMVMOT · Towards General Multi-View Multi-Object Tracking through Model–Data Co-Evolution</title>
   <link rel="icon" href="assets/brand/gmvmot-mark.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=tables1">
+  <link rel="stylesheet" href="style.css?v=detectors1">
   <link rel="stylesheet" href="assets/method/sync.css?v=gm3d1">
   <script src="app.js?v=gm3d1" defer></script>
-  <script src="assets/experiments/results.js?v=tracks2" defer></script>
+  <script src="assets/experiments/results.js?v=detectors1" defer></script>
   <script src="assets/method/positions.js?v=clips1" defer></script>
   <script src="assets/method/projections.js?v=clips1" defer></script>
   <script src="assets/method/views.js?v=gm3d1" defer></script>
@@ -382,6 +382,23 @@
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span></span>
       </p>
       <dl id="exp-overall"></dl>
+      <section class="det-compare" aria-labelledby="det-heading">
+        <div class="det-title">
+          <h2 id="det-heading">Detector comparison</h2>
+          <span id="det-note">— No reported result</span>
+        </div>
+        <table id="exp-detectors" aria-labelledby="det-heading" aria-describedby="det-note">
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Input</th>
+              <th scope="colgroup" colspan="6" data-dim="2d">Ours (2D)</th>
+              <th scope="colgroup" colspan="6" data-dim="3d">Ours (3D)</th>
+            </tr>
+            <tr></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
       <div class="exp-tools">
         <h2>Scene categories <span id="exp-coverage"></span></h2>
         <label class="exp-find">
