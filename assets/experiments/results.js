@@ -19,6 +19,51 @@
     return n;
   };
 
+  // Table II is a separate public-benchmark comparison. Keep its inputs
+  // independent of the GMVMOT tracker and GT/DET switches below.
+  const paper = document.getElementById('paper-ii');
+  const display = document.getElementById('ii-display');
+  const dataset = document.getElementById('ii-dataset');
+  const paperURL = new URL(location.href);
+  if (paperURL.searchParams.get('table') === 'ii') paper.open = true;
+  dataset.onchange = () => { display.dataset.dataset = dataset.value; };
+
+  async function loadPaper() {
+    if (!paper.open || display.dataset.loaded) return;
+    display.dataset.loaded = 'loading';
+    try {
+      // The repository renders the same HTML table in the Markdown document.
+      const res = await fetch('results/table-ii.md?v=1');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+      const grid = doc.querySelector('table');
+      if (!grid || grid.tBodies.length !== 4) throw new Error('Incomplete Table II');
+      grid.setAttribute('aria-label', doc.querySelector('h2').textContent);
+      const scroller = node('div', null, 'ii-scroll');
+      scroller.tabIndex = 0;
+      scroller.setAttribute('role', 'region');
+      scroller.setAttribute('aria-label', 'Table II tracking results');
+      scroller.append(grid);
+      display.replaceChildren(scroller, ...doc.querySelectorAll('p'));
+      display.dataset.loaded = 'ready';
+    } catch (error) {
+      delete display.dataset.loaded;
+      const retry = node('button', 'Retry');
+      retry.type = 'button';
+      retry.onclick = loadPaper;
+      display.replaceChildren('Could not load Table II. ', retry);
+    }
+  }
+  paper.ontoggle = () => {
+    loadPaper();
+    if (location.protocol === 'file:') return;
+    const url = new URL(location.href);
+    if (paper.open) url.searchParams.set('table', 'ii');
+    else url.searchParams.delete('table');
+    history.replaceState(history.state, '', url);
+  };
+  loadPaper();
+
   const inputs = { gt: 'GT boxes', det: 'DET1 (YOLO26m)' };
   const trackers = {
     '2d': { method: 'Ours (2D)', gt: 'ours-2d.json?v=test1', det: 'ours-2d-det.json?v=test1' },
