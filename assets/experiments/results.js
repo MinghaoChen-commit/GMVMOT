@@ -94,89 +94,7 @@
     });
   }
 
-  // The comparison and the scene browser share the same verified result files.
-  // Candidates without a score file must never inherit the published DET values.
-  const detectorRows = [
-    { name: 'Ground truth', mode: 'gt' },
-    { name: 'YOLO26m', mode: 'det' },
-    { name: 'YOLO11m' },
-    { name: 'RT-DETR' },
-    { name: 'Faster R-CNN' }
-  ];
-
-  function resultsFor(tracker, mode) {
-    const source = trackers[tracker];
-    const file = source[mode] || catalog;
-    if (!cache.has(file)) {
-      const result = fetchScores(file).then(data => {
-        if (data.split !== 'test' || (source[mode] &&
-            (data.method !== source.method || data.input !== inputs[mode]))) {
-          throw new Error('Unexpected evaluation data');
-        }
-        return data;
-      }).catch(error => {
-        cache.delete(file);
-        throw error;
-      });
-      cache.set(file, result);
-    }
-    return cache.get(file);
-  }
-
-  function compareDetectors(metrics, tracker, mode) {
-    const matrix = get('detectors');
-    matrix.dataset.tracker = tracker;
-    const columns = matrix.tHead.rows[1];
-    const rows = matrix.tBodies[0];
-    columns.replaceChildren();
-    rows.replaceChildren();
-    for (const dim of Object.keys(trackers)) {
-      metrics.forEach((name, i) => {
-        const th = node('th', label(name === 'Global IDF1' ? 'GIDF1' : name, i));
-        th.scope = 'col';
-        th.dataset.dim = dim;
-        th.title = name;
-        columns.append(th);
-      });
-    }
-    for (const input of detectorRows) {
-      const tr = rows.insertRow();
-      const th = node('th', input.name);
-      th.scope = 'row';
-      if (input.mode === 'gt') th.append(node('span', 'GT'));
-      if (input.mode === 'det') th.append(node('span', 'DET'));
-      tr.append(th);
-      if (input.mode === mode) tr.className = 'det-selected';
-      for (const dim of Object.keys(trackers)) {
-        const available = !!input.mode && !!trackers[dim][input.mode];
-        const cells = metrics.map((name, i) => {
-          const td = tr.insertCell();
-          td.dataset.dim = dim;
-          if (!i) td.classList.add('group-start');
-          td.dataset.metric = label(name, i);
-          td.textContent = available ? '…' : '—';
-          return td;
-        });
-        if (!available) {
-          tr.classList.add('det-candidate');
-          continue;
-        }
-        resultsFor(dim, input.mode).then(data => {
-          if (!metrics.every((name, i) => data.metrics[i] === name)) throw new Error('Unexpected metrics');
-          cells.forEach((td, i) => { td.textContent = score(data.overall[i], i); });
-        }).catch(() => {
-          const [first, ...others] = cells;
-          others.forEach(td => td.remove());
-          first.colSpan = metrics.length;
-          first.classList.add('det-error');
-          first.textContent = 'Could not load scores';
-        });
-      }
-    }
-  }
-
   function build(data, tracker, mode, pending) {
-    compareDetectors(data.metrics, tracker, mode);
     const display = (row, i) => pending ? '—' : score(row.scores[i], i);
     get('content').toggleAttribute('data-pending', pending);
     get('pending').hidden = !pending;
@@ -368,18 +286,24 @@
     const current = ++request;
     const source = trackers[tracker];
     const pending = !source[mode];
+    const file = source[mode] || catalog;
     get('content').hidden = true;
     get('retry').hidden = true;
     get('status').hidden = false;
     get('status').textContent = pending ? 'Loading test scenes…' : 'Loading test results…';
     // The catalog contains only names, layouts and frame ranges. Never borrow another tracker's scores.
+    if (!cache.has(file)) cache.set(file, fetchScores(file));
     try {
-      const data = await resultsFor(tracker, mode);
+      const data = await cache.get(file);
       if (current !== request) return;
+      if (data.split !== 'test' || (!pending && (data.method !== source.method || data.input !== inputs[mode]))) {
+        throw new Error('Unexpected evaluation data');
+      }
       build(data, tracker, mode, pending);
       get('content').hidden = false;
       get('status').hidden = true;
     } catch (error) {
+      cache.delete(file);
       if (current !== request) return;
       get('status').textContent = pending ? 'The scene list could not be loaded.' : 'The test results could not be loaded.';
       get('retry').hidden = false;
