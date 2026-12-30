@@ -1,6 +1,6 @@
 # GMVMOT test results
 
-Ours (2D) and Ours (3D) were evaluated on the same test segments of 448 six-view sequences across 67 scene categories. GT uses ground-truth boxes without identity labels. The DET setting on the project page uses shared YOLO26m detections.
+Ours (2D) and Ours (3D) were evaluated on the same test segments of 448 six-view sequences across 67 scene categories. GT uses ground-truth boxes without identity labels. DET uses YOLO26m detections.
 
 All scores are percentages except IDSW, which counts identity switches. Higher scores are better for ↑ and lower counts are better for ↓.
 
@@ -9,17 +9,11 @@ All scores are percentages except IDSW, which counts identity switches. Higher s
 | Tracker | Input | HOTA ↑ | IDF1 ↑ | MOTA ↑ | IDSW ↓ | Pair-F1 ↑ | Global IDF1 ↑ |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Ours (2D) | [GT](#2d-tracking-with-gt) | 85.80 | 82.19 | 96.55 | 660,329 | 67.75 | 62.22 |
-| Ours (2D) | [YOLO26m](#2d-tracking-with-det) | 69.00 | 69.77 | 83.56 | 1,029,575 | 57.31 | 48.69 |
-| Ours (2D) | YOLO11m | — | — | — | — | — | — |
-| Ours (2D) | RT-DETR | — | — | — | — | — | — |
-| Ours (2D) | Faster R-CNN | — | — | — | — | — | — |
+| Ours (2D) | [DET](#2d-tracking-with-det) | 69.00 | 69.77 | 83.56 | 1,029,575 | 57.31 | 48.69 |
 | Ours (3D) | [GT](#3d-tracking-with-gt) | 90.73 | 91.14 | 93.21 | 169,306 | 96.39 | 90.33 |
-| Ours (3D) | [YOLO26m](#3d-tracking-with-det) | 76.11 | 83.58 | 81.10 | 415,958 | 86.58 | 79.22 |
-| Ours (3D) | YOLO11m | — | — | — | — | — | — |
-| Ours (3D) | RT-DETR | — | — | — | — | — | — |
-| Ours (3D) | Faster R-CNN | — | — | — | — | — | — |
+| Ours (3D) | [DET](#3d-tracking-with-det) | 76.11 | 83.58 | 81.10 | 415,958 | 86.58 | 79.22 |
 
-YOLO11m, RT-DETR and Faster R-CNN are candidate detectors. A dash means no GMVMOT tracking score has been reported for that setting. Select GT or YOLO26m to view the corresponding scene categories.
+Select a GT or DET link above to jump to the corresponding category table.
 
 ### Complete CSV tables
 
