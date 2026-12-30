@@ -1,0 +1,2 @@
+dataset,images,gt,det,tp50,fp50,fn50,precision50_pct,recall50_pct,f1_50_pct,ap50_pct,ap75_pct,ap50_95_pct
+MultiviewX,414,13156,12440,11364,1076,1792,91.3505,86.3788,88.7951,85.54,81.0369,70.8979
