@@ -152,7 +152,7 @@ Detectors appear in order of increasing mean F1 across the three datasets. Each 
     <td align="left">ReST&nbsp;[7]</td>
     <td align="right">7.07</td><td align="right">3.83</td><td align="right">−41.78</td><td align="right">2,030</td><td align="right">0</td><td align="right">0.92</td>
     <td align="right">12.57</td><td align="right">4.44</td><td align="right">−26.06</td><td align="right">8,051</td><td align="right">0</td><td align="right">0.85</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">17.74</td><td align="right">4.60</td><td align="right">−3.78</td><td align="right">10,785</td><td align="right">0</td><td align="right">0.84</td>
     <td align="right">21.25</td><td align="right">4.53</td><td align="right">4.47</td><td align="right">12,568</td><td align="right">0</td><td align="right">0.81</td>
   </tr>
   <tr>
