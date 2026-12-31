@@ -72,14 +72,14 @@ Detectors appear in order of increasing mean F1 across the three datasets. Each 
   </tr>
   <tr>
     <td align="left"><sub>Ours&nbsp;(no&nbsp;co&#8209;evolution)</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>38.893</sub></td><td align="right"><sub>45.740</sub></td><td align="right"><sub>13.312</sub></td><td align="right"><sub>281.667</sub></td><td align="right"><sub>30.627</sub></td><td align="right"><sub>41.427</sub></td>
     <td align="right"><sub><ins>42.54</ins></sub></td><td align="right"><sub><ins>57.46</ins></sub></td><td align="right"><sub>30.16</sub></td><td align="right"><sub>255</sub></td><td align="right"><sub><ins>46.74</ins></sub></td><td align="right"><sub><ins>57.89</ins></sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub><ins>99.39</ins></sub></td><td align="right"><sub><ins>99.47</ins></sub></td><td align="right"><sub><ins>99.62</ins></sub></td><td align="right"><sub><ins>19</ins></sub></td><td align="right"><sub><strong>100</strong></sub></td><td align="right"><sub><ins>99.41</ins></sub></td>
   </tr>
   <tr>
     <td align="left"><sub><strong>Ours&nbsp;(full&nbsp;model)</strong></sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub><ins>39.255</ins></sub></td><td align="right"><sub><ins>46.484</ins></sub></td><td align="right"><sub>13.641</sub></td><td align="right"><sub>262.333</sub></td><td align="right"><sub><strong>31.124</strong></sub></td><td align="right"><sub><ins>42.230</ins></sub></td>
     <td align="right"><sub><strong>42.69</strong></sub></td><td align="right"><sub><strong>57.87</strong></sub></td><td align="right"><sub><ins>30.20</ins></sub></td><td align="right"><sub>237</sub></td><td align="right"><sub><strong>47.14</strong></sub></td><td align="right"><sub><strong>58.59</strong></sub></td>
     <td align="right"><sub>47.12</sub></td><td align="right"><sub>53.28</sub></td><td align="right"><sub>43.97</sub></td><td align="right"><sub>824.67</sub></td><td align="right"><sub>57.98</sub></td><td align="right"><sub>50.80</sub></td>
     <td align="right"><sub><strong>99.48</strong></sub></td><td align="right"><sub><strong>99.56</strong></sub></td><td align="right"><sub><strong>99.71</strong></sub></td><td align="right"><sub><strong>15</strong></sub></td><td align="right"><sub><strong>100</strong></sub></td><td align="right"><sub><strong>99.51</strong></sub></td>

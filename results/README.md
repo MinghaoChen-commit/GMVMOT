@@ -44,14 +44,14 @@ Detectors appear in order of increasing mean F1 across the three datasets. Each 
   </tr>
   <tr>
     <td align="left">MvMHAT++&nbsp;[13]</td>
-    <td align="right">36.49</td><td align="right"><ins>44.76</ins></td><td align="right">10.67</td><td align="right">115</td><td align="right">0</td><td align="right">15.83</td>
+    <td align="right">36.49</td><td align="right">44.76</td><td align="right">10.67</td><td align="right">115</td><td align="right">0</td><td align="right">15.83</td>
     <td align="right">21.34</td><td align="right">24.72</td><td align="right">12.73</td><td align="right"><strong>26</strong></td><td align="right">0.13</td><td align="right">17.35</td>
     <td align="right">24.86</td><td align="right">24.59</td><td align="right">15.01</td><td align="right"><strong>37</strong></td><td align="right">0</td><td align="right">15.32</td>
     <td align="right">63.42</td><td align="right">72.79</td><td align="right">67.07</td><td align="right">224</td><td align="right">2.84</td><td align="right">19.90</td>
   </tr>
   <tr>
     <td align="left">UMPN&nbsp;[15]</td>
-    <td align="right"><strong>41.53</strong></td><td align="right"><strong>51.38</strong></td><td align="right"><ins>17.78</ins></td><td align="right">112</td><td align="right"><ins>27.23</ins></td><td align="right"><strong>44.60</strong></td>
+    <td align="right"><strong>41.53</strong></td><td align="right"><strong>51.38</strong></td><td align="right"><ins>17.78</ins></td><td align="right">112</td><td align="right">27.23</td><td align="right"><strong>44.60</strong></td>
     <td align="right">32.79</td><td align="right">43.98</td><td align="right">27.11</td><td align="right">103</td><td align="right">19.76</td><td align="right">42.16</td>
     <td align="right">38.79</td><td align="right">47.68</td><td align="right">36.43</td><td align="right">127</td><td align="right">26.18</td><td align="right">46.17</td>
     <td align="right">94.51</td><td align="right">94.11</td><td align="right">97.36</td><td align="right">115</td><td align="right">91.60</td><td align="right">91.64</td>
@@ -65,21 +65,21 @@ Detectors appear in order of increasing mean F1 across the three datasets. Each 
   </tr>
   <tr>
     <td align="left">ReST&nbsp;[7]</td>
-    <td align="right"><ins>37.22</ins></td><td align="right">43.01</td><td align="right">11.95</td><td align="right">334</td><td align="right"><strong>30.79</strong></td><td align="right"><ins>38.74</ins></td>
+    <td align="right">37.22</td><td align="right">43.01</td><td align="right">11.95</td><td align="right">334</td><td align="right"><ins>30.79</ins></td><td align="right">38.74</td>
     <td align="right">35.67</td><td align="right">44.52</td><td align="right">−4.75</td><td align="right">459</td><td align="right">45.92</td><td align="right">44.28</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
     <td align="right">95.48</td><td align="right">94.39</td><td align="right">98.25</td><td align="right">89</td><td align="right"><ins>99.95</ins></td><td align="right">94.35</td>
   </tr>
   <tr>
     <td align="left">Ours&nbsp;(no&nbsp;co&#8209;evolution)</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">38.893</td><td align="right">45.740</td><td align="right">13.312</td><td align="right">281.667</td><td align="right">30.627</td><td align="right">41.427</td>
     <td align="right"><ins>42.54</ins></td><td align="right"><ins>57.46</ins></td><td align="right">30.16</td><td align="right">255</td><td align="right"><ins>46.74</ins></td><td align="right"><ins>57.89</ins></td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
     <td align="right"><ins>99.39</ins></td><td align="right"><ins>99.47</ins></td><td align="right"><ins>99.62</ins></td><td align="right"><ins>19</ins></td><td align="right"><strong>100</strong></td><td align="right"><ins>99.41</ins></td>
   </tr>
   <tr>
     <td align="left"><strong>Ours&nbsp;(full&nbsp;model)</strong></td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right"><ins>39.255</ins></td><td align="right"><ins>46.484</ins></td><td align="right">13.641</td><td align="right">262.333</td><td align="right"><strong>31.124</strong></td><td align="right"><ins>42.230</ins></td>
     <td align="right"><strong>42.69</strong></td><td align="right"><strong>57.87</strong></td><td align="right"><ins>30.20</ins></td><td align="right">237</td><td align="right"><strong>47.14</strong></td><td align="right"><strong>58.59</strong></td>
     <td align="right"><strong>47.12</strong></td><td align="right"><strong>53.28</strong></td><td align="right"><strong>43.97</strong></td><td align="right">824.67</td><td align="right"><strong>57.98</strong></td><td align="right"><strong>50.80</strong></td>
     <td align="right"><strong>99.48</strong></td><td align="right"><strong>99.56</strong></td><td align="right"><strong>99.71</strong></td><td align="right"><strong>15</strong></td><td align="right"><strong>100</strong></td><td align="right"><strong>99.51</strong></td>
