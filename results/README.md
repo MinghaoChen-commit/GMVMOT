@@ -363,6 +363,8 @@ For proPTV<sup>*</sup>, sequence 08 was used during development and is included 
 
 # Table IV · Multi-View Multi-Object Tracking Performance on GMVMOT
 
+For CrossMOT, GMT and LabVisio-raw, the test split covers the last 30% of each of the 448 sequences. This gives 108,870 synchronized time steps across six cameras (653,220 frames) per input. The shared detector uses an input size of 960 and a confidence threshold of 0.25.
+
 Ours uses seed 42 and the last 30% of each sequence for testing. Both 3D variants use the same inference pipeline and shared YOLO26m detections for DET.
 
 <table>
@@ -370,7 +372,7 @@ Ours uses seed 42 and the last 30% of each sequence for testing. Both 3D variant
   <tr>
     <th rowspan="2" align="left">Method</th>
     <th colspan="6" align="center">Anonymous ground-truth boxes (GT)</th>
-    <th colspan="6" align="center">Shared detections (DET)</th>
+    <th colspan="6" align="center">Shared detections (DET) · Fine-tuned YOLO26m</th>
   </tr>
   <tr>
     <th align="right">HOTA↑</th><th align="right">IDF1↑</th><th align="right">MOTA↑</th><th align="right">IDSW↓</th><th align="right">Pair&#8209;F1↑</th><th align="right">GIDF1↑</th>
