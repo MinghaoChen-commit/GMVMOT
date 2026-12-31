@@ -221,7 +221,7 @@ Detectors appear in order of increasing mean F1 across the three datasets. Each 
   </tr>
   <tr>
     <td align="left">UMPN&nbsp;[15]</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">29.21</td><td align="right">32.64</td><td align="right">−8.73</td><td align="right">3,008</td><td align="right">11.24</td><td align="right">22.71</td>
     <td align="right">51.75</td><td align="right">57.66</td><td align="right">69.63</td><td align="right">2,414</td><td align="right">42.42</td><td align="right">40.81</td>
     <td align="right">54.28</td><td align="right">57.53</td><td align="right">77.39</td><td align="right">2,908</td><td align="right">49.44</td><td align="right">43.24</td>
     <td align="right">79.37</td><td align="right">74.47</td><td align="right">97.34</td><td align="right">2,749</td><td align="right">54.30</td><td align="right">59.27</td>
