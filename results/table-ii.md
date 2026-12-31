@@ -263,10 +263,6 @@ Bold and underlined scores mark the best and second-best methods for each metric
 
 All methods using pretrained YOLO11m share the same detections and original confidence scores. GT provides 2D boxes without identities or cross-view correspondences.
 
-For Ours (full model) with fine-tuned YOLO26m, the scores are means over seeds 42, 43 and 44. IDSW is averaged before rounding.
-
-Dataset references follow the manuscript. WILDTRACK [6], MultiviewX [16], MvMHAT [4]. The asterisk marks MV-GLMB-AB as adapted to the evaluation protocol.
-
 # Table III · 3D Tracking
 
 ## 3D-ZeF (05–08) [5]
@@ -348,7 +344,3 @@ Dataset references follow the manuscript. WILDTRACK [6], MultiviewX [16], MvMHAT
   </tr>
 </tbody>
 </table>
-
-SAM3 head F1 measures 2D head localization across both camera views. Dashes (—) indicate unreported 3D tracking scores.
-
-IDSW counts identity switches and Frag counts track fragmentations. Lower values are better for both. Bold and underlined scores mark the best and second-best values within each input group. Asterisks mark methods adapted to the evaluation protocol.
