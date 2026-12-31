@@ -6,6 +6,8 @@
 
 **Best** · <ins>Second best</ins> · — Unreported
 
+[Table II(c) scores and tracks](ours-yolo26m/) · Means over seeds 42, 43 and 44. IDSW is averaged before rounding.
+
 ## WILDTRACK
 
 **(a) Shared detections (DET) · Pretrained YOLO11m**
@@ -106,7 +108,7 @@
 </details>
 
 <details>
-<summary><strong>(c) Fine-tuned YOLO26m</strong> · No scores reported</summary>
+<summary><strong>(c) Fine-tuned YOLO26m</strong> · Ours, 3 seeds</summary>
 
 | Method | HOTA ↑ | IDF1 ↑ | MOTA ↑ | IDSW ↓ | Pair-F1 ↑ | GIDF1 ↑ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -118,7 +120,7 @@
 | MV-GLMB-AB* | — | — | — | — | — | — |
 | ReST [7] | — | — | — | — | — | — |
 | Ours (no co-evolution) | — | — | — | — | — | — |
-| **Ours (full model)** | — | — | — | — | — | — |
+| **Ours (full model)** | 58.12 | 62.57 | 61.74 | 2283.67 | 70.76 | 61.65 |
 
 </details>
 

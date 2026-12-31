@@ -6,6 +6,8 @@
 
 **Best** · <ins>Second best</ins> · — Unreported
 
+[Table II(c) scores and tracks](ours-yolo26m/) · Means over seeds 42, 43 and 44. IDSW is averaged before rounding.
+
 ## WILDTRACK
 
 **DET** · Pretrained YOLO11m
@@ -285,12 +287,12 @@
 
 | Metric | ChatGPT 6.3 | Fine-tuned YOLO26m |
 | :--- | ---: | ---: |
-| HOTA↑ | — | — |
-| IDF1↑ | — | — |
-| MOTA↑ | — | — |
-| IDSW↓ | — | — |
-| Pair-F1↑ | — | — |
-| GIDF1↑ | — | — |
+| HOTA↑ | — | 58.12 |
+| IDF1↑ | — | 62.57 |
+| MOTA↑ | — | 61.74 |
+| IDSW↓ | — | 2283.67 |
+| Pair-F1↑ | — | 70.76 |
+| GIDF1↑ | — | 61.65 |
 
 </details>
 
