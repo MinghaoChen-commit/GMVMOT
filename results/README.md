@@ -42,7 +42,7 @@
 </details>
 
 <details>
-<summary><strong>(c) Fine-tuned YOLO26m</strong> · No scores reported</summary>
+<summary><strong>(c) Fine-tuned YOLO26m</strong> · Ours, 3 seeds</summary>
 
 | Method | HOTA ↑ | IDF1 ↑ | MOTA ↑ | IDSW ↓ | Pair-F1 ↑ | GIDF1 ↑ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -54,7 +54,7 @@
 | MV-GLMB-AB* | — | — | — | — | — | — |
 | ReST [7] | — | — | — | — | — | — |
 | Ours (no co-evolution) | — | — | — | — | — | — |
-| **Ours (full model)** | — | — | — | — | — | — |
+| **Ours (full model)** | 47.12 | 53.28 | 43.97 | 824.67 | 57.98 | 50.80 |
 
 </details>
 
@@ -174,7 +174,7 @@
 </details>
 
 <details>
-<summary><strong>(c) Fine-tuned YOLO26m</strong> · No scores reported</summary>
+<summary><strong>(c) Fine-tuned YOLO26m</strong> · Ours, 3 seeds</summary>
 
 | Method | HOTA ↑ | IDF1 ↑ | MOTA ↑ | IDSW ↓ | Pair-F1 ↑ | GIDF1 ↑ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -186,7 +186,7 @@
 | MV-GLMB-AB* | — | — | — | — | — | — |
 | ReST [7] | — | — | — | — | — | — |
 | Ours (no co-evolution) | — | — | — | — | — | — |
-| **Ours (full model)** | — | — | — | — | — | — |
+| **Ours (full model)** | 59.09 | 62.24 | 82.76 | 2406.33 | 75.02 | 54.85 |
 
 </details>
 
