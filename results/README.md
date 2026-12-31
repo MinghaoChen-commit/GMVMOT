@@ -195,7 +195,7 @@ Detectors appear in order of increasing mean F1 across the three datasets. Each 
     <td align="left">CrossMOT&nbsp;[36]</td>
     <td align="right">30.01</td><td align="right">35.62</td><td align="right">−9.20</td><td align="right">2,299</td><td align="right">15.41</td><td align="right"><ins>27.01</ins></td>
     <td align="right">54.17</td><td align="right">61.47</td><td align="right">61.40</td><td align="right">2,352</td><td align="right"><ins>69.12</ins></td><td align="right">50.99</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">63.32</td><td align="right">71.35</td><td align="right">80.67</td><td align="right">2,334</td><td align="right">74.44</td><td align="right">61.11</td>
     <td align="right">82.24</td><td align="right">83.58</td><td align="right">96.70</td><td align="right">1,465</td><td align="right">81.04</td><td align="right">76.29</td>
   </tr>
   <tr>
