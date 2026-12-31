@@ -344,3 +344,103 @@ All methods using pretrained YOLO11m share the same detections and original conf
   </tr>
 </tbody>
 </table>
+
+# Table IV · Multi-View Multi-Object Tracking Performance on GMVMOT
+
+<table>
+<thead>
+  <tr>
+    <th rowspan="2" align="left">Method</th>
+    <th colspan="6" align="center">Anonymous ground-truth boxes (GT)</th>
+    <th colspan="6" align="center">Shared detections (DET)</th>
+  </tr>
+  <tr>
+    <th align="right">HOTA↑</th><th align="right">IDF1↑</th><th align="right">MOTA↑</th><th align="right">IDSW↓</th><th align="right">Pair&#8209;F1↑</th><th align="right">GIDF1↑</th>
+    <th align="right">HOTA↑</th><th align="right">IDF1↑</th><th align="right">MOTA↑</th><th align="right">IDSW↓</th><th align="right">Pair&#8209;F1↑</th><th align="right">GIDF1↑</th>
+  </tr>
+</thead>
+<tbody>
+  <tr><th colspan="13" align="left">(a) 2D tracking methods</th></tr>
+  <tr>
+    <td align="left">CrossMOT&nbsp;[36]</td>
+    <td align="right">73.90</td><td align="right">80.34</td><td align="right">90.69</td><td align="right">345,913</td><td align="right">0.195</td><td align="right">20.02</td>
+    <td align="right">62.23</td><td align="right">69.40</td><td align="right">79.02</td><td align="right">523,091</td><td align="right">0.135</td><td align="right">17.39</td>
+  </tr>
+  <tr>
+    <td align="left">GMT&nbsp;[14]</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+  </tr>
+  <tr>
+    <td align="left">MvMHAT&nbsp;[4]</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+  </tr>
+  <tr>
+    <td align="left">MvMHAT++&nbsp;[13]</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+  </tr>
+  <tr>
+    <td align="left">UMPN&nbsp;[15]</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+  </tr>
+  <tr>
+    <td align="left">ReST&nbsp;[7]</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+  </tr>
+  <tr>
+    <td align="left">Ours&nbsp;(no&nbsp;co&#8209;evolution)</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+  </tr>
+  <tr>
+    <td align="left"><strong>Ours&nbsp;(full&nbsp;model)</strong></td>
+    <td align="right">85.80</td><td align="right">82.19</td><td align="right">96.55</td><td align="right">660,329</td><td align="right">67.75</td><td align="right">62.22</td>
+    <td align="right">69.00</td><td align="right">69.77</td><td align="right">83.56</td><td align="right">1,029,575</td><td align="right">57.31</td><td align="right">48.69</td>
+  </tr>
+  <tr><th colspan="13" align="left">(b) 3D tracking methods</th></tr>
+  <tr>
+    <td align="left">3D&#8209;ZeF&nbsp;[5]&nbsp;(ZeF&#8209;E95)</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+  </tr>
+  <tr>
+    <td align="left">TrackFish3D&nbsp;[10]</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+  </tr>
+  <tr>
+    <td align="left">OpenPTV&nbsp;[52]</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+  </tr>
+  <tr>
+    <td align="left">Braid&nbsp;[53]</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+  </tr>
+  <tr>
+    <td align="left">Flydra&nbsp;[54]</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+  </tr>
+  <tr>
+    <td align="left">LabVisio&#8209;raw&nbsp;[55]</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+  </tr>
+  <tr>
+    <td align="left">Ours&nbsp;(no&nbsp;co&#8209;evolution)</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+  </tr>
+  <tr>
+    <td align="left"><strong>Ours&nbsp;(full&nbsp;model)</strong></td>
+    <td align="right">90.73</td><td align="right">91.14</td><td align="right">93.21</td><td align="right">169,306</td><td align="right">96.39</td><td align="right">90.33</td>
+    <td align="right">76.11</td><td align="right">83.58</td><td align="right">81.10</td><td align="right">415,958</td><td align="right">86.58</td><td align="right">79.22</td>
+  </tr>
+</tbody>
+</table>
