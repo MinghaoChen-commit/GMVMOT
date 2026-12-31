@@ -266,3 +266,89 @@ All methods using pretrained YOLO11m share the same detections and original conf
 For Ours (full model) with fine-tuned YOLO26m, the scores are means over seeds 42, 43 and 44. IDSW is averaged before rounding.
 
 Dataset references follow the manuscript. WILDTRACK [6], MultiviewX [16], MvMHAT [4]. The asterisk marks MV-GLMB-AB as adapted to the evaluation protocol.
+
+# Table III · 3D Tracking
+
+## 3D-ZeF (05–08) [5]
+
+<table>
+<thead>
+  <tr>
+    <th rowspan="2" align="left">Method</th>
+    <th colspan="8" align="center">SAM3<br><sub>Head F1 54.67% at 20 px</sub></th>
+    <th colspan="8" align="center">BgDetector<br><sub>Offline detections in two views</sub></th>
+    <th colspan="8" align="center">GT<br><sub>Anonymous head points and visible box sizes</sub></th>
+  </tr>
+  <tr>
+    <th align="right"><sub>HOTA↑</sub></th><th align="right"><sub>IDF1↑</sub></th><th align="right"><sub>MOTA↑</sub></th><th align="right"><sub>IDSW↓</sub></th><th align="right"><sub>DetA↑</sub></th><th align="right"><sub>AssA↑</sub></th><th align="right"><sub>LocA↑</sub></th><th align="right"><sub>Frag↓</sub></th>
+    <th align="right"><sub>HOTA↑</sub></th><th align="right"><sub>IDF1↑</sub></th><th align="right"><sub>MOTA↑</sub></th><th align="right"><sub>IDSW↓</sub></th><th align="right"><sub>DetA↑</sub></th><th align="right"><sub>AssA↑</sub></th><th align="right"><sub>LocA↑</sub></th><th align="right"><sub>Frag↓</sub></th>
+    <th align="right"><sub>HOTA↑</sub></th><th align="right"><sub>IDF1↑</sub></th><th align="right"><sub>MOTA↑</sub></th><th align="right"><sub>IDSW↓</sub></th><th align="right"><sub>DetA↑</sub></th><th align="right"><sub>AssA↑</sub></th><th align="right"><sub>LocA↑</sub></th><th align="right"><sub>Frag↓</sub></th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td align="left"><sub>3D&#8209;ZeF&nbsp;[5]&nbsp;(ZeF&#8209;E95)</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub><strong>28.87</strong></sub></td><td align="right"><sub><strong>37.44</strong></sub></td><td align="right"><sub>−1.5</sub></td><td align="right"><sub>30</sub></td><td align="right"><sub><ins>30.76</ins></sub></td><td align="right"><sub><strong>27.48</strong></sub></td><td align="right"><sub>70.04</sub></td><td align="right"><sub>375</sub></td>
+    <td align="right"><sub><ins>71.35</ins></sub></td><td align="right"><sub><ins>79.46</ins></sub></td><td align="right"><sub><ins>78.67</ins></sub></td><td align="right"><sub>20</sub></td><td align="right"><sub><ins>78.97</ins></sub></td><td align="right"><sub><ins>65.49</ins></sub></td><td align="right"><sub>96.61</sub></td><td align="right"><sub>81</sub></td>
+  </tr>
+  <tr>
+    <td align="left"><sub>TrackFish3D&nbsp;[10]&nbsp;(public&nbsp;weights)</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>11.23</sub></td><td align="right"><sub>9.20</sub></td><td align="right"><sub>−27.18</sub></td><td align="right"><sub>129</sub></td><td align="right"><sub>20.06</sub></td><td align="right"><sub>6.40</sub></td><td align="right"><sub>67.58</sub></td><td align="right"><sub>393</sub></td>
+    <td align="right"><sub>38.75</sub></td><td align="right"><sub>39.84</sub></td><td align="right"><sub>55.73</sub></td><td align="right"><sub>131</sub></td><td align="right"><sub>59.77</sub></td><td align="right"><sub>25.58</sub></td><td align="right"><sub>98.56</sub></td><td align="right"><sub>163</sub></td>
+  </tr>
+  <tr>
+    <td align="left"><sub>OpenPTV&nbsp;[52]</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>2.42</sub></td><td align="right"><sub>1.64</sub></td><td align="right"><sub>−1.29</sub></td><td align="right"><sub>564</sub></td><td align="right"><sub>14.69</sub></td><td align="right"><sub>0.46</sub></td><td align="right"><sub>70.08</sub></td><td align="right"><sub>433</sub></td>
+    <td align="right"><sub>7.14</sub></td><td align="right"><sub>4.05</sub></td><td align="right"><sub>40.44</sub></td><td align="right"><sub>879</sub></td><td align="right"><sub>48.20</sub></td><td align="right"><sub>1.11</sub></td><td align="right"><sub><strong>99.93</strong></sub></td><td align="right"><sub>474</sub></td>
+  </tr>
+  <tr>
+    <td align="left"><sub>Braid&nbsp;[53]</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>3.14</sub></td><td align="right"><sub>3.79</sub></td><td align="right"><sub>−18.65</sub></td><td align="right"><sub><ins>5</ins></sub></td><td align="right"><sub>3.08</sub></td><td align="right"><sub>3.40</sub></td><td align="right"><sub>66.96</sub></td><td align="right"><sub><strong>26</strong></sub></td>
+    <td align="right"><sub>6.88</sub></td><td align="right"><sub>10.06</sub></td><td align="right"><sub>−14.07</sub></td><td align="right"><sub>28</sub></td><td align="right"><sub>8.67</sub></td><td align="right"><sub>5.78</sub></td><td align="right"><sub>74.68</sub></td><td align="right"><sub><ins>37</ins></sub></td>
+  </tr>
+  <tr>
+    <td align="left"><sub>Flydra&nbsp;[54]</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>2.97</sub></td><td align="right"><sub>3.33</sub></td><td align="right"><sub>−43.33</sub></td><td align="right"><sub><strong>4</strong></sub></td><td align="right"><sub>2.73</sub></td><td align="right"><sub>3.61</sub></td><td align="right"><sub>66.97</sub></td><td align="right"><sub><ins>27</ins></sub></td>
+    <td align="right"><sub>4.88</sub></td><td align="right"><sub>8.06</sub></td><td align="right"><sub>−45.90</sub></td><td align="right"><sub><ins>6</ins></sub></td><td align="right"><sub>4.52</sub></td><td align="right"><sub>5.33</sub></td><td align="right"><sub>75.62</sub></td><td align="right"><sub><strong>20</strong></sub></td>
+  </tr>
+  <tr>
+    <td align="left"><sub>MyPTV&#8209;X<sup>*</sup></sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>4.33</sub></td><td align="right"><sub>6.15</sub></td><td align="right"><sub><strong>2.94</strong></sub></td><td align="right"><sub>179</sub></td><td align="right"><sub>10.22</sub></td><td align="right"><sub>1.88</sub></td><td align="right"><sub><ins>72.99</ins></sub></td><td align="right"><sub>218</sub></td>
+    <td align="right"><sub>37.05</sub></td><td align="right"><sub>28.92</sub></td><td align="right"><sub>76.59</sub></td><td align="right"><sub>167</sub></td><td align="right"><sub>77.73</sub></td><td align="right"><sub>17.84</sub></td><td align="right"><sub><ins>99.91</ins></sub></td><td align="right"><sub>160</sub></td>
+  </tr>
+  <tr>
+    <td align="left"><sub>RCDN&nbsp;(corrected)<sup>*</sup></sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub><ins>24.16</ins></sub></td><td align="right"><sub>30.66</sub></td><td align="right"><sub>−14.62</sub></td><td align="right"><sub>102</sub></td><td align="right"><sub><strong>31.55</strong></sub></td><td align="right"><sub>19.56</sub></td><td align="right"><sub>69.59</sub></td><td align="right"><sub>758</sub></td>
+    <td align="right"><sub>55.22</sub></td><td align="right"><sub>59.73</sub></td><td align="right"><sub>67.78</sub></td><td align="right"><sub>74</sub></td><td align="right"><sub>72.52</sub></td><td align="right"><sub>44.29</sub></td><td align="right"><sub>97.54</sub></td><td align="right"><sub>373</sub></td>
+  </tr>
+  <tr>
+    <td align="left"><sub>LabVisio&#8209;raw&nbsp;[55]</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>5.32</sub></td><td align="right"><sub>6.19</sub></td><td align="right"><sub>−6.12</sub></td><td align="right"><sub>84</sub></td><td align="right"><sub>6.98</sub></td><td align="right"><sub>4.23</sub></td><td align="right"><sub>67.89</sub></td><td align="right"><sub>206</sub></td>
+    <td align="right"><sub>25.31</sub></td><td align="right"><sub>30.94</sub></td><td align="right"><sub>32.77</sub></td><td align="right"><sub>121</sub></td><td align="right"><sub>34.44</sub></td><td align="right"><sub>20.35</sub></td><td align="right"><sub>97.23</sub></td><td align="right"><sub>197</sub></td>
+  </tr>
+  <tr>
+    <td align="left"><sub>Ours&nbsp;(no&nbsp;co&#8209;evolution)</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>23.74</sub></td><td align="right"><sub>35.17</sub></td><td align="right"><sub><ins>2.30</ins></sub></td><td align="right"><sub>60</sub></td><td align="right"><sub>28.27</sub></td><td align="right"><sub>20.37</sub></td><td align="right"><sub><strong>74.79</strong></sub></td><td align="right"><sub>439.67</sub></td>
+    <td align="right"><sub><strong>86.68</strong></sub></td><td align="right"><sub><strong>94.15</strong></sub></td><td align="right"><sub><strong>88.85</strong></sub></td><td align="right"><sub><strong>0</strong></sub></td><td align="right"><sub><strong>86.43</strong></sub></td><td align="right"><sub><strong>86.92</strong></sub></td><td align="right"><sub>95.36</sub></td><td align="right"><sub>104</sub></td>
+  </tr>
+  <tr>
+    <td align="left"><sub><strong>Ours&nbsp;(full&nbsp;model)</strong></sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>23.86</sub></td><td align="right"><sub><ins>35.56</ins></sub></td><td align="right"><sub>2.27</sub></td><td align="right"><sub>59</sub></td><td align="right"><sub>28.31</sub></td><td align="right"><sub><ins>20.53</ins></sub></td><td align="right"><sub><strong>74.79</strong></sub></td><td align="right"><sub>442</sub></td>
+    <td align="right"><sub><strong>86.68</strong></sub></td><td align="right"><sub><strong>94.15</strong></sub></td><td align="right"><sub><strong>88.85</strong></sub></td><td align="right"><sub><strong>0</strong></sub></td><td align="right"><sub><strong>86.43</strong></sub></td><td align="right"><sub><strong>86.92</strong></sub></td><td align="right"><sub>95.36</sub></td><td align="right"><sub>104</sub></td>
+  </tr>
+</tbody>
+</table>
+
+SAM3 head F1 measures 2D head localization across both camera views. Dashes (—) indicate unreported 3D tracking scores.
+
+IDSW counts identity switches and Frag counts track fragmentations. Lower values are better for both. Bold and underlined scores mark the best and second-best values within each input group. Asterisks mark methods adapted to the evaluation protocol.
