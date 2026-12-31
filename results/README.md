@@ -372,7 +372,7 @@ Ours uses seed 42 and the last 30% of each sequence for testing. Both 3D variant
   <tr>
     <th rowspan="2" align="left">Method</th>
     <th colspan="6" align="center">Anonymous ground-truth boxes (GT)</th>
-    <th colspan="6" align="center">Shared detections (DET) · Fine-tuned YOLO26m</th>
+    <th colspan="6" align="center">Shared detections (DET) · Fine-tuned YOLO26m<br><sub>Box F1 94.17% at IoU ≥ 0.50</sub></th>
   </tr>
   <tr>
     <th align="right">HOTA↑</th><th align="right">IDF1↑</th><th align="right">MOTA↑</th><th align="right">IDSW↓</th><th align="right">Pair&#8209;F1↑</th><th align="right">GIDF1↑</th>
