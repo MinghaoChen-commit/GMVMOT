@@ -223,7 +223,7 @@ Detectors appear in order of increasing mean F1 across the three datasets. Each 
     <td align="left">UMPN&nbsp;[15]</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
     <td align="right">51.75</td><td align="right">57.66</td><td align="right">69.63</td><td align="right">2,414</td><td align="right">42.42</td><td align="right">40.81</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right"><ins>54.28</ins></td><td align="right"><ins>57.53</ins></td><td align="right"><ins>77.39</ins></td><td align="right"><ins>2,908</ins></td><td align="right"><ins>49.44</ins></td><td align="right"><ins>43.24</ins></td>
     <td align="right">79.37</td><td align="right">74.47</td><td align="right">97.34</td><td align="right">2,749</td><td align="right">54.30</td><td align="right">59.27</td>
   </tr>
   <tr>
@@ -251,7 +251,7 @@ Detectors appear in order of increasing mean F1 across the three datasets. Each 
     <td align="left"><strong>Ours&nbsp;(full&nbsp;model)</strong></td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
     <td align="right">54.82</td><td align="right">61.39</td><td align="right"><ins>71.61</ins></td><td align="right">2,410</td><td align="right">67.80</td><td align="right">52.96</td>
-    <td align="right">59.09</td><td align="right">62.24</td><td align="right">82.76</td><td align="right">2406.33</td><td align="right">75.02</td><td align="right">54.85</td>
+    <td align="right"><strong>59.09</strong></td><td align="right"><strong>62.24</strong></td><td align="right"><strong>82.76</strong></td><td align="right"><strong>2406.33</strong></td><td align="right"><strong>75.02</strong></td><td align="right"><strong>54.85</strong></td>
     <td align="right"><strong>84.97</strong></td><td align="right">80.37</td><td align="right"><strong>99.65</strong></td><td align="right"><ins>636</ins></td><td align="right"><strong>86.83</strong></td><td align="right"><strong>78.24</strong></td>
   </tr>
 </tbody>
@@ -264,6 +264,8 @@ Bold and underlined scores mark the best and second-best methods for each metric
 All methods using pretrained YOLO11m share the same detections and original confidence scores. GT provides 2D boxes without identities or cross-view correspondences.
 
 The ChatGPT 6.3 detections have no confidence scores. Trackers that require a score use 1.0. On MvMHAT, each set of boxes is reused for up to ten consecutive frames. On MultiviewX, GMT returned no tracks with this input, so all six scores are zero.
+
+On MvMHAT, UMPN and ReST use WILDTRACK weights and camera mappings estimated from matched identities in the MvMHAT training split.
 
 # Table III · 3D Tracking
 
