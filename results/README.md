@@ -300,7 +300,7 @@ SAM3 boxes are centered on the detected head points. The 3D matching threshold i
   </tr>
   <tr>
     <td align="left">OpenPTV&nbsp;[52]</td>
-    <td align="right">0.99</td><td align="right">0.87</td><td align="right"><strong>1.24</strong></td><td align="right">199</td><td align="right">3.58</td><td align="right">0.32</td><td align="right"><strong>73.32</strong></td><td align="right">174</td>
+    <td align="right">0.99</td><td align="right">0.87</td><td align="right"><ins>1.24</ins></td><td align="right">199</td><td align="right">3.58</td><td align="right">0.32</td><td align="right"><ins>73.32</ins></td><td align="right">174</td>
     <td align="right">2.42</td><td align="right">1.64</td><td align="right">−1.29</td><td align="right">564</td><td align="right">14.69</td><td align="right">0.46</td><td align="right">70.08</td><td align="right">433</td>
     <td align="right">7.14</td><td align="right">4.05</td><td align="right">40.44</td><td align="right">879</td><td align="right">48.20</td><td align="right">1.11</td><td align="right"><strong>99.93</strong></td><td align="right">474</td>
   </tr>
@@ -318,8 +318,8 @@ SAM3 boxes are centered on the detected head points. The 3D matching threshold i
   </tr>
   <tr>
     <td align="left">MyPTV&#8209;X<sup>*</sup></td>
-    <td align="right">3.29</td><td align="right">3.56</td><td align="right"><ins>−0.62</ins></td><td align="right">455</td><td align="right">10.82</td><td align="right">1.08</td><td align="right"><ins>72.87</ins></td><td align="right">572</td>
-    <td align="right">4.33</td><td align="right">6.15</td><td align="right"><strong>2.94</strong></td><td align="right">179</td><td align="right">10.22</td><td align="right">1.88</td><td align="right"><ins>72.99</ins></td><td align="right">218</td>
+    <td align="right">3.29</td><td align="right">3.56</td><td align="right">−0.62</td><td align="right">455</td><td align="right">10.82</td><td align="right">1.08</td><td align="right">72.87</td><td align="right">572</td>
+    <td align="right">4.33</td><td align="right">6.15</td><td align="right"><ins>2.94</ins></td><td align="right">179</td><td align="right">10.22</td><td align="right">1.88</td><td align="right"><ins>72.99</ins></td><td align="right">218</td>
     <td align="right">37.05</td><td align="right">28.92</td><td align="right">76.59</td><td align="right">167</td><td align="right">77.73</td><td align="right">17.84</td><td align="right"><ins>99.91</ins></td><td align="right">160</td>
   </tr>
   <tr>
@@ -335,9 +335,15 @@ SAM3 boxes are centered on the detected head points. The 3D matching threshold i
     <td align="right">25.31</td><td align="right">30.94</td><td align="right">32.77</td><td align="right">121</td><td align="right">34.44</td><td align="right">20.35</td><td align="right">97.23</td><td align="right">197</td>
   </tr>
   <tr>
+    <td align="left">proPTV<sup>*</sup></td>
+    <td align="right">3.61</td><td align="right">5.11</td><td align="right"><strong>2.14</strong></td><td align="right">96</td><td align="right">7.18</td><td align="right">1.92</td><td align="right"><strong>73.33</strong></td><td align="right">159</td>
+    <td align="right">11.81</td><td align="right">15.16</td><td align="right"><strong>4.92</strong></td><td align="right">96</td><td align="right">18.16</td><td align="right">7.78</td><td align="right">71.41</td><td align="right">178</td>
+    <td align="right">36.42</td><td align="right">28.41</td><td align="right">72.90</td><td align="right">202</td><td align="right">73.68</td><td align="right">18.77</td><td align="right">97.61</td><td align="right">188</td>
+  </tr>
+  <tr>
     <td align="left">Ours&nbsp;(no&nbsp;co&#8209;evolution)</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">23.74</td><td align="right">35.17</td><td align="right"><ins>2.30</ins></td><td align="right">60</td><td align="right">28.27</td><td align="right">20.37</td><td align="right"><strong>74.79</strong></td><td align="right">439.67</td>
+    <td align="right">23.74</td><td align="right">35.17</td><td align="right">2.30</td><td align="right">60</td><td align="right">28.27</td><td align="right">20.37</td><td align="right"><strong>74.79</strong></td><td align="right">439.67</td>
     <td align="right"><strong>86.68</strong></td><td align="right"><strong>94.15</strong></td><td align="right"><strong>88.85</strong></td><td align="right"><strong>0</strong></td><td align="right"><strong>86.43</strong></td><td align="right"><strong>86.92</strong></td><td align="right">95.36</td><td align="right">104</td>
   </tr>
   <tr>
@@ -348,6 +354,8 @@ SAM3 boxes are centered on the detected head points. The 3D matching threshold i
   </tr>
 </tbody>
 </table>
+
+For proPTV<sup>*</sup>, sequence 08 was used during development and is included in the four-sequence average.
 
 # Table IV · Multi-View Multi-Object Tracking Performance on GMVMOT
 
