@@ -441,8 +441,8 @@ Flydra<sup>*</sup> uses a six-camera reference rig with a depth approximation fo
   <tr>
     <td align="left"><sub>3D&#8209;ZeF&nbsp;[5]&nbsp;(ZeF&#8209;E95)</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>16.81</sub></td><td align="right"><sub>17.58</sub></td><td align="right"><sub>7.21</sub></td><td align="right"><sub><strong>10,242</strong></sub></td><td align="right"><sub>4.32</sub></td><td align="right"><sub>9.49</sub></td>
+    <td align="right"><sub>71.57</sub></td><td align="right"><sub>72.19</sub></td><td align="right"><sub><ins>73.71</ins></sub></td><td align="right"><sub><ins>68,222</ins></sub></td><td align="right"><sub>22.80</sub></td><td align="right"><sub>37.19</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>TrackFish3D&nbsp;[10]</sub></td>
@@ -453,20 +453,20 @@ Flydra<sup>*</sup> uses a six-camera reference rig with a depth approximation fo
   <tr>
     <td align="left"><sub>OpenPTV<sup>*</sup>&nbsp;[52]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>6.48</sub></td><td align="right"><sub>5.49</sub></td><td align="right"><sub>2.95</sub></td><td align="right"><sub><strong>49,124</strong></sub></td><td align="right"><sub>1.84</sub></td><td align="right"><sub>2.21</sub></td>
+    <td align="right"><sub>6.48</sub></td><td align="right"><sub>5.49</sub></td><td align="right"><sub>2.95</sub></td><td align="right"><sub><ins>49,124</ins></sub></td><td align="right"><sub>1.84</sub></td><td align="right"><sub>2.21</sub></td>
     <td align="right"><sub>8.63</sub></td><td align="right"><sub>7.53</sub></td><td align="right"><sub>3.47</sub></td><td align="right"><sub><strong>45,021</strong></sub></td><td align="right"><sub>2.17</sub></td><td align="right"><sub>3.00</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>Braid&nbsp;[53]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>14.63</sub></td><td align="right"><sub>15.23</sub></td><td align="right"><sub>8.15</sub></td><td align="right"><sub><ins>109,473</ins></sub></td><td align="right"><sub>13.73</sub></td><td align="right"><sub>12.23</sub></td>
-    <td align="right"><sub>19.34</sub></td><td align="right"><sub>20.02</sub></td><td align="right"><sub>12.56</sub></td><td align="right"><sub><ins>108,330</ins></sub></td><td align="right"><sub>19.99</sub></td><td align="right"><sub>18.30</sub></td>
+    <td align="right"><sub>14.63</sub></td><td align="right"><sub>15.23</sub></td><td align="right"><sub>8.15</sub></td><td align="right"><sub>109,473</sub></td><td align="right"><sub>13.73</sub></td><td align="right"><sub>12.23</sub></td>
+    <td align="right"><sub>19.34</sub></td><td align="right"><sub>20.02</sub></td><td align="right"><sub>12.56</sub></td><td align="right"><sub>108,330</sub></td><td align="right"><sub>19.99</sub></td><td align="right"><sub>18.30</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>Flydra<sup>*</sup>&nbsp;[54]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub>34.88</sub></td><td align="right"><sub>37.62</sub></td><td align="right"><sub>40.30</sub></td><td align="right"><sub>341,367</sub></td><td align="right"><sub><ins>37.56</ins></sub></td><td align="right"><sub>38.03</sub></td>
-    <td align="right"><sub>41.24</sub></td><td align="right"><sub>42.02</sub></td><td align="right"><sub><ins>45.82</ins></sub></td><td align="right"><sub>333,984</sub></td><td align="right"><sub>41.25</sub></td><td align="right"><sub>41.06</sub></td>
+    <td align="right"><sub>41.24</sub></td><td align="right"><sub>42.02</sub></td><td align="right"><sub>45.82</sub></td><td align="right"><sub>333,984</sub></td><td align="right"><sub>41.25</sub></td><td align="right"><sub>41.06</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>LabVisio&#8209;raw&nbsp;[55]</sub></td>

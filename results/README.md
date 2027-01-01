@@ -441,8 +441,8 @@ Flydra<sup>*</sup> uses a six-camera reference rig with a depth approximation fo
   <tr>
     <td align="left">3D&#8209;ZeF&nbsp;[5]&nbsp;(ZeF&#8209;E95)</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">16.81</td><td align="right">17.58</td><td align="right">7.21</td><td align="right"><strong>10,242</strong></td><td align="right">4.32</td><td align="right">9.49</td>
+    <td align="right">71.57</td><td align="right">72.19</td><td align="right"><ins>73.71</ins></td><td align="right"><ins>68,222</ins></td><td align="right">22.80</td><td align="right">37.19</td>
   </tr>
   <tr>
     <td align="left">TrackFish3D&nbsp;[10]</td>
@@ -453,20 +453,20 @@ Flydra<sup>*</sup> uses a six-camera reference rig with a depth approximation fo
   <tr>
     <td align="left">OpenPTV<sup>*</sup>&nbsp;[52]</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">6.48</td><td align="right">5.49</td><td align="right">2.95</td><td align="right"><strong>49,124</strong></td><td align="right">1.84</td><td align="right">2.21</td>
+    <td align="right">6.48</td><td align="right">5.49</td><td align="right">2.95</td><td align="right"><ins>49,124</ins></td><td align="right">1.84</td><td align="right">2.21</td>
     <td align="right">8.63</td><td align="right">7.53</td><td align="right">3.47</td><td align="right"><strong>45,021</strong></td><td align="right">2.17</td><td align="right">3.00</td>
   </tr>
   <tr>
     <td align="left">Braid&nbsp;[53]</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">14.63</td><td align="right">15.23</td><td align="right">8.15</td><td align="right"><ins>109,473</ins></td><td align="right">13.73</td><td align="right">12.23</td>
-    <td align="right">19.34</td><td align="right">20.02</td><td align="right">12.56</td><td align="right"><ins>108,330</ins></td><td align="right">19.99</td><td align="right">18.30</td>
+    <td align="right">14.63</td><td align="right">15.23</td><td align="right">8.15</td><td align="right">109,473</td><td align="right">13.73</td><td align="right">12.23</td>
+    <td align="right">19.34</td><td align="right">20.02</td><td align="right">12.56</td><td align="right">108,330</td><td align="right">19.99</td><td align="right">18.30</td>
   </tr>
   <tr>
     <td align="left">Flydra<sup>*</sup>&nbsp;[54]</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
     <td align="right">34.88</td><td align="right">37.62</td><td align="right">40.30</td><td align="right">341,367</td><td align="right"><ins>37.56</ins></td><td align="right">38.03</td>
-    <td align="right">41.24</td><td align="right">42.02</td><td align="right"><ins>45.82</ins></td><td align="right">333,984</td><td align="right">41.25</td><td align="right">41.06</td>
+    <td align="right">41.24</td><td align="right">42.02</td><td align="right">45.82</td><td align="right">333,984</td><td align="right">41.25</td><td align="right">41.06</td>
   </tr>
   <tr>
     <td align="left">LabVisio&#8209;raw&nbsp;[55]</td>
