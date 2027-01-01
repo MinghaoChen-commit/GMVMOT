@@ -1,24 +1,28 @@
 # GMVMOT test results
 
-Ours (2D) and Ours (3D) were evaluated on the same test segments of 448 six-view sequences across 67 scene categories. GT uses ground-truth boxes without identity labels. DET uses YOLO26m detections.
+Ours (2D) and Ours (3D) use the same test segments from 448 six-view sequences across 67 scene categories. The inputs are pretrained YOLO11m, fine-tuned YOLO26m and anonymous ground-truth boxes (GT). In the combined CSV files, `YOLO11m` identifies the pretrained detector and `DET` identifies YOLO26m.
 
 All scores are percentages except IDSW, which counts identity switches. Higher scores are better for ↑ and lower counts are better for ↓.
+
+[Table IV](README.md#table-iv--multi-view-multi-object-tracking-performance-on-gmvmot) · [YOLO11m test tracks](https://github.com/MinghaoChen-commit/GMVMOT/releases/download/gmvmot-iv2-ours-yolo11m-seed42/GMVMOT_pretrained_YOLO11m_Ours_42_test.zip) · [Validation tracks and full metrics](gmvmot-ours-yolo11m/)
 
 ## Overall results
 
 | Tracker | Input | HOTA ↑ | IDF1 ↑ | MOTA ↑ | IDSW ↓ | Pair-F1 ↑ | Global IDF1 ↑ |
 |---|---|---:|---:|---:|---:|---:|---:|
+| Ours (2D) | [YOLO11m](#2d-tracking-with-yolo11m) | 32.69 | 34.75 | 20.19 | 244,298 | 13.52 | 21.81 |
+| Ours (2D) | [YOLO26m](#2d-tracking-with-det) | 69.00 | 69.77 | 83.56 | 1,029,575 | 57.31 | 48.69 |
 | Ours (2D) | [GT](#2d-tracking-with-gt) | 85.80 | 82.19 | 96.55 | 660,329 | 67.75 | 62.22 |
-| Ours (2D) | [DET](#2d-tracking-with-det) | 69.00 | 69.77 | 83.56 | 1,029,575 | 57.31 | 48.69 |
+| Ours (3D) | [YOLO11m](#3d-tracking-with-yolo11m) | 31.11 | 35.22 | 17.42 | 285,316 | 21.39 | 25.07 |
+| Ours (3D) | [YOLO26m](#3d-tracking-with-det) | 76.11 | 83.58 | 81.10 | 415,958 | 86.58 | 79.22 |
 | Ours (3D) | [GT](#3d-tracking-with-gt) | 90.73 | 91.14 | 93.21 | 169,306 | 96.39 | 90.33 |
-| Ours (3D) | [DET](#3d-tracking-with-det) | 76.11 | 83.58 | 81.10 | 415,958 | 86.58 | 79.22 |
 
-Select a GT or DET link above to jump to the corresponding category table.
+Select an input above to jump to the corresponding category table.
 
 ### Complete CSV tables
 
-- [All 67 scene categories](categories.csv) · 268 rows across four settings
-- [All 448 sequences](sequences.csv) · 1,792 rows with inclusive test frame ranges and camera layout codes where available
+- [All 67 scene categories](categories.csv) · 402 rows across six settings
+- [All 448 sequences](sequences.csv) · 2,688 rows with inclusive test frame ranges and camera layout codes where available
 
 ### How scores are combined
 
@@ -317,5 +321,153 @@ HOTA and IDF1 are averaged across the six cameras in each sequence, then across 
 | M070 · Gibbons in the rainforest | 2 | 66.96 | 80.73 | 78.67 | 84 | 80.47 | 82.56 |
 | M071 · Marching band | 1 | 91.83 | 95.66 | 92.21 | 0 | 93.57 | 95.95 |
 | M072 · BMX bowl riding | 2 | 89.10 | 95.98 | 94.79 | 17 | 95.98 | 97.14 |
+
+[Back to overall results](#overall-results)
+
+## 2D tracking with YOLO11m
+
+| Scene category | Seqs. | HOTA ↑ | IDF1 ↑ | MOTA ↑ | IDSW ↓ | Pair-F1 ↑ | Global IDF1 ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| M001 · Tennis balls | 8 | 66.43 | 70.98 | 54.29 | 1,637 | 50.76 | 68.22 |
+| M002 · Billiards | 12 | 55.63 | 56.27 | 50.08 | 1,757 | 40.04 | 56.85 |
+| M003 · Balloon release | 11 | 5.28 | 5.21 | -8.15 | 251 | 0.00 | 3.69 |
+| M004 · Fish schools | 20 | 23.39 | 26.76 | 34.06 | 7,766 | 0.02 | 8.48 |
+| M005 · Bees at a hive | 10 | 9.90 | 13.22 | 9.84 | 6,548 | 2.67 | 9.85 |
+| M006 · Baggage claim | 11 | 56.98 | 58.60 | 67.20 | 2,419 | 4.82 | 20.54 |
+| M007 · Urban traffic | 32 | 41.11 | 44.99 | 12.91 | 4,416 | 1.26 | 11.62 |
+| M008 · Warehouse robots | 11 | 59.67 | 63.77 | 68.37 | 1,155 | 42.91 | 41.61 |
+| M009 · Falling leaves | 16 | 4.92 | 5.10 | -1.03 | 1,231 | 0.41 | 4.33 |
+| M010 · Balls in a wind tunnel | 9 | 23.78 | 25.78 | 13.92 | 7,583 | 0.48 | 5.88 |
+| M011 · Flocks of birds | 12 | 36.47 | 38.90 | 11.34 | 9,632 | 11.13 | 18.34 |
+| M012 · Ball exchange | 8 | 19.74 | 14.70 | 6.66 | 19,438 | 0.00 | 2.62 |
+| M013 · Underwater bubbles | 8 | 0.88 | 0.75 | -0.37 | 377 | 0.00 | 0.31 |
+| M014 · Jellyfish | 11 | 16.82 | 15.74 | 14.21 | 2,324 | 1.81 | 6.14 |
+| M015 · Dance rehearsal | 6 | 60.67 | 61.96 | 27.63 | 2,266 | 73.28 | 63.63 |
+| M016 · Short-track speed skating | 8 | 65.33 | 74.79 | 80.56 | 1,678 | 89.10 | 68.43 |
+| M017 · Pedestrians in open spaces | 24 | 35.11 | 37.57 | 19.64 | 18,753 | 14.95 | 24.21 |
+| M018 · Station crowds | 16 | 44.11 | 44.70 | 29.88 | 9,270 | 16.90 | 33.62 |
+| M019 · Basketball | 8 | 66.75 | 72.92 | 77.81 | 2,673 | 82.73 | 72.43 |
+| M020 · Volleyball | 8 | 74.46 | 78.26 | 84.00 | 2,497 | 85.98 | 69.95 |
+| M021 · Marbles in clear tubes | 3 | 9.19 | 11.17 | 8.93 | 1,380 | 0.25 | 5.01 |
+| M023 · Pinball | 8 | 0.02 | 0.00 | -3.56 | 0 | 0.00 | 0.00 |
+| M025 · Car racing | 16 | 47.23 | 53.41 | 47.61 | 3,358 | 8.35 | 30.84 |
+| M026 · Synchronized skating | 3 | 69.74 | 72.14 | 76.31 | 1,334 | 81.78 | 67.49 |
+| M027 · Kites on the coast | 3 | 44.96 | 42.42 | 38.14 | 470 | 0.00 | 15.18 |
+| M028 · Rotating pendulum array | 3 | 21.90 | 24.08 | 24.39 | 451 | 0.00 | 10.72 |
+| M029 · Riverside skating | 3 | 43.05 | 38.52 | 53.09 | 2,004 | 68.71 | 39.16 |
+| M030 · Coastal cycling | 3 | 27.00 | 34.41 | -22.93 | 1,872 | 4.60 | 15.87 |
+| M031 · Seaside Ferris wheel | 3 | 1.90 | 1.91 | -14.78 | 153 | 0.01 | 2.08 |
+| M032 · Raindrops on glass | 4 | 0.38 | 0.06 | -0.84 | 7 | 0.00 | 0.07 |
+| M033 · Carousel | 3 | 1.36 | 1.58 | -0.86 | 69 | 0.00 | 1.13 |
+| M034 · Penguins coming ashore | 3 | 49.67 | 53.10 | 55.66 | 1,104 | 18.72 | 36.08 |
+| M035 · Hot air balloons | 3 | 45.85 | 49.93 | 28.58 | 268 | 0.00 | 15.34 |
+| M036 · Floating balls | 4 | 30.25 | 31.91 | 26.92 | 1,529 | 16.04 | 32.83 |
+| M037 · Lottery draw | 8 | 6.03 | 5.11 | 4.14 | 62,059 | 0.76 | 1.49 |
+| M038 · Surfing | 8 | 32.76 | 32.06 | 8.12 | 8,582 | 14.28 | 11.72 |
+| M039 · Automated foosball | 8 | 14.53 | 14.63 | 13.73 | 12,905 | 11.85 | 11.37 |
+| M040 · Shopping street crowds | 10 | 30.81 | 29.75 | 17.13 | 15,104 | 9.55 | 16.45 |
+| M041 · Stadium exit | 5 | 16.46 | 13.64 | 5.04 | 580 | 1.63 | 8.77 |
+| M042 · Football | 8 | 53.96 | 62.15 | 53.73 | 3,660 | 47.29 | 50.37 |
+| M043 · Aerobatic formation | 8 | 75.96 | 79.15 | 79.32 | 2,016 | 0.00 | 19.42 |
+| M044 · Sailing regatta | 8 | 26.55 | 27.94 | 22.78 | 4,916 | 5.98 | 20.54 |
+| M045 · Wildebeest river crossing | 6 | 18.07 | 19.27 | 13.98 | 2,680 | 0.68 | 13.73 |
+| M046 · Drone formation | 11 | 3.30 | 4.22 | 0.65 | 1,438 | 0.00 | 2.91 |
+| M047 · Sheep herding | 8 | 34.92 | 39.36 | 26.45 | 4,306 | 13.28 | 29.65 |
+| M048 · Wingsuit flight | 8 | 63.12 | 69.38 | 71.11 | 473 | 0.00 | 21.25 |
+| M049 · Cells in solution | 2 | 35.97 | 37.52 | 27.51 | 266 | 1.03 | 13.85 |
+| M050 · Fireworks | 2 | 0.00 | 0.00 | -0.24 | 0 | 0.00 | 0.00 |
+| M051 · Trail runners crossing a stream | 2 | 21.80 | 22.62 | 17.92 | 2,457 | 0.56 | 14.36 |
+| M052 · Bumper cars | 2 | 8.05 | 8.67 | -5.94 | 154 | 0.89 | 6.26 |
+| M053 · Canoe slalom | 2 | 6.19 | 5.70 | -20.91 | 210 | 0.20 | 3.46 |
+| M054 · Indoor swimming relay | 2 | 0.91 | 0.76 | -21.02 | 16 | 0.00 | 0.52 |
+| M055 · Speed climbing relay | 2 | 44.89 | 47.90 | 42.08 | 363 | 49.14 | 53.32 |
+| M056 · Dog agility | 2 | 20.73 | 21.95 | -16.29 | 662 | 35.99 | 21.21 |
+| M057 · Flying trapeze | 2 | 6.54 | 7.53 | -35.84 | 188 | 0.00 | 3.62 |
+| M058 · Underwater rugby | 2 | 23.12 | 26.66 | 21.25 | 692 | 0.08 | 10.71 |
+| M059 · Freeski big air | 2 | 22.60 | 23.92 | -19.40 | 633 | 3.15 | 9.60 |
+| M061 · Shipwreck diving | 2 | 5.85 | 5.78 | -4.14 | 50 | 0.00 | 3.24 |
+| M062 · Aerial disc relay | 2 | 37.77 | 36.25 | 3.62 | 376 | 0.51 | 14.10 |
+| M063 · Group skydiving | 2 | 28.88 | 28.31 | -61.49 | 79 | 0.00 | 12.46 |
+| M064 · Stunt motorcycles | 2 | 6.20 | 8.36 | 7.48 | 204 | 0.00 | 3.86 |
+| M065 · Tug of war | 2 | 49.13 | 56.27 | 38.73 | 135 | 52.06 | 61.44 |
+| M068 · Binary star slingshot | 2 | 6.01 | 6.15 | 3.61 | 299 | 0.22 | 5.21 |
+| M069 · Magnetic bead chains | 2 | 2.64 | 2.91 | 0.86 | 104 | 0.00 | 1.74 |
+| M070 · Gibbons in the rainforest | 2 | 2.59 | 2.86 | -9.73 | 58 | 0.00 | 1.45 |
+| M071 · Marching band | 1 | 63.22 | 74.22 | 69.43 | 72 | 73.87 | 77.42 |
+| M072 · BMX bowl riding | 2 | 16.96 | 16.19 | -82.80 | 891 | 18.84 | 10.64 |
+
+[Back to overall results](#overall-results)
+
+## 3D tracking with YOLO11m
+
+| Scene category | Seqs. | HOTA ↑ | IDF1 ↑ | MOTA ↑ | IDSW ↓ | Pair-F1 ↑ | Global IDF1 ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| M001 · Tennis balls | 8 | 62.69 | 66.56 | 49.48 | 5,811 | 51.17 | 63.12 |
+| M002 · Billiards | 12 | 53.18 | 53.66 | 46.49 | 2,693 | 50.46 | 59.04 |
+| M003 · Balloon release | 11 | 2.57 | 2.50 | -4.37 | 293 | 0.28 | 1.17 |
+| M004 · Fish schools | 20 | 22.65 | 28.05 | 30.75 | 10,542 | 34.31 | 37.49 |
+| M005 · Bees at a hive | 10 | 8.50 | 11.59 | 7.00 | 4,908 | 6.59 | 10.60 |
+| M006 · Baggage claim | 11 | 64.13 | 71.42 | 65.97 | 599 | 68.42 | 65.58 |
+| M007 · Urban traffic | 32 | 38.32 | 44.02 | 13.53 | 3,073 | 17.99 | 24.58 |
+| M008 · Warehouse robots | 11 | 55.83 | 62.27 | 58.51 | 769 | 63.34 | 57.73 |
+| M009 · Falling leaves | 16 | 2.52 | 2.60 | -0.14 | 2,127 | 0.68 | 2.10 |
+| M010 · Balls in a wind tunnel | 9 | 30.77 | 36.12 | 13.24 | 8,053 | 18.01 | 19.93 |
+| M011 · Flocks of birds | 12 | 45.67 | 54.23 | 25.32 | 4,977 | 42.43 | 41.15 |
+| M012 · Ball exchange | 8 | 30.86 | 27.33 | 28.00 | 9,981 | 66.84 | 18.79 |
+| M013 · Underwater bubbles | 8 | 0.95 | 0.95 | 0.06 | 181 | 0.18 | 0.54 |
+| M014 · Jellyfish | 11 | 20.89 | 24.03 | 14.65 | 849 | 26.34 | 25.74 |
+| M015 · Dance rehearsal | 6 | 57.01 | 61.80 | 40.06 | 1,990 | 69.40 | 63.54 |
+| M016 · Short-track speed skating | 8 | 67.00 | 82.05 | 81.88 | 412 | 88.92 | 77.38 |
+| M017 · Pedestrians in open spaces | 24 | 25.23 | 27.51 | 13.73 | 40,085 | 12.55 | 16.07 |
+| M018 · Station crowds | 16 | 25.73 | 25.88 | 16.83 | 38,763 | 10.49 | 15.10 |
+| M019 · Basketball | 8 | 65.46 | 76.97 | 75.50 | 1,532 | 81.03 | 77.47 |
+| M020 · Volleyball | 8 | 79.66 | 88.98 | 84.14 | 1,289 | 89.12 | 88.06 |
+| M021 · Marbles in clear tubes | 3 | 11.80 | 14.73 | 9.00 | 1,527 | 7.48 | 11.93 |
+| M023 · Pinball | 8 | 0.01 | 0.00 | -0.73 | 0 | 0.00 | 0.00 |
+| M025 · Car racing | 16 | 38.51 | 46.96 | 37.29 | 2,071 | 32.81 | 50.10 |
+| M026 · Synchronized skating | 3 | 73.46 | 80.51 | 79.01 | 348 | 85.13 | 76.95 |
+| M027 · Kites on the coast | 3 | 53.23 | 57.60 | 52.48 | 237 | 64.03 | 70.67 |
+| M028 · Rotating pendulum array | 3 | 26.52 | 33.13 | 28.03 | 407 | 22.43 | 40.92 |
+| M029 · Riverside skating | 3 | 61.40 | 71.77 | 62.83 | 359 | 76.43 | 76.40 |
+| M030 · Coastal cycling | 3 | 30.50 | 42.08 | -1.83 | 2,866 | 27.23 | 37.91 |
+| M031 · Seaside Ferris wheel | 3 | 0.80 | 0.75 | -5.04 | 425 | 0.19 | 0.83 |
+| M032 · Raindrops on glass | 4 | 0.15 | 0.00 | -0.34 | 0 | 0.00 | 0.00 |
+| M033 · Carousel | 3 | 0.90 | 1.08 | -0.66 | 267 | 0.05 | 0.59 |
+| M034 · Penguins coming ashore | 3 | 57.21 | 69.31 | 57.51 | 341 | 54.64 | 72.92 |
+| M035 · Hot air balloons | 3 | 34.24 | 40.48 | 24.70 | 1,191 | 30.58 | 39.50 |
+| M036 · Floating balls | 4 | 30.22 | 34.03 | 23.86 | 1,533 | 17.81 | 37.89 |
+| M037 · Lottery draw | 8 | 6.68 | 6.66 | 8.97 | 44,397 | 16.84 | 4.25 |
+| M038 · Surfing | 8 | 47.73 | 55.35 | 27.93 | 1,527 | 41.81 | 48.53 |
+| M039 · Automated foosball | 8 | 13.77 | 15.27 | 13.12 | 9,026 | 11.87 | 12.34 |
+| M040 · Shopping street crowds | 10 | 19.14 | 18.76 | 10.79 | 30,162 | 6.92 | 9.17 |
+| M041 · Stadium exit | 5 | 9.52 | 6.57 | 3.11 | 2,513 | 1.40 | 4.32 |
+| M042 · Football | 8 | 54.60 | 66.78 | 48.69 | 1,591 | 49.60 | 61.03 |
+| M043 · Aerobatic formation | 8 | 74.81 | 83.08 | 75.78 | 1,500 | 80.12 | 80.39 |
+| M044 · Sailing regatta | 8 | 17.60 | 19.63 | 14.28 | 7,247 | 9.47 | 17.47 |
+| M045 · Wildebeest river crossing | 6 | 11.31 | 12.09 | 8.81 | 8,154 | 6.12 | 12.19 |
+| M046 · Drone formation | 11 | 1.13 | 1.28 | 0.12 | 2,433 | 0.32 | 1.14 |
+| M047 · Sheep herding | 8 | 26.20 | 30.89 | 19.50 | 13,816 | 12.31 | 21.55 |
+| M048 · Wingsuit flight | 8 | 59.18 | 66.79 | 63.26 | 2,799 | 71.42 | 69.80 |
+| M049 · Cells in solution | 2 | 26.98 | 31.41 | 20.14 | 146 | 18.51 | 30.79 |
+| M050 · Fireworks | 2 | 0.00 | 0.00 | -0.15 | 0 | 0.00 | 0.00 |
+| M051 · Trail runners crossing a stream | 2 | 19.27 | 23.85 | 15.40 | 3,332 | 12.30 | 24.83 |
+| M052 · Bumper cars | 2 | 6.79 | 7.07 | -4.31 | 365 | 1.97 | 6.97 |
+| M053 · Canoe slalom | 2 | 4.15 | 3.61 | -12.80 | 366 | 0.94 | 2.83 |
+| M054 · Indoor swimming relay | 2 | 0.43 | 0.46 | -8.22 | 40 | 0.01 | 0.37 |
+| M055 · Speed climbing relay | 2 | 47.78 | 53.24 | 45.05 | 76 | 54.52 | 61.56 |
+| M056 · Dog agility | 2 | 30.95 | 39.47 | 23.05 | 426 | 39.04 | 43.63 |
+| M057 · Flying trapeze | 2 | 7.92 | 10.64 | -8.15 | 250 | 6.68 | 11.20 |
+| M058 · Underwater rugby | 2 | 14.29 | 16.62 | 16.57 | 2,246 | 14.18 | 14.86 |
+| M059 · Freeski big air | 2 | 32.15 | 37.03 | 4.01 | 299 | 26.06 | 42.25 |
+| M061 · Shipwreck diving | 2 | 5.28 | 4.77 | 1.17 | 85 | 1.41 | 3.83 |
+| M062 · Aerial disc relay | 2 | 48.97 | 53.89 | 29.71 | 238 | 50.02 | 57.31 |
+| M063 · Group skydiving | 2 | 24.33 | 24.15 | -24.86 | 309 | 13.59 | 23.08 |
+| M064 · Stunt motorcycles | 2 | 6.39 | 9.29 | 7.27 | 127 | 6.81 | 9.93 |
+| M065 · Tug of war | 2 | 42.24 | 53.53 | 39.61 | 270 | 42.02 | 57.68 |
+| M068 · Binary star slingshot | 2 | 4.20 | 4.11 | 1.56 | 352 | 1.51 | 4.18 |
+| M069 · Magnetic bead chains | 2 | 1.10 | 1.14 | 0.23 | 150 | 0.13 | 0.68 |
+| M070 · Gibbons in the rainforest | 2 | 1.70 | 1.90 | -2.90 | 108 | 0.43 | 1.31 |
+| M071 · Marching band | 1 | 64.88 | 79.95 | 71.96 | 12 | 71.57 | 83.86 |
+| M072 · BMX bowl riding | 2 | 27.34 | 32.64 | -38.51 | 455 | 32.32 | 30.66 |
 
 [Back to overall results](#overall-results)

@@ -363,36 +363,43 @@ For proPTV<sup>*</sup>, sequence 08 was used during development and is included 
 
 # Table IV · Multi-View Multi-Object Tracking Performance on GMVMOT
 
-For CrossMOT, GMT and LabVisio-raw, the test split covers the last 30% of each of the 448 sequences. This gives 108,870 synchronized time steps across six cameras (653,220 frames) per input. The shared detector uses an input size of 960 and a confidence threshold of 0.25.
+The IV.2 test split covers the last 30% of each of 448 sequences, with 108,870 synchronized time steps across six cameras (653,220 camera frames). Detection inputs are ordered by box F1 at IoU ≥ 0.50, followed by anonymous ground-truth boxes. Both detectors use image size 960 and a confidence threshold of 0.25.
 
-Ours uses seed 42 and the last 30% of each sequence for testing. Both 3D variants use the same inference pipeline and shared YOLO26m detections for DET.
+Ours uses seed 42. The 2D and 3D full models share the same [pretrained YOLO11m detections](../detections/gmvmot-yolo11m/). Both 3D variants use the same inference pipeline for the official DET1 input, the [fine-tuned YOLO26m detections](../detections/gmvmot-yolo26m/).
+
+[YOLO11m tracks and metrics](gmvmot-ours-yolo11m/) · [Test ZIP](https://github.com/MinghaoChen-commit/GMVMOT/releases/download/gmvmot-iv2-ours-yolo11m-seed42/GMVMOT_pretrained_YOLO11m_Ours_42_test.zip) · [Validation ZIP](https://github.com/MinghaoChen-commit/GMVMOT/releases/download/gmvmot-iv2-ours-yolo11m-seed42/GMVMOT_pretrained_YOLO11m_Ours_42_val.zip) · [Results by category and sequence](gmvmot.md)
 
 <table>
 <thead>
   <tr>
     <th rowspan="2" align="left">Method</th>
-    <th colspan="6" align="center">Anonymous ground-truth boxes (GT)</th>
-    <th colspan="6" align="center">Shared detections (DET) · Fine-tuned YOLO26m<br><sub>Box F1 94.17% at IoU ≥ 0.50</sub></th>
+    <th colspan="6" align="center">Pretrained YOLO11m · Box F1 41.96%</th>
+    <th colspan="6" align="center">Fine-tuned YOLO26m · Box F1 94.17%</th>
+    <th colspan="6" align="center">Ground-truth boxes (GT)</th>
   </tr>
   <tr>
+    <th align="right"><sub>HOTA↑</sub></th><th align="right"><sub>IDF1↑</sub></th><th align="right"><sub>MOTA↑</sub></th><th align="right"><sub>IDSW↓</sub></th><th align="right"><sub>Pair&#8209;F1↑</sub></th><th align="right"><sub>GIDF1↑</sub></th>
     <th align="right"><sub>HOTA↑</sub></th><th align="right"><sub>IDF1↑</sub></th><th align="right"><sub>MOTA↑</sub></th><th align="right"><sub>IDSW↓</sub></th><th align="right"><sub>Pair&#8209;F1↑</sub></th><th align="right"><sub>GIDF1↑</sub></th>
     <th align="right"><sub>HOTA↑</sub></th><th align="right"><sub>IDF1↑</sub></th><th align="right"><sub>MOTA↑</sub></th><th align="right"><sub>IDSW↓</sub></th><th align="right"><sub>Pair&#8209;F1↑</sub></th><th align="right"><sub>GIDF1↑</sub></th>
   </tr>
 </thead>
 <tbody>
-  <tr><th colspan="13" align="left">(a) 2D tracking methods</th></tr>
+  <tr><th colspan="19" align="left">(a) 2D tracking methods</th></tr>
   <tr>
     <td align="left"><sub>CrossMOT&nbsp;[36]</sub></td>
-    <td align="right"><sub>73.90</sub></td><td align="right"><sub>80.34</sub></td><td align="right"><sub>90.69</sub></td><td align="right"><sub>345,913</sub></td><td align="right"><sub>0.195</sub></td><td align="right"><sub>20.02</sub></td>
-    <td align="right"><sub>62.23</sub></td><td align="right"><sub>69.40</sub></td><td align="right"><sub>79.02</sub></td><td align="right"><sub>523,091</sub></td><td align="right"><sub>0.135</sub></td><td align="right"><sub>17.39</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub><ins>62.23</ins></sub></td><td align="right"><sub><ins>69.40</ins></sub></td><td align="right"><sub><ins>79.02</ins></sub></td><td align="right"><sub><ins>523,091</ins></sub></td><td align="right"><sub>0.135</sub></td><td align="right"><sub><ins>17.39</ins></sub></td>
+    <td align="right"><sub><ins>73.90</ins></sub></td><td align="right"><sub><ins>80.34</ins></sub></td><td align="right"><sub><ins>90.69</ins></sub></td><td align="right"><sub><ins>345,913</ins></sub></td><td align="right"><sub>0.195</sub></td><td align="right"><sub><ins>20.02</ins></sub></td>
   </tr>
   <tr>
     <td align="left"><sub>GMT&nbsp;[14]</sub></td>
-    <td align="right"><sub>14.64</sub></td><td align="right"><sub>12.69</sub></td><td align="right"><sub>5.65</sub></td><td align="right"><sub>152,439</sub></td><td align="right"><sub>2.07</sub></td><td align="right"><sub>3.18</sub></td>
-    <td align="right"><sub>13.63</sub></td><td align="right"><sub>12.07</sub></td><td align="right"><sub>5.82</sub></td><td align="right"><sub>228,605</sub></td><td align="right"><sub>2.06</sub></td><td align="right"><sub>3.07</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>13.63</sub></td><td align="right"><sub>12.07</sub></td><td align="right"><sub>5.82</sub></td><td align="right"><sub><strong>228,605</strong></sub></td><td align="right"><sub><ins>2.06</ins></sub></td><td align="right"><sub>3.07</sub></td>
+    <td align="right"><sub>14.64</sub></td><td align="right"><sub>12.69</sub></td><td align="right"><sub>5.65</sub></td><td align="right"><sub><strong>152,439</strong></sub></td><td align="right"><sub><ins>2.07</ins></sub></td><td align="right"><sub>3.18</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>MvMHAT&nbsp;[4]</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
   </tr>
@@ -400,9 +407,11 @@ Ours uses seed 42 and the last 30% of each sequence for testing. Both 3D variant
     <td align="left"><sub>MvMHAT++&nbsp;[13]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>UMPN&nbsp;[15]</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
   </tr>
@@ -410,20 +419,24 @@ Ours uses seed 42 and the last 30% of each sequence for testing. Both 3D variant
     <td align="left"><sub>ReST&nbsp;[7]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>Ours&nbsp;(no&nbsp;co&#8209;evolution)</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
   </tr>
   <tr>
     <td align="left"><sub><strong>Ours&nbsp;(full&nbsp;model)</strong></sub></td>
-    <td align="right"><sub>85.80</sub></td><td align="right"><sub>82.19</sub></td><td align="right"><sub>96.55</sub></td><td align="right"><sub>660,329</sub></td><td align="right"><sub>67.75</sub></td><td align="right"><sub>62.22</sub></td>
-    <td align="right"><sub>69.00</sub></td><td align="right"><sub>69.77</sub></td><td align="right"><sub>83.56</sub></td><td align="right"><sub>1,029,575</sub></td><td align="right"><sub>57.31</sub></td><td align="right"><sub>48.69</sub></td>
+    <td align="right"><sub>32.69</sub></td><td align="right"><sub>34.75</sub></td><td align="right"><sub>20.19</sub></td><td align="right"><sub>244,298</sub></td><td align="right"><sub>13.52</sub></td><td align="right"><sub>21.81</sub></td>
+    <td align="right"><sub><strong>69.00</strong></sub></td><td align="right"><sub><strong>69.77</strong></sub></td><td align="right"><sub><strong>83.56</strong></sub></td><td align="right"><sub>1,029,575</sub></td><td align="right"><sub><strong>57.31</strong></sub></td><td align="right"><sub><strong>48.69</strong></sub></td>
+    <td align="right"><sub><strong>85.80</strong></sub></td><td align="right"><sub><strong>82.19</strong></sub></td><td align="right"><sub><strong>96.55</strong></sub></td><td align="right"><sub>660,329</sub></td><td align="right"><sub><strong>67.75</strong></sub></td><td align="right"><sub><strong>62.22</strong></sub></td>
   </tr>
-  <tr><th colspan="13" align="left">(b) 3D tracking methods</th></tr>
+  <tr><th colspan="19" align="left">(b) 3D tracking methods</th></tr>
   <tr>
     <td align="left"><sub>3D&#8209;ZeF&nbsp;[5]&nbsp;(ZeF&#8209;E95)</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
   </tr>
@@ -431,9 +444,11 @@ Ours uses seed 42 and the last 30% of each sequence for testing. Both 3D variant
     <td align="left"><sub>TrackFish3D&nbsp;[10]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>OpenPTV&nbsp;[52]</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
   </tr>
@@ -441,26 +456,33 @@ Ours uses seed 42 and the last 30% of each sequence for testing. Both 3D variant
     <td align="left"><sub>Braid&nbsp;[53]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>Flydra&nbsp;[54]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>LabVisio&#8209;raw&nbsp;[55]</sub></td>
-    <td align="right"><sub>38.58</sub></td><td align="right"><sub>38.53</sub></td><td align="right"><sub>26.81</sub></td><td align="right"><sub>337,285</sub></td><td align="right"><sub>35.39</sub></td><td align="right"><sub>28.66</sub></td>
-    <td align="right"><sub>34.64</sub></td><td align="right"><sub>36.69</sub></td><td align="right"><sub>24.22</sub></td><td align="right"><sub>297,095</sub></td><td align="right"><sub>31.82</sub></td><td align="right"><sub>26.59</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>34.64</sub></td><td align="right"><sub>36.69</sub></td><td align="right"><sub>24.22</sub></td><td align="right"><sub><strong>297,095</strong></sub></td><td align="right"><sub><ins>31.82</ins></sub></td><td align="right"><sub>26.59</sub></td>
+    <td align="right"><sub>38.58</sub></td><td align="right"><sub>38.53</sub></td><td align="right"><sub><ins>26.81</ins></sub></td><td align="right"><sub>337,285</sub></td><td align="right"><sub>35.39</sub></td><td align="right"><sub>28.66</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>Ours&nbsp;(no&nbsp;co&#8209;evolution)</sub></td>
-    <td align="right"><sub>90.75</sub></td><td align="right"><sub>91.16</sub></td><td align="right"><sub>93.21</sub></td><td align="right"><sub>168,470</sub></td><td align="right"><sub>96.40</sub></td><td align="right"><sub>90.36</sub></td>
-    <td align="right"><sub>76.10</sub></td><td align="right"><sub>83.57</sub></td><td align="right"><sub>81.08</sub></td><td align="right"><sub>416,890</sub></td><td align="right"><sub>86.58</sub></td><td align="right"><sub>79.18</sub></td>
+    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub><ins>76.10</ins></sub></td><td align="right"><sub><ins>83.57</ins></sub></td><td align="right"><sub><ins>81.08</ins></sub></td><td align="right"><sub>416,890</sub></td><td align="right"><sub><strong>86.58</strong></sub></td><td align="right"><sub><ins>79.18</ins></sub></td>
+    <td align="right"><sub><strong>90.75</strong></sub></td><td align="right"><sub><strong>91.16</strong></sub></td><td align="right"><sub><strong>93.21</strong></sub></td><td align="right"><sub><strong>168,470</strong></sub></td><td align="right"><sub><strong>96.40</strong></sub></td><td align="right"><sub><strong>90.36</strong></sub></td>
   </tr>
   <tr>
     <td align="left"><sub><strong>Ours&nbsp;(full&nbsp;model)</strong></sub></td>
-    <td align="right"><sub>90.73</sub></td><td align="right"><sub>91.14</sub></td><td align="right"><sub>93.21</sub></td><td align="right"><sub>169,306</sub></td><td align="right"><sub>96.39</sub></td><td align="right"><sub>90.33</sub></td>
-    <td align="right"><sub>76.11</sub></td><td align="right"><sub>83.58</sub></td><td align="right"><sub>81.10</sub></td><td align="right"><sub>415,958</sub></td><td align="right"><sub>86.58</sub></td><td align="right"><sub>79.22</sub></td>
+    <td align="right"><sub>31.11</sub></td><td align="right"><sub>35.22</sub></td><td align="right"><sub>17.42</sub></td><td align="right"><sub>285,316</sub></td><td align="right"><sub>21.39</sub></td><td align="right"><sub>25.07</sub></td>
+    <td align="right"><sub><strong>76.11</strong></sub></td><td align="right"><sub><strong>83.58</strong></sub></td><td align="right"><sub><strong>81.10</strong></sub></td><td align="right"><sub><ins>415,958</ins></sub></td><td align="right"><sub><strong>86.58</strong></sub></td><td align="right"><sub><strong>79.22</strong></sub></td>
+    <td align="right"><sub><ins>90.73</ins></sub></td><td align="right"><sub><ins>91.14</ins></sub></td><td align="right"><sub><strong>93.21</strong></sub></td><td align="right"><sub><ins>169,306</ins></sub></td><td align="right"><sub><ins>96.39</ins></sub></td><td align="right"><sub><ins>90.33</ins></sub></td>
   </tr>
 </tbody>
 </table>
+
+Scores are percentages except IDSW, which counts identity switches. GIDF1 denotes global IDF1. Bold and underlined values indicate the best and second-best scores within each input and tracking section where multiple methods have results. A dash (—) marks an unreported score.

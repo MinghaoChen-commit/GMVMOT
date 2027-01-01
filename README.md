@@ -4,6 +4,17 @@ General Multi-View Multi-Object Tracking
 
 [Project page](https://minghaochen-commit.github.io/GMVMOT/) · [Tables II–IV · 2D and 3D tracking](results/README.md) · [GMVMOT test results](results/gmvmot.md)
 
+## GMVMOT · Ours with pretrained YOLO11m
+
+[Table IV](results/README.md#table-iv--multi-view-multi-object-tracking-performance-on-gmvmot) · [Test tracks](https://github.com/MinghaoChen-commit/GMVMOT/releases/download/gmvmot-iv2-ours-yolo11m-seed42/GMVMOT_pretrained_YOLO11m_Ours_42_test.zip) · [Validation tracks](https://github.com/MinghaoChen-commit/GMVMOT/releases/download/gmvmot-iv2-ours-yolo11m-seed42/GMVMOT_pretrained_YOLO11m_Ours_42_val.zip) · [Metrics and file format](results/gmvmot-ours-yolo11m/)
+
+Both full models use the same YOLO11m detections (box F1 41.96%) and tracking seed 42. The table reports IV.2 test results across all 448 sequences. IDSW counts identity switches. All other scores are percentages.
+
+| Method | HOTA ↑ | IDF1 ↑ | MOTA ↑ | IDSW ↓ | Pair-F1 ↑ | GIDF1 ↑ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ours (2D) | 32.69 | 34.75 | 20.19 | 244,298 | 13.52 | 21.81 |
+| Ours (3D) | 31.11 | 35.22 | 17.42 | 285,316 | 21.39 | 25.07 |
+
 ## Shared detections
 
 | Detector | Test data | Predictions |
