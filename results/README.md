@@ -369,6 +369,10 @@ Ours uses seed 42. The 2D and 3D full models share the same [pretrained YOLO11m 
 
 [YOLO11m tracks and metrics](gmvmot-ours-yolo11m/) · [Test ZIP](https://github.com/MinghaoChen-commit/GMVMOT/releases/download/gmvmot-iv2-ours-yolo11m-seed42/GMVMOT_pretrained_YOLO11m_Ours_42_test.zip) · [Validation ZIP](https://github.com/MinghaoChen-commit/GMVMOT/releases/download/gmvmot-iv2-ours-yolo11m-seed42/GMVMOT_pretrained_YOLO11m_Ours_42_val.zip) · [Results by category and sequence](gmvmot.md)
 
+OpenPTV<sup>*</sup> uses three stereo pairs. After validation, only YOLO26m test sequence S0076 used the OpenPTV Python forward tracker to link native stereo reconstructions. GT results are unchanged.
+
+Flydra<sup>*</sup> uses a six-camera reference rig with a depth approximation for camera translation. After validation, only YOLO26m test sequences S0317 and S0365 were reprocessed as continuous streams with the same Kalman model. GT results are unchanged.
+
 <table>
 <thead>
   <tr>
@@ -447,34 +451,34 @@ Ours uses seed 42. The 2D and 3D full models share the same [pretrained YOLO11m 
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
   </tr>
   <tr>
-    <td align="left">OpenPTV&nbsp;[52]</td>
+    <td align="left">OpenPTV<sup>*</sup>&nbsp;[52]</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">6.48</td><td align="right">5.49</td><td align="right">2.95</td><td align="right"><strong>49,124</strong></td><td align="right">1.84</td><td align="right">2.21</td>
+    <td align="right">8.63</td><td align="right">7.53</td><td align="right">3.47</td><td align="right"><strong>45,021</strong></td><td align="right">2.17</td><td align="right">3.00</td>
   </tr>
   <tr>
     <td align="left">Braid&nbsp;[53]</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">14.63</td><td align="right">15.23</td><td align="right">8.15</td><td align="right"><strong>109,473</strong></td><td align="right">13.73</td><td align="right">12.23</td>
-    <td align="right">19.34</td><td align="right">20.02</td><td align="right">12.56</td><td align="right"><strong>108,330</strong></td><td align="right">19.99</td><td align="right">18.30</td>
+    <td align="right">14.63</td><td align="right">15.23</td><td align="right">8.15</td><td align="right"><ins>109,473</ins></td><td align="right">13.73</td><td align="right">12.23</td>
+    <td align="right">19.34</td><td align="right">20.02</td><td align="right">12.56</td><td align="right"><ins>108,330</ins></td><td align="right">19.99</td><td align="right">18.30</td>
   </tr>
   <tr>
-    <td align="left">Flydra&nbsp;[54]</td>
+    <td align="left">Flydra<sup>*</sup>&nbsp;[54]</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">34.88</td><td align="right">37.62</td><td align="right">40.30</td><td align="right">341,367</td><td align="right"><ins>37.56</ins></td><td align="right">38.03</td>
+    <td align="right">41.24</td><td align="right">42.02</td><td align="right"><ins>45.82</ins></td><td align="right">333,984</td><td align="right">41.25</td><td align="right">41.06</td>
   </tr>
   <tr>
     <td align="left">LabVisio&#8209;raw&nbsp;[55]</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">34.64</td><td align="right">36.69</td><td align="right">24.22</td><td align="right"><ins>297,095</ins></td><td align="right"><ins>31.82</ins></td><td align="right">26.59</td>
-    <td align="right">38.58</td><td align="right">38.53</td><td align="right"><ins>26.81</ins></td><td align="right">337,285</td><td align="right">35.39</td><td align="right">28.66</td>
+    <td align="right">34.64</td><td align="right">36.69</td><td align="right">24.22</td><td align="right">297,095</td><td align="right">31.82</td><td align="right">26.59</td>
+    <td align="right">38.58</td><td align="right">38.53</td><td align="right">26.81</td><td align="right">337,285</td><td align="right">35.39</td><td align="right">28.66</td>
   </tr>
   <tr>
     <td align="left">Ours&nbsp;(no&nbsp;co&#8209;evolution)</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
     <td align="right"><ins>76.10</ins></td><td align="right"><ins>83.57</ins></td><td align="right"><ins>81.08</ins></td><td align="right">416,890</td><td align="right"><strong>86.58</strong></td><td align="right"><ins>79.18</ins></td>
-    <td align="right"><strong>90.75</strong></td><td align="right"><strong>91.16</strong></td><td align="right"><strong>93.21</strong></td><td align="right"><ins>168,470</ins></td><td align="right"><strong>96.40</strong></td><td align="right"><strong>90.36</strong></td>
+    <td align="right"><strong>90.75</strong></td><td align="right"><strong>91.16</strong></td><td align="right"><strong>93.21</strong></td><td align="right">168,470</td><td align="right"><strong>96.40</strong></td><td align="right"><strong>90.36</strong></td>
   </tr>
   <tr>
     <td align="left"><strong>Ours&nbsp;(full&nbsp;model)</strong></td>

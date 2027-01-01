@@ -369,6 +369,10 @@ Ours uses seed 42. The 2D and 3D full models share the same [pretrained YOLO11m 
 
 [YOLO11m tracks and metrics](gmvmot-ours-yolo11m/) · [Test ZIP](https://github.com/MinghaoChen-commit/GMVMOT/releases/download/gmvmot-iv2-ours-yolo11m-seed42/GMVMOT_pretrained_YOLO11m_Ours_42_test.zip) · [Validation ZIP](https://github.com/MinghaoChen-commit/GMVMOT/releases/download/gmvmot-iv2-ours-yolo11m-seed42/GMVMOT_pretrained_YOLO11m_Ours_42_val.zip) · [Results by category and sequence](gmvmot.md)
 
+OpenPTV<sup>*</sup> uses three stereo pairs. After validation, only YOLO26m test sequence S0076 used the OpenPTV Python forward tracker to link native stereo reconstructions. GT results are unchanged.
+
+Flydra<sup>*</sup> uses a six-camera reference rig with a depth approximation for camera translation. After validation, only YOLO26m test sequences S0317 and S0365 were reprocessed as continuous streams with the same Kalman model. GT results are unchanged.
+
 <table>
 <thead>
   <tr>
@@ -447,34 +451,34 @@ Ours uses seed 42. The 2D and 3D full models share the same [pretrained YOLO11m 
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
   </tr>
   <tr>
-    <td align="left"><sub>OpenPTV&nbsp;[52]</sub></td>
+    <td align="left"><sub>OpenPTV<sup>*</sup>&nbsp;[52]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>6.48</sub></td><td align="right"><sub>5.49</sub></td><td align="right"><sub>2.95</sub></td><td align="right"><sub><strong>49,124</strong></sub></td><td align="right"><sub>1.84</sub></td><td align="right"><sub>2.21</sub></td>
+    <td align="right"><sub>8.63</sub></td><td align="right"><sub>7.53</sub></td><td align="right"><sub>3.47</sub></td><td align="right"><sub><strong>45,021</strong></sub></td><td align="right"><sub>2.17</sub></td><td align="right"><sub>3.00</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>Braid&nbsp;[53]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>14.63</sub></td><td align="right"><sub>15.23</sub></td><td align="right"><sub>8.15</sub></td><td align="right"><sub><strong>109,473</strong></sub></td><td align="right"><sub>13.73</sub></td><td align="right"><sub>12.23</sub></td>
-    <td align="right"><sub>19.34</sub></td><td align="right"><sub>20.02</sub></td><td align="right"><sub>12.56</sub></td><td align="right"><sub><strong>108,330</strong></sub></td><td align="right"><sub>19.99</sub></td><td align="right"><sub>18.30</sub></td>
+    <td align="right"><sub>14.63</sub></td><td align="right"><sub>15.23</sub></td><td align="right"><sub>8.15</sub></td><td align="right"><sub><ins>109,473</ins></sub></td><td align="right"><sub>13.73</sub></td><td align="right"><sub>12.23</sub></td>
+    <td align="right"><sub>19.34</sub></td><td align="right"><sub>20.02</sub></td><td align="right"><sub>12.56</sub></td><td align="right"><sub><ins>108,330</ins></sub></td><td align="right"><sub>19.99</sub></td><td align="right"><sub>18.30</sub></td>
   </tr>
   <tr>
-    <td align="left"><sub>Flydra&nbsp;[54]</sub></td>
+    <td align="left"><sub>Flydra<sup>*</sup>&nbsp;[54]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>34.88</sub></td><td align="right"><sub>37.62</sub></td><td align="right"><sub>40.30</sub></td><td align="right"><sub>341,367</sub></td><td align="right"><sub><ins>37.56</ins></sub></td><td align="right"><sub>38.03</sub></td>
+    <td align="right"><sub>41.24</sub></td><td align="right"><sub>42.02</sub></td><td align="right"><sub><ins>45.82</ins></sub></td><td align="right"><sub>333,984</sub></td><td align="right"><sub>41.25</sub></td><td align="right"><sub>41.06</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>LabVisio&#8209;raw&nbsp;[55]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>34.64</sub></td><td align="right"><sub>36.69</sub></td><td align="right"><sub>24.22</sub></td><td align="right"><sub><ins>297,095</ins></sub></td><td align="right"><sub><ins>31.82</ins></sub></td><td align="right"><sub>26.59</sub></td>
-    <td align="right"><sub>38.58</sub></td><td align="right"><sub>38.53</sub></td><td align="right"><sub><ins>26.81</ins></sub></td><td align="right"><sub>337,285</sub></td><td align="right"><sub>35.39</sub></td><td align="right"><sub>28.66</sub></td>
+    <td align="right"><sub>34.64</sub></td><td align="right"><sub>36.69</sub></td><td align="right"><sub>24.22</sub></td><td align="right"><sub>297,095</sub></td><td align="right"><sub>31.82</sub></td><td align="right"><sub>26.59</sub></td>
+    <td align="right"><sub>38.58</sub></td><td align="right"><sub>38.53</sub></td><td align="right"><sub>26.81</sub></td><td align="right"><sub>337,285</sub></td><td align="right"><sub>35.39</sub></td><td align="right"><sub>28.66</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>Ours&nbsp;(no&nbsp;co&#8209;evolution)</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub><ins>76.10</ins></sub></td><td align="right"><sub><ins>83.57</ins></sub></td><td align="right"><sub><ins>81.08</ins></sub></td><td align="right"><sub>416,890</sub></td><td align="right"><sub><strong>86.58</strong></sub></td><td align="right"><sub><ins>79.18</ins></sub></td>
-    <td align="right"><sub><strong>90.75</strong></sub></td><td align="right"><sub><strong>91.16</strong></sub></td><td align="right"><sub><strong>93.21</strong></sub></td><td align="right"><sub><ins>168,470</ins></sub></td><td align="right"><sub><strong>96.40</strong></sub></td><td align="right"><sub><strong>90.36</strong></sub></td>
+    <td align="right"><sub><strong>90.75</strong></sub></td><td align="right"><sub><strong>91.16</strong></sub></td><td align="right"><sub><strong>93.21</strong></sub></td><td align="right"><sub>168,470</sub></td><td align="right"><sub><strong>96.40</strong></sub></td><td align="right"><sub><strong>90.36</strong></sub></td>
   </tr>
   <tr>
     <td align="left"><sub><strong>Ours&nbsp;(full&nbsp;model)</strong></sub></td>
