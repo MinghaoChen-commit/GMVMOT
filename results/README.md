@@ -455,8 +455,8 @@ Ours uses seed 42. The 2D and 3D full models share the same [pretrained YOLO11m 
   <tr>
     <td align="left">Braid&nbsp;[53]</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">14.63</td><td align="right">15.23</td><td align="right">8.15</td><td align="right"><strong>109,473</strong></td><td align="right">13.73</td><td align="right">12.23</td>
+    <td align="right">19.34</td><td align="right">20.02</td><td align="right">12.56</td><td align="right"><strong>108,330</strong></td><td align="right">19.99</td><td align="right">18.30</td>
   </tr>
   <tr>
     <td align="left">Flydra&nbsp;[54]</td>
@@ -467,20 +467,20 @@ Ours uses seed 42. The 2D and 3D full models share the same [pretrained YOLO11m 
   <tr>
     <td align="left">LabVisio&#8209;raw&nbsp;[55]</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">34.64</td><td align="right">36.69</td><td align="right">24.22</td><td align="right"><strong>297,095</strong></td><td align="right"><ins>31.82</ins></td><td align="right">26.59</td>
+    <td align="right">34.64</td><td align="right">36.69</td><td align="right">24.22</td><td align="right"><ins>297,095</ins></td><td align="right"><ins>31.82</ins></td><td align="right">26.59</td>
     <td align="right">38.58</td><td align="right">38.53</td><td align="right"><ins>26.81</ins></td><td align="right">337,285</td><td align="right">35.39</td><td align="right">28.66</td>
   </tr>
   <tr>
     <td align="left">Ours&nbsp;(no&nbsp;co&#8209;evolution)</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
     <td align="right"><ins>76.10</ins></td><td align="right"><ins>83.57</ins></td><td align="right"><ins>81.08</ins></td><td align="right">416,890</td><td align="right"><strong>86.58</strong></td><td align="right"><ins>79.18</ins></td>
-    <td align="right"><strong>90.75</strong></td><td align="right"><strong>91.16</strong></td><td align="right"><strong>93.21</strong></td><td align="right"><strong>168,470</strong></td><td align="right"><strong>96.40</strong></td><td align="right"><strong>90.36</strong></td>
+    <td align="right"><strong>90.75</strong></td><td align="right"><strong>91.16</strong></td><td align="right"><strong>93.21</strong></td><td align="right"><ins>168,470</ins></td><td align="right"><strong>96.40</strong></td><td align="right"><strong>90.36</strong></td>
   </tr>
   <tr>
     <td align="left"><strong>Ours&nbsp;(full&nbsp;model)</strong></td>
     <td align="right">31.11</td><td align="right">35.22</td><td align="right">17.42</td><td align="right">285,316</td><td align="right">21.39</td><td align="right">25.07</td>
-    <td align="right"><strong>76.11</strong></td><td align="right"><strong>83.58</strong></td><td align="right"><strong>81.10</strong></td><td align="right"><ins>415,958</ins></td><td align="right"><strong>86.58</strong></td><td align="right"><strong>79.22</strong></td>
-    <td align="right"><ins>90.73</ins></td><td align="right"><ins>91.14</ins></td><td align="right"><strong>93.21</strong></td><td align="right"><ins>169,306</ins></td><td align="right"><ins>96.39</ins></td><td align="right"><ins>90.33</ins></td>
+    <td align="right"><strong>76.11</strong></td><td align="right"><strong>83.58</strong></td><td align="right"><strong>81.10</strong></td><td align="right">415,958</td><td align="right"><strong>86.58</strong></td><td align="right"><strong>79.22</strong></td>
+    <td align="right"><ins>90.73</ins></td><td align="right"><ins>91.14</ins></td><td align="right"><strong>93.21</strong></td><td align="right">169,306</td><td align="right"><ins>96.39</ins></td><td align="right"><ins>90.33</ins></td>
   </tr>
 </tbody>
 </table>

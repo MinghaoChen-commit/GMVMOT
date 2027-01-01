@@ -455,8 +455,8 @@ Ours uses seed 42. The 2D and 3D full models share the same [pretrained YOLO11m 
   <tr>
     <td align="left"><sub>Braid&nbsp;[53]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>14.63</sub></td><td align="right"><sub>15.23</sub></td><td align="right"><sub>8.15</sub></td><td align="right"><sub><strong>109,473</strong></sub></td><td align="right"><sub>13.73</sub></td><td align="right"><sub>12.23</sub></td>
+    <td align="right"><sub>19.34</sub></td><td align="right"><sub>20.02</sub></td><td align="right"><sub>12.56</sub></td><td align="right"><sub><strong>108,330</strong></sub></td><td align="right"><sub>19.99</sub></td><td align="right"><sub>18.30</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>Flydra&nbsp;[54]</sub></td>
@@ -467,20 +467,20 @@ Ours uses seed 42. The 2D and 3D full models share the same [pretrained YOLO11m 
   <tr>
     <td align="left"><sub>LabVisio&#8209;raw&nbsp;[55]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>34.64</sub></td><td align="right"><sub>36.69</sub></td><td align="right"><sub>24.22</sub></td><td align="right"><sub><strong>297,095</strong></sub></td><td align="right"><sub><ins>31.82</ins></sub></td><td align="right"><sub>26.59</sub></td>
+    <td align="right"><sub>34.64</sub></td><td align="right"><sub>36.69</sub></td><td align="right"><sub>24.22</sub></td><td align="right"><sub><ins>297,095</ins></sub></td><td align="right"><sub><ins>31.82</ins></sub></td><td align="right"><sub>26.59</sub></td>
     <td align="right"><sub>38.58</sub></td><td align="right"><sub>38.53</sub></td><td align="right"><sub><ins>26.81</ins></sub></td><td align="right"><sub>337,285</sub></td><td align="right"><sub>35.39</sub></td><td align="right"><sub>28.66</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>Ours&nbsp;(no&nbsp;co&#8209;evolution)</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
     <td align="right"><sub><ins>76.10</ins></sub></td><td align="right"><sub><ins>83.57</ins></sub></td><td align="right"><sub><ins>81.08</ins></sub></td><td align="right"><sub>416,890</sub></td><td align="right"><sub><strong>86.58</strong></sub></td><td align="right"><sub><ins>79.18</ins></sub></td>
-    <td align="right"><sub><strong>90.75</strong></sub></td><td align="right"><sub><strong>91.16</strong></sub></td><td align="right"><sub><strong>93.21</strong></sub></td><td align="right"><sub><strong>168,470</strong></sub></td><td align="right"><sub><strong>96.40</strong></sub></td><td align="right"><sub><strong>90.36</strong></sub></td>
+    <td align="right"><sub><strong>90.75</strong></sub></td><td align="right"><sub><strong>91.16</strong></sub></td><td align="right"><sub><strong>93.21</strong></sub></td><td align="right"><sub><ins>168,470</ins></sub></td><td align="right"><sub><strong>96.40</strong></sub></td><td align="right"><sub><strong>90.36</strong></sub></td>
   </tr>
   <tr>
     <td align="left"><sub><strong>Ours&nbsp;(full&nbsp;model)</strong></sub></td>
     <td align="right"><sub>31.11</sub></td><td align="right"><sub>35.22</sub></td><td align="right"><sub>17.42</sub></td><td align="right"><sub>285,316</sub></td><td align="right"><sub>21.39</sub></td><td align="right"><sub>25.07</sub></td>
-    <td align="right"><sub><strong>76.11</strong></sub></td><td align="right"><sub><strong>83.58</strong></sub></td><td align="right"><sub><strong>81.10</strong></sub></td><td align="right"><sub><ins>415,958</ins></sub></td><td align="right"><sub><strong>86.58</strong></sub></td><td align="right"><sub><strong>79.22</strong></sub></td>
-    <td align="right"><sub><ins>90.73</ins></sub></td><td align="right"><sub><ins>91.14</ins></sub></td><td align="right"><sub><strong>93.21</strong></sub></td><td align="right"><sub><ins>169,306</ins></sub></td><td align="right"><sub><ins>96.39</ins></sub></td><td align="right"><sub><ins>90.33</ins></sub></td>
+    <td align="right"><sub><strong>76.11</strong></sub></td><td align="right"><sub><strong>83.58</strong></sub></td><td align="right"><sub><strong>81.10</strong></sub></td><td align="right"><sub>415,958</sub></td><td align="right"><sub><strong>86.58</strong></sub></td><td align="right"><sub><strong>79.22</strong></sub></td>
+    <td align="right"><sub><ins>90.73</ins></sub></td><td align="right"><sub><ins>91.14</ins></sub></td><td align="right"><sub><strong>93.21</strong></sub></td><td align="right"><sub>169,306</sub></td><td align="right"><sub><ins>96.39</ins></sub></td><td align="right"><sub><ins>90.33</ins></sub></td>
   </tr>
 </tbody>
 </table>
