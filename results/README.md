@@ -447,8 +447,8 @@ Flydra<sup>*</sup> uses a six-camera reference rig with a depth approximation fo
   <tr>
     <td align="left">TrackFish3D&nbsp;[10]</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">2.56</td><td align="right">2.40</td><td align="right">1.57</td><td align="right">234,815</td><td align="right">0.39</td><td align="right">1.20</td>
+    <td align="right">3.65</td><td align="right">3.26</td><td align="right">2.84</td><td align="right">122,931</td><td align="right">0.51</td><td align="right">1.85</td>
   </tr>
   <tr>
     <td align="left">OpenPTV<sup>*</sup>&nbsp;[52]</td>

@@ -447,8 +447,8 @@ Flydra<sup>*</sup> uses a six-camera reference rig with a depth approximation fo
   <tr>
     <td align="left"><sub>TrackFish3D&nbsp;[10]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>2.56</sub></td><td align="right"><sub>2.40</sub></td><td align="right"><sub>1.57</sub></td><td align="right"><sub>234,815</sub></td><td align="right"><sub>0.39</sub></td><td align="right"><sub>1.20</sub></td>
+    <td align="right"><sub>3.65</sub></td><td align="right"><sub>3.26</sub></td><td align="right"><sub>2.84</sub></td><td align="right"><sub>122,931</sub></td><td align="right"><sub>0.51</sub></td><td align="right"><sub>1.85</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>OpenPTV<sup>*</sup>&nbsp;[52]</sub></td>
