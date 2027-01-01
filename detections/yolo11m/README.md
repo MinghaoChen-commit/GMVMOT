@@ -1,6 +1,6 @@
 # YOLO11m pedestrian detections
 
-This archive provides the shared DET1 inputs for **WILDTRACK, MultiviewX and MvMHAT-13** in the project's Table II(a) experiment. For the GMVMOT dataset itself, use the [separate YOLO26m detections](https://huggingface.co/datasets/minghaochen-commit/GMVMOT/tree/main/05_detections).
+This archive provides the shared DET1 inputs for **WILDTRACK, MultiviewX and MvMHAT-13** in the project's Table II(a) experiment. For GMVMOT, see the [pretrained YOLO11m boxes](../gmvmot-yolo11m/) and the [fine-tuned YOLO26m DET1 boxes](../gmvmot-yolo26m/).
 
 | Dataset | Scene keys | Scored camera frames | Scored detections | Initialization detections |
 | --- | --- | ---: | ---: | ---: |

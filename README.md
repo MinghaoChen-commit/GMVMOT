@@ -12,9 +12,10 @@ General Multi-View Multi-Object Tracking
 | [Pretrained YOLO11m](detections/yolo11m/) | WILDTRACK, MultiviewX, MvMHAT-13 | [ZIP](https://raw.githubusercontent.com/MinghaoChen-commit/GMVMOT/main/detections/yolo11m/YOLO11m_DET1_test.zip) |
 | [Fine-tuned YOLO26m · Person](detections/yolo26m/) | WILDTRACK, MultiviewX, MvMHAT-13 | [ZIP](https://raw.githubusercontent.com/MinghaoChen-commit/GMVMOT/main/detections/yolo26m/YOLO26m_test.zip) |
 | [Fine-tuned SAM3](detections/3dzef-sam3-seed42/) | 3D-ZeF, sequences 05–08 | [ZIP](https://raw.githubusercontent.com/MinghaoChen-commit/GMVMOT/main/detections/3dzef-sam3-seed42/3DZeF_SAM3_results_20261231_010641.zip) |
+| [Pretrained YOLO11m · Object](detections/gmvmot-yolo11m/) | GMVMOT, 448 sequences | [Test ZIP](https://github.com/MinghaoChen-commit/GMVMOT/releases/download/gmvmot-iv2-yolo11m-pretrained/GMVMOT_pretrained_YOLO11m_test.zip) · [Validation ZIP](https://github.com/MinghaoChen-commit/GMVMOT/releases/download/gmvmot-iv2-yolo11m-pretrained/GMVMOT_pretrained_YOLO11m_val.zip) |
 | [Fine-tuned YOLO26m · Object](detections/gmvmot-yolo26m/) | GMVMOT, 448 sequences | [Test ZIP](https://huggingface.co/datasets/minghaochen-commit/GMVMOT/resolve/6241368749e2d9c285ad952df3f43850a3ba4f3d/05_detections/GMVMOT_v1.0_DET1_test.zip) · [All splits](https://huggingface.co/datasets/minghaochen-commit/GMVMOT/tree/main/05_detections) |
 
-YOLO26m was fine-tuned separately for each pedestrian dataset. The combined ZIP includes the MultiviewX predictions. GMVMOT uses one model trained across all 67 scene categories.
+YOLO26m was fine-tuned separately for each pedestrian dataset. The combined ZIP includes the MultiviewX predictions. For GMVMOT, YOLO26m was fine-tuned across all 67 scene categories. YOLO11m uses the original COCO weights and treats all 80 classes as objects.
 
 ## Pedestrian detection
 
@@ -69,12 +70,15 @@ Two views, 7,200 camera frames. A match requires a predicted fish head within 20
 
 [Top and front views](detections/3dzef-sam3-seed42/#detection-performance) · [Per-sequence and per-view CSV](detections/3dzef-sam3-seed42/metrics.csv)
 
-## GMVMOT · YOLO26m
+## GMVMOT · Object detection
 
 The IV.2 test split covers 653,220 camera frames from 448 six-view sequences. The percentages below use the saved boxes before tracking. Precision, recall and F1 use IoU ≥ 0.50.
 
 | Detector | Precision | Recall | F1 | AP50 | AP75 | AP50–95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fine-tuned YOLO26m | 94.08 | 94.27 | 94.17 | 93.76 | 83.85 | 76.04 |
+| [Pretrained YOLO11m](detections/gmvmot-yolo11m/) | 80.77 | 28.34 | 41.96 | 25.76 | 20.80 | 19.42 |
+| [Fine-tuned YOLO26m](detections/gmvmot-yolo26m/) | 94.08 | 94.27 | 94.17 | 93.76 | 83.85 | 76.04 |
 
-[Evaluation protocol and reproduction](detections/gmvmot-yolo26m/) · [Test metrics (CSV)](detections/box-metrics.csv)
+YOLO11m provides a pretrained baseline. The official IV.2 DET1 input remains the fine-tuned YOLO26m release.
+
+[YOLO11m files and validation metrics](detections/gmvmot-yolo11m/) · [YOLO26m evaluation protocol](detections/gmvmot-yolo26m/) · [Test metrics (CSV)](detections/box-metrics.csv)
