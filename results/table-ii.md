@@ -1,6 +1,6 @@
 # Table II · Multi-View 2D Tracking · Compact view
 
-Detectors appear in order of increasing mean F1 across the three datasets. Each header reports box F1 at IoU ≥ 0.50 for that dataset. GT is the reference input. A dash (—) marks an unreported score.
+Detectors appear in order of increasing mean F1 across the three datasets. Each header reports box F1 at IoU ≥ 0.50 for that dataset. GT is the reference input. A dash (—) marks an unreported result. A dagger (—†) means the tracker ran but returned no valid tracks. Neither entry is ranked. Numeric zeros are included in the rankings.
 
 ## WILDTRACK
 
@@ -115,28 +115,28 @@ Detectors appear in order of increasing mean F1 across the three datasets. Each 
   </tr>
   <tr>
     <td align="left"><sub>GMT&nbsp;[14]</sub></td>
-    <td align="right"><sub>0</sub></td><td align="right"><sub>0</sub></td><td align="right"><sub><strong>0</strong></sub></td><td align="right"><sub><strong>0</strong></sub></td><td align="right"><sub>0</sub></td><td align="right"><sub>0</sub></td>
+    <td align="right"><sub>—†</sub></td><td align="right"><sub>—†</sub></td><td align="right"><sub>—†</sub></td><td align="right"><sub>—†</sub></td><td align="right"><sub>—†</sub></td><td align="right"><sub>—†</sub></td>
     <td align="right"><sub><strong>35.88</strong></sub></td><td align="right"><sub><strong>51.66</strong></sub></td><td align="right"><sub><strong>42.26</strong></sub></td><td align="right"><sub><ins>226</ins></sub></td><td align="right"><sub>38.03</sub></td><td align="right"><sub><strong>50.33</strong></sub></td>
     <td align="right"><sub><strong>65.37</strong></sub></td><td align="right"><sub><strong>75.95</strong></sub></td><td align="right"><sub><strong>72.23</strong></sub></td><td align="right"><sub><strong>291</strong></sub></td><td align="right"><sub><strong>71.76</strong></sub></td><td align="right"><sub><strong>75.90</strong></sub></td>
     <td align="right"><sub>77.32</sub></td><td align="right"><sub>79.25</sub></td><td align="right"><sub>79.96</sub></td><td align="right"><sub><ins>375</ins></sub></td><td align="right"><sub>80.60</sub></td><td align="right"><sub>79.16</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>MvMHAT&nbsp;[4]</sub></td>
-    <td align="right"><sub>6.36</sub></td><td align="right"><sub>6.41</sub></td><td align="right"><sub><ins>−16.11</ins></sub></td><td align="right"><sub><ins>323</ins></sub></td><td align="right"><sub>0</sub></td><td align="right"><sub>2.97</sub></td>
+    <td align="right"><sub>6.36</sub></td><td align="right"><sub>6.41</sub></td><td align="right"><sub><strong>−16.11</strong></sub></td><td align="right"><sub><strong>323</strong></sub></td><td align="right"><sub>0</sub></td><td align="right"><sub>2.97</sub></td>
     <td align="right"><sub>11.52</sub></td><td align="right"><sub>14.45</sub></td><td align="right"><sub>6.32</sub></td><td align="right"><sub><strong>189</strong></sub></td><td align="right"><sub>0</sub></td><td align="right"><sub>6.97</sub></td>
     <td align="right"><sub>19.34</sub></td><td align="right"><sub>25.04</sub></td><td align="right"><sub>13.77</sub></td><td align="right"><sub><ins>675</ins></sub></td><td align="right"><sub>0.03</sub></td><td align="right"><sub>9.68</sub></td>
     <td align="right"><sub>26.17</sub></td><td align="right"><sub>31.52</sub></td><td align="right"><sub>18.67</sub></td><td align="right"><sub>1,174</sub></td><td align="right"><sub>0.01</sub></td><td align="right"><sub>11.47</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>MvMHAT++&nbsp;[13]</sub></td>
-    <td align="right"><sub>8.01</sub></td><td align="right"><sub>7.67</sub></td><td align="right"><sub>−29.20</sub></td><td align="right"><sub>513</sub></td><td align="right"><sub>0.17</sub></td><td align="right"><sub><ins>3.97</ins></sub></td>
+    <td align="right"><sub>8.01</sub></td><td align="right"><sub>7.67</sub></td><td align="right"><sub>−29.20</sub></td><td align="right"><sub><ins>513</ins></sub></td><td align="right"><sub>0.17</sub></td><td align="right"><sub><ins>3.97</ins></sub></td>
     <td align="right"><sub>15.87</sub></td><td align="right"><sub>21.20</sub></td><td align="right"><sub>9.08</sub></td><td align="right"><sub>239</sub></td><td align="right"><sub>5.55</sub></td><td align="right"><sub>16.62</sub></td>
     <td align="right"><sub>32.37</sub></td><td align="right"><sub>45.55</sub></td><td align="right"><sub>32.14</sub></td><td align="right"><sub>802</sub></td><td align="right"><sub>25.54</sub></td><td align="right"><sub>38.25</sub></td>
     <td align="right"><sub>41.98</sub></td><td align="right"><sub>55.92</sub></td><td align="right"><sub>46.67</sub></td><td align="right"><sub>1,134</sub></td><td align="right"><sub>34.45</sub></td><td align="right"><sub>44.70</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>UMPN&nbsp;[15]</sub></td>
-    <td align="right"><sub>8.82</sub></td><td align="right"><sub><strong>9.37</strong></sub></td><td align="right"><sub>−24.09</sub></td><td align="right"><sub>843</sub></td><td align="right"><sub><strong>0.92</strong></sub></td><td align="right"><sub><strong>5.28</strong></sub></td>
+    <td align="right"><sub>8.82</sub></td><td align="right"><sub><strong>9.37</strong></sub></td><td align="right"><sub><ins>−24.09</ins></sub></td><td align="right"><sub>843</sub></td><td align="right"><sub><strong>0.92</strong></sub></td><td align="right"><sub><strong>5.28</strong></sub></td>
     <td align="right"><sub>28.84</sub></td><td align="right"><sub>41.23</sub></td><td align="right"><sub>31.31</sub></td><td align="right"><sub>514</sub></td><td align="right"><sub>27.36</sub></td><td align="right"><sub>38.42</sub></td>
     <td align="right"><sub>52.48</sub></td><td align="right"><sub>59.18</sub></td><td align="right"><sub><ins>62.68</ins></sub></td><td align="right"><sub>923</sub></td><td align="right"><sub>54.34</sub></td><td align="right"><sub>56.78</sub></td>
     <td align="right"><sub>90.23</sub></td><td align="right"><sub>87.88</sub></td><td align="right"><sub><strong>98.33</strong></sub></td><td align="right"><sub><strong>164</strong></sub></td><td align="right"><sub>81.98</sub></td><td align="right"><sub>80.42</sub></td>
@@ -265,7 +265,7 @@ Bold and underlined scores mark the best and second-best methods for each metric
 
 All methods using pretrained YOLO11m share the same detections and original confidence scores. GT provides 2D boxes without identities or cross-view correspondences.
 
-The ChatGPT 6.3 detections have no confidence scores. Trackers that require a score use 1.0. On MvMHAT, each set of boxes is reused for up to ten consecutive frames. On MultiviewX, GMT returned no tracks with this input, so all six scores are zero.
+The ChatGPT 6.3 detections have no confidence scores. Trackers that require a score use 1.0. On MvMHAT, each set of boxes is reused for up to ten consecutive frames. On MultiviewX, GMT returned no valid tracks with ChatGPT 6.3 detections (—†).
 
 On MvMHAT, UMPN and ReST use WILDTRACK weights and camera mappings estimated from matched identities in the MvMHAT training split.
 
