@@ -375,6 +375,8 @@ OpenPTV<sup>*</sup> uses three stereo pairs. After validation, only YOLO26m test
 
 Flydra<sup>*</sup> uses a six-camera reference rig with a depth approximation for camera translation. After validation, only YOLO26m test sequences S0317 and S0365 were reprocessed as continuous streams with the same Kalman model. GT results are unchanged.
 
+In Table IV, CrossMOT and MvMHAT predictions with a negative width or height retain their original IDs and count as false positives with zero IoU. This rule applies to both GT and DET.
+
 <table>
 <thead>
   <tr>
@@ -394,8 +396,8 @@ Flydra<sup>*</sup> uses a six-camera reference rig with a depth approximation fo
   <tr>
     <td align="left"><sub>CrossMOT&nbsp;[36]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub><ins>62.23</ins></sub></td><td align="right"><sub><ins>69.40</ins></sub></td><td align="right"><sub><ins>79.02</ins></sub></td><td align="right"><sub><ins>523,091</ins></sub></td><td align="right"><sub>0.135</sub></td><td align="right"><sub><ins>17.39</ins></sub></td>
-    <td align="right"><sub><ins>73.90</ins></sub></td><td align="right"><sub><ins>80.34</ins></sub></td><td align="right"><sub><ins>90.69</ins></sub></td><td align="right"><sub><ins>345,913</ins></sub></td><td align="right"><sub>0.195</sub></td><td align="right"><sub><ins>20.02</ins></sub></td>
+    <td align="right"><sub><ins>62.23</ins></sub></td><td align="right"><sub><ins>69.40</ins></sub></td><td align="right"><sub><ins>79.02</ins></sub></td><td align="right"><sub>523,091</sub></td><td align="right"><sub>0.135</sub></td><td align="right"><sub>17.39</sub></td>
+    <td align="right"><sub><ins>73.90</ins></sub></td><td align="right"><sub><ins>80.34</ins></sub></td><td align="right"><sub><ins>90.69</ins></sub></td><td align="right"><sub>345,913</sub></td><td align="right"><sub>0.195</sub></td><td align="right"><sub><ins>20.02</ins></sub></td>
   </tr>
   <tr>
     <td align="left"><sub>GMT&nbsp;[14]</sub></td>
@@ -406,8 +408,8 @@ Flydra<sup>*</sup> uses a six-camera reference rig with a depth approximation fo
   <tr>
     <td align="left"><sub>MvMHAT&nbsp;[4]</sub></td>
     <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>55.79</sub></td><td align="right"><sub>61.59</sub></td><td align="right"><sub>64.58</sub></td><td align="right"><sub><ins>390,395</ins></sub></td><td align="right"><sub>0.11</sub></td><td align="right"><sub><ins>17.51</ins></sub></td>
+    <td align="right"><sub>73.73</sub></td><td align="right"><sub>80.25</sub></td><td align="right"><sub>90.67</sub></td><td align="right"><sub><ins>251,793</ins></sub></td><td align="right"><sub>0.15</sub></td><td align="right"><sub>19.88</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>MvMHAT++&nbsp;[13]</sub></td>

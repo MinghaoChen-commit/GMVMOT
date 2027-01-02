@@ -375,6 +375,8 @@ OpenPTV<sup>*</sup> uses three stereo pairs. After validation, only YOLO26m test
 
 Flydra<sup>*</sup> uses a six-camera reference rig with a depth approximation for camera translation. After validation, only YOLO26m test sequences S0317 and S0365 were reprocessed as continuous streams with the same Kalman model. GT results are unchanged.
 
+In Table IV, CrossMOT and MvMHAT predictions with a negative width or height retain their original IDs and count as false positives with zero IoU. This rule applies to both GT and DET.
+
 <table>
 <thead>
   <tr>
@@ -394,8 +396,8 @@ Flydra<sup>*</sup> uses a six-camera reference rig with a depth approximation fo
   <tr>
     <td align="left">CrossMOT&nbsp;[36]</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right"><ins>62.23</ins></td><td align="right"><ins>69.40</ins></td><td align="right"><ins>79.02</ins></td><td align="right"><ins>523,091</ins></td><td align="right">0.135</td><td align="right"><ins>17.39</ins></td>
-    <td align="right"><ins>73.90</ins></td><td align="right"><ins>80.34</ins></td><td align="right"><ins>90.69</ins></td><td align="right"><ins>345,913</ins></td><td align="right">0.195</td><td align="right"><ins>20.02</ins></td>
+    <td align="right"><ins>62.23</ins></td><td align="right"><ins>69.40</ins></td><td align="right"><ins>79.02</ins></td><td align="right">523,091</td><td align="right">0.135</td><td align="right">17.39</td>
+    <td align="right"><ins>73.90</ins></td><td align="right"><ins>80.34</ins></td><td align="right"><ins>90.69</ins></td><td align="right">345,913</td><td align="right">0.195</td><td align="right"><ins>20.02</ins></td>
   </tr>
   <tr>
     <td align="left">GMT&nbsp;[14]</td>
@@ -406,8 +408,8 @@ Flydra<sup>*</sup> uses a six-camera reference rig with a depth approximation fo
   <tr>
     <td align="left">MvMHAT&nbsp;[4]</td>
     <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
-    <td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td><td align="right">—</td>
+    <td align="right">55.79</td><td align="right">61.59</td><td align="right">64.58</td><td align="right"><ins>390,395</ins></td><td align="right">0.11</td><td align="right"><ins>17.51</ins></td>
+    <td align="right">73.73</td><td align="right">80.25</td><td align="right">90.67</td><td align="right"><ins>251,793</ins></td><td align="right">0.15</td><td align="right">19.88</td>
   </tr>
   <tr>
     <td align="left">MvMHAT++&nbsp;[13]</td>
