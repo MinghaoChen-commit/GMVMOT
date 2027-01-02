@@ -30,7 +30,7 @@ Detectors appear in order of increasing mean F1 across the three datasets. Each 
   </tr>
   <tr>
     <td align="left"><sub>GMT&nbsp;[14]</sub></td>
-    <td align="right"><sub>31.48</sub></td><td align="right"><sub>34.85</sub></td><td align="right"><sub><strong>23.04</strong></sub></td><td align="right"><sub><strong>25</strong></sub></td><td align="right"><sub>17.95</sub></td><td align="right"><sub>30.84</sub></td>
+    <td align="right"><sub>31.48</sub></td><td align="right"><sub>34.85</sub></td><td align="right"><sub><ins>23.04</ins></sub></td><td align="right"><sub><strong>25</strong></sub></td><td align="right"><sub>17.95</sub></td><td align="right"><sub>30.84</sub></td>
     <td align="right"><sub>33.45</sub></td><td align="right"><sub>43.40</sub></td><td align="right"><sub>30.03</sub></td><td align="right"><sub><ins>47</ins></sub></td><td align="right"><sub>25.15</sub></td><td align="right"><sub>42.09</sub></td>
     <td align="right"><sub>42.73</sub></td><td align="right"><sub>52.23</sub></td><td align="right"><sub>41.02</sub></td><td align="right"><sub>82</sub></td><td align="right"><sub>37.99</sub></td><td align="right"><sub><ins>50.59</ins></sub></td>
     <td align="right"><sub>54.16</sub></td><td align="right"><sub>55.04</sub></td><td align="right"><sub>47.56</sub></td><td align="right"><sub>157</sub></td><td align="right"><sub>51.08</sub></td><td align="right"><sub>51.71</sub></td>
@@ -51,16 +51,16 @@ Detectors appear in order of increasing mean F1 across the three datasets. Each 
   </tr>
   <tr>
     <td align="left"><sub>UMPN&nbsp;[15]</sub></td>
-    <td align="right"><sub><strong>41.53</strong></sub></td><td align="right"><sub><strong>51.38</strong></sub></td><td align="right"><sub><ins>17.78</ins></sub></td><td align="right"><sub>112</sub></td><td align="right"><sub>27.23</sub></td><td align="right"><sub><strong>44.60</strong></sub></td>
+    <td align="right"><sub><strong>41.53</strong></sub></td><td align="right"><sub><strong>51.38</strong></sub></td><td align="right"><sub>17.78</sub></td><td align="right"><sub>112</sub></td><td align="right"><sub>27.23</sub></td><td align="right"><sub><strong>44.60</strong></sub></td>
     <td align="right"><sub>32.79</sub></td><td align="right"><sub>43.98</sub></td><td align="right"><sub>27.11</sub></td><td align="right"><sub>103</sub></td><td align="right"><sub>19.76</sub></td><td align="right"><sub>42.16</sub></td>
     <td align="right"><sub>38.79</sub></td><td align="right"><sub>47.68</sub></td><td align="right"><sub>36.43</sub></td><td align="right"><sub>127</sub></td><td align="right"><sub>26.18</sub></td><td align="right"><sub>46.17</sub></td>
     <td align="right"><sub>94.51</sub></td><td align="right"><sub>94.11</sub></td><td align="right"><sub>97.36</sub></td><td align="right"><sub>115</sub></td><td align="right"><sub>91.60</sub></td><td align="right"><sub>91.64</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>MV&#8209;GLMB&#8209;AB*</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>33.82</sub></td><td align="right"><sub>43.16</sub></td><td align="right"><sub><strong>26.86</strong></sub></td><td align="right"><sub>406</sub></td><td align="right"><sub>24.36</sub></td><td align="right"><sub>40.39</sub></td>
     <td align="right"><sub>34.28</sub></td><td align="right"><sub>46.31</sub></td><td align="right"><sub><strong>35.81</strong></sub></td><td align="right"><sub>535</sub></td><td align="right"><sub>32.04</sub></td><td align="right"><sub>42.29</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>38.98</sub></td><td align="right"><sub>48.41</sub></td><td align="right"><sub>38.74</sub></td><td align="right"><sub>1,082</sub></td><td align="right"><sub>37.50</sub></td><td align="right"><sub>45.54</sub></td>
     <td align="right"><sub>64.53</sub></td><td align="right"><sub>67.77</sub></td><td align="right"><sub>74.92</sub></td><td align="right"><sub>833</sub></td><td align="right"><sub>66.37</sub></td><td align="right"><sub>64.43</sub></td>
   </tr>
   <tr>
@@ -122,30 +122,30 @@ Detectors appear in order of increasing mean F1 across the three datasets. Each 
   </tr>
   <tr>
     <td align="left"><sub>MvMHAT&nbsp;[4]</sub></td>
-    <td align="right"><sub>6.36</sub></td><td align="right"><sub>6.41</sub></td><td align="right"><sub><strong>−16.11</strong></sub></td><td align="right"><sub><strong>323</strong></sub></td><td align="right"><sub>0</sub></td><td align="right"><sub>2.97</sub></td>
+    <td align="right"><sub>6.36</sub></td><td align="right"><sub>6.41</sub></td><td align="right"><sub><ins>−16.11</ins></sub></td><td align="right"><sub><strong>323</strong></sub></td><td align="right"><sub>0</sub></td><td align="right"><sub>2.97</sub></td>
     <td align="right"><sub>11.52</sub></td><td align="right"><sub>14.45</sub></td><td align="right"><sub>6.32</sub></td><td align="right"><sub><strong>189</strong></sub></td><td align="right"><sub>0</sub></td><td align="right"><sub>6.97</sub></td>
     <td align="right"><sub>19.34</sub></td><td align="right"><sub>25.04</sub></td><td align="right"><sub>13.77</sub></td><td align="right"><sub><ins>675</ins></sub></td><td align="right"><sub>0.03</sub></td><td align="right"><sub>9.68</sub></td>
     <td align="right"><sub>26.17</sub></td><td align="right"><sub>31.52</sub></td><td align="right"><sub>18.67</sub></td><td align="right"><sub>1,174</sub></td><td align="right"><sub>0.01</sub></td><td align="right"><sub>11.47</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>MvMHAT++&nbsp;[13]</sub></td>
-    <td align="right"><sub>8.01</sub></td><td align="right"><sub>7.67</sub></td><td align="right"><sub>−29.20</sub></td><td align="right"><sub><ins>513</ins></sub></td><td align="right"><sub>0.17</sub></td><td align="right"><sub><ins>3.97</ins></sub></td>
+    <td align="right"><sub>8.01</sub></td><td align="right"><sub>7.67</sub></td><td align="right"><sub>−29.20</sub></td><td align="right"><sub><ins>513</ins></sub></td><td align="right"><sub>0.17</sub></td><td align="right"><sub>3.97</sub></td>
     <td align="right"><sub>15.87</sub></td><td align="right"><sub>21.20</sub></td><td align="right"><sub>9.08</sub></td><td align="right"><sub>239</sub></td><td align="right"><sub>5.55</sub></td><td align="right"><sub>16.62</sub></td>
     <td align="right"><sub>32.37</sub></td><td align="right"><sub>45.55</sub></td><td align="right"><sub>32.14</sub></td><td align="right"><sub>802</sub></td><td align="right"><sub>25.54</sub></td><td align="right"><sub>38.25</sub></td>
     <td align="right"><sub>41.98</sub></td><td align="right"><sub>55.92</sub></td><td align="right"><sub>46.67</sub></td><td align="right"><sub>1,134</sub></td><td align="right"><sub>34.45</sub></td><td align="right"><sub>44.70</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>UMPN&nbsp;[15]</sub></td>
-    <td align="right"><sub>8.82</sub></td><td align="right"><sub><strong>9.37</strong></sub></td><td align="right"><sub><ins>−24.09</ins></sub></td><td align="right"><sub>843</sub></td><td align="right"><sub><strong>0.92</strong></sub></td><td align="right"><sub><strong>5.28</strong></sub></td>
+    <td align="right"><sub>8.82</sub></td><td align="right"><sub><strong>9.37</strong></sub></td><td align="right"><sub>−24.09</sub></td><td align="right"><sub>843</sub></td><td align="right"><sub><ins>0.92</ins></sub></td><td align="right"><sub><strong>5.28</strong></sub></td>
     <td align="right"><sub>28.84</sub></td><td align="right"><sub>41.23</sub></td><td align="right"><sub>31.31</sub></td><td align="right"><sub>514</sub></td><td align="right"><sub>27.36</sub></td><td align="right"><sub>38.42</sub></td>
     <td align="right"><sub>52.48</sub></td><td align="right"><sub>59.18</sub></td><td align="right"><sub><ins>62.68</ins></sub></td><td align="right"><sub>923</sub></td><td align="right"><sub>54.34</sub></td><td align="right"><sub>56.78</sub></td>
     <td align="right"><sub>90.23</sub></td><td align="right"><sub>87.88</sub></td><td align="right"><sub><strong>98.33</strong></sub></td><td align="right"><sub><strong>164</strong></sub></td><td align="right"><sub>81.98</sub></td><td align="right"><sub>80.42</sub></td>
   </tr>
   <tr>
     <td align="left"><sub>MV&#8209;GLMB&#8209;AB*</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>7.59</sub></td><td align="right"><sub>7.09</sub></td><td align="right"><sub><strong>−14.44</strong></sub></td><td align="right"><sub>615</sub></td><td align="right"><sub><strong>1.51</strong></sub></td><td align="right"><sub><ins>4.90</ins></sub></td>
     <td align="right"><sub>30.86</sub></td><td align="right"><sub><ins>42.39</ins></sub></td><td align="right"><sub><ins>38.95</ins></sub></td><td align="right"><sub>2,005</sub></td><td align="right"><sub>34.58</sub></td><td align="right"><sub><ins>40.68</ins></sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>48.37</sub></td><td align="right"><sub>54.05</sub></td><td align="right"><sub>58.16</sub></td><td align="right"><sub>2,405</sub></td><td align="right"><sub>52.56</sub></td><td align="right"><sub>52.63</sub></td>
     <td align="right"><sub>63.87</sub></td><td align="right"><sub>65.32</sub></td><td align="right"><sub>73.36</sub></td><td align="right"><sub>2,228</sub></td><td align="right"><sub>67</sub></td><td align="right"><sub>64.26</sub></td>
   </tr>
   <tr>
@@ -164,7 +164,7 @@ Detectors appear in order of increasing mean F1 across the three datasets. Each 
   </tr>
   <tr>
     <td align="left"><sub><strong>Ours&nbsp;(full&nbsp;model)</strong></sub></td>
-    <td align="right"><sub><strong>9.16</strong></sub></td><td align="right"><sub><ins>8.27</ins></sub></td><td align="right"><sub>−37.38</sub></td><td align="right"><sub>1,445</sub></td><td align="right"><sub><ins>0.48</ins></sub></td><td align="right"><sub>3.80</sub></td>
+    <td align="right"><sub><strong>9.16</strong></sub></td><td align="right"><sub><ins>8.27</ins></sub></td><td align="right"><sub>−37.38</sub></td><td align="right"><sub>1,445</sub></td><td align="right"><sub>0.48</sub></td><td align="right"><sub>3.80</sub></td>
     <td align="right"><sub><ins>31.61</ins></sub></td><td align="right"><sub>40.42</sub></td><td align="right"><sub>30.11</sub></td><td align="right"><sub>2,569</sub></td><td align="right"><sub><strong>46</strong></sub></td><td align="right"><sub>38.54</sub></td>
     <td align="right"><sub><ins>58.12</ins></sub></td><td align="right"><sub><ins>62.57</ins></sub></td><td align="right"><sub>61.74</sub></td><td align="right"><sub>2283.67</sub></td><td align="right"><sub><ins>70.76</ins></sub></td><td align="right"><sub><ins>61.65</ins></sub></td>
     <td align="right"><sub><strong>91.47</strong></sub></td><td align="right"><sub><strong>89.58</strong></sub></td><td align="right"><sub><ins>95.33</ins></sub></td><td align="right"><sub>614</sub></td><td align="right"><sub><ins>93.43</ins></sub></td><td align="right"><sub><strong>88.46</strong></sub></td>
@@ -207,7 +207,7 @@ Detectors appear in order of increasing mean F1 across the three datasets. Each 
   </tr>
   <tr>
     <td align="left"><sub>MvMHAT&nbsp;[4]</sub></td>
-    <td align="right"><sub><strong>32.41</strong></sub></td><td align="right"><sub><strong>38.51</strong></sub></td><td align="right"><sub><ins>−7.98</ins></sub></td><td align="right"><sub><ins>1,570</ins></sub></td><td align="right"><sub>5.55</sub></td><td align="right"><sub>21.44</sub></td>
+    <td align="right"><sub><strong>32.41</strong></sub></td><td align="right"><sub><strong>38.51</strong></sub></td><td align="right"><sub>−7.98</sub></td><td align="right"><sub><ins>1,570</ins></sub></td><td align="right"><sub>5.55</sub></td><td align="right"><sub>21.44</sub></td>
     <td align="right"><sub>52.70</sub></td><td align="right"><sub>62.45</sub></td><td align="right"><sub>63.28</sub></td><td align="right"><sub><strong>950</strong></sub></td><td align="right"><sub>27.67</sub></td><td align="right"><sub>37.45</sub></td>
     <td align="right"><sub>60.24</sub></td><td align="right"><sub>68.06</sub></td><td align="right"><sub>73.14</sub></td><td align="right"><sub><strong>870</strong></sub></td><td align="right"><sub>26.29</sub></td><td align="right"><sub>40.77</sub></td>
     <td align="right"><sub><ins>84.65</ins></sub></td><td align="right"><sub><ins>84.05</ins></sub></td><td align="right"><sub>98.79</sub></td><td align="right"><sub><strong>334</strong></sub></td><td align="right"><sub>34.76</sub></td><td align="right"><sub>50.65</sub></td>
@@ -228,9 +228,9 @@ Detectors appear in order of increasing mean F1 across the three datasets. Each 
   </tr>
   <tr>
     <td align="left"><sub>MV&#8209;GLMB&#8209;AB*</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>23.49</sub></td><td align="right"><sub>29.37</sub></td><td align="right"><sub><ins>−4.29</ins></sub></td><td align="right"><sub>6,533</sub></td><td align="right"><sub>16.04</sub></td><td align="right"><sub>21.94</sub></td>
     <td align="right"><sub>42.19</sub></td><td align="right"><sub>50.67</sub></td><td align="right"><sub>53.42</sub></td><td align="right"><sub>9,880</sub></td><td align="right"><sub>54.24</sub></td><td align="right"><sub>42.26</sub></td>
-    <td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td><td align="right"><sub>—</sub></td>
+    <td align="right"><sub>47.10</sub></td><td align="right"><sub>54.50</sub></td><td align="right"><sub>58.39</sub></td><td align="right"><sub>13,341</sub></td><td align="right"><sub>60.07</sub></td><td align="right"><sub>46.82</sub></td>
     <td align="right"><sub>56.86</sub></td><td align="right"><sub>57.52</sub></td><td align="right"><sub>68.93</sub></td><td align="right"><sub>11,437</sub></td><td align="right"><sub>66.64</sub></td><td align="right"><sub>51.36</sub></td>
   </tr>
   <tr>
@@ -268,6 +268,8 @@ All methods using pretrained YOLO11m share the same detections and original conf
 The ChatGPT 6.3 detections have no confidence scores. Trackers that require a score use 1.0. On MvMHAT, each set of boxes is reused for up to ten consecutive frames. On MultiviewX, GMT returned no valid tracks with ChatGPT 6.3 detections (—†).
 
 On MvMHAT, UMPN and ReST use WILDTRACK weights and camera mappings estimated from matched identities in the MvMHAT training split.
+
+MV‑GLMB‑AB* reports the mean over seeds 2026, 2027 and 2028 for ChatGPT 6.3 and YOLO26m. IDSW is rounded to the nearest integer after averaging. On MvMHAT, the method uses camera projections estimated from matched identities in the training split.
 
 # Table III · 3D Tracking
 
